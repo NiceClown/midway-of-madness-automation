@@ -1,0 +1,1171 @@
+{
+  "sources": {
+    "collection": "https://unlucky.rip/#balagan/kollekciya",
+    "items": "https://midwaybuilds.me/items/",
+    "heroes": "https://midwaybuilds.me/heroes/"
+  },
+  "updated": "2026-12-21",
+  "items": {
+    "Aether Lens": {
+      "kind": "item",
+      "src": "/icons/dota/items/aether_lens.webp"
+    },
+    "Aghanim's Scepter": {
+      "kind": "item",
+      "src": "/icons/dota/items/ultimate_scepter.webp"
+    },
+    "Aghanim's Shard": {
+      "kind": "item",
+      "src": "/icons/dota/items/aghanims_shard.webp"
+    },
+    "Apex": {
+      "kind": "relic",
+      "src": "/icons/dota/items/apex.webp",
+      "recipe": [
+        "Vambrace",
+        "Reaver"
+      ],
+      "heroes": [
+        "Arc Warden",
+        "Axe",
+        "Bex & Bogg",
+        "Crystal Maiden",
+        "Dark Seer",
+        "Dawnbreaker",
+        "Dazzle",
+        "Gyrocopter",
+        "Hoodwink",
+        "Invoker",
+        "Keeper of the Light",
+        "Kez",
+        "Kunkka",
+        "Largo",
+        "Legion Commander",
+        "Lina",
+        "Marci",
+        "Mars",
+        "Mirana",
+        "Muerta",
+        "Oracle",
+        "Snapfire",
+        "Sniper",
+        "Spirit Breaker",
+        "Techies",
+        "Timbersaw",
+        "Troll Warlord",
+        "Ursa",
+        "Venomancer",
+        "Void Spirit",
+        "Windranger"
+      ]
+    },
+    "Arcane Blink": {
+      "kind": "item",
+      "src": "/icons/dota/items/arcane_blink.webp"
+    },
+    "Arcane Boots": {
+      "kind": "item",
+      "src": "/icons/dota/items/arcane_boots.webp"
+    },
+    "Arcanist's Armor": {
+      "kind": "relic",
+      "src": "/icons/dota/items/force_field.webp",
+      "recipe": [
+        "Consecrated Wraps",
+        "Pipe of Insight",
+        "Buckler"
+      ],
+      "heroes": [
+        "Crystal Maiden",
+        "Dark Seer",
+        "Legion Commander",
+        "Timbersaw",
+        "Axe",
+        "Dazzle",
+        "Keeper of the Light",
+        "Largo",
+        "Marci",
+        "Mars",
+        "Oracle",
+        "Spirit Breaker",
+        "Techies",
+        "Dawnbreaker",
+        "Bex & Bogg"
+      ]
+    },
+    "Armlet of Mordiggian": {
+      "kind": "item",
+      "src": "/icons/dota/items/armlet.webp"
+    },
+    "Assault Cuirass": {
+      "kind": "item",
+      "src": "/icons/dota/items/assault.webp"
+    },
+    "Ballista": {
+      "kind": "relic",
+      "src": "/icons/dota/items/ballista.webp",
+      "recipe": [
+        "Enchanted Quiver",
+        "Dragon Lance"
+      ],
+      "heroes": [
+        "Gyrocopter",
+        "Hoodwink",
+        "Lina",
+        "Arc Warden",
+        "Invoker",
+        "Mirana",
+        "Muerta",
+        "Snapfire",
+        "Sniper",
+        "Troll Warlord",
+        "Venomancer",
+        "Windranger"
+      ]
+    },
+    "Battle Fury": {
+      "kind": "item",
+      "src": "/icons/dota/items/bfury.webp"
+    },
+    "Black King Bar": {
+      "kind": "item",
+      "src": "/icons/dota/items/black_king_bar.webp"
+    },
+    "Blink Dagger": {
+      "kind": "item",
+      "src": "/icons/dota/items/blink.webp"
+    },
+    "Bloodstone": {
+      "kind": "item",
+      "src": "/icons/dota/items/bloodstone.webp"
+    },
+    "Bloodthorn": {
+      "kind": "item",
+      "src": "/icons/dota/items/bloodthorn.webp"
+    },
+    "Book of the Dead": {
+      "kind": "relic",
+      "src": "/icons/dota/items/demonicon.webp",
+      "recipe": [
+        "Necronomicon"
+      ],
+      "heroes": [
+        "Crystal Maiden",
+        "Dark Seer",
+        "Hoodwink",
+        "Lina",
+        "Timbersaw",
+        "Arc Warden",
+        "Dazzle",
+        "Invoker",
+        "Keeper of the Light",
+        "Largo",
+        "Muerta",
+        "Oracle",
+        "Snapfire",
+        "Techies",
+        "Venomancer",
+        "Void Spirit",
+        "Bex & Bogg"
+      ]
+    },
+    "Boots of Bearing": {
+      "kind": "item",
+      "src": "/icons/dota/items/boots_of_bearing.webp"
+    },
+    "Bracer": {
+      "kind": "item",
+      "src": "/icons/dota/items/bracer.webp"
+    },
+    "Broom Handle": {
+      "kind": "component",
+      "src": "/icons/dota/items/broom_handle.webp"
+    },
+    "Buckler": {
+      "kind": "component",
+      "src": "/icons/dota/items/buckler.webp"
+    },
+    "Butterfly": {
+      "kind": "item",
+      "src": "/icons/dota/items/butterfly.webp"
+    },
+    "Caduceus": {
+      "kind": "item",
+      "src": "/icons/dota/items/caduceus.webp"
+    },
+    "Consecrated Wraps": {
+      "kind": "item",
+      "src": "/icons/dota/items/consecrated_wraps.webp"
+    },
+    "Crella's Crozier": {
+      "kind": "item",
+      "src": "/icons/dota/items/crellas_crozier.webp"
+    },
+    "Crimson Guard": {
+      "kind": "item",
+      "src": "/icons/dota/items/crimson_guard.webp"
+    },
+    "Crystalys": {
+      "kind": "item",
+      "src": "/icons/dota/items/lesser_crit.webp"
+    },
+    "Daedalus": {
+      "kind": "item",
+      "src": "/icons/dota/items/greater_crit.webp"
+    },
+    "Dagon": {
+      "kind": "item",
+      "src": "/icons/dota/items/dagon.webp"
+    },
+    "Dagon 2": {
+      "kind": "item",
+      "src": "/icons/dota/items/dagon_2.webp"
+    },
+    "Dagon 3": {
+      "kind": "item",
+      "src": "/icons/dota/items/dagon_3.webp"
+    },
+    "Dagon 4": {
+      "kind": "item",
+      "src": "/icons/dota/items/dagon_4.webp"
+    },
+    "Dagon 5": {
+      "kind": "item",
+      "src": "/icons/dota/items/dagon_5.webp"
+    },
+    "Desolator": {
+      "kind": "item",
+      "src": "/icons/dota/items/desolator.webp"
+    },
+    "Devil's Will": {
+      "kind": "relic",
+      "src": "/icons/midway/cf46da0878c6084f.webp",
+      "recipe": [
+        "Dagon"
+      ],
+      "heroes": [
+        "Crystal Maiden",
+        "Lina",
+        "Timbersaw",
+        "Invoker",
+        "Keeper of the Light",
+        "Oracle",
+        "Techies",
+        "Void Spirit",
+        "Bex & Bogg"
+      ]
+    },
+    "Dragon Lance": {
+      "kind": "item",
+      "src": "/icons/dota/items/dragon_lance.webp"
+    },
+    "Drum of Endurance": {
+      "kind": "component",
+      "src": "/icons/dota/items/ancient_janggo.webp"
+    },
+    "Echo Sabre": {
+      "kind": "item",
+      "src": "/icons/dota/items/echo_sabre.webp"
+    },
+    "Elven Tunic": {
+      "kind": "relic",
+      "src": "/icons/midway/38973221f6c055b6.webp",
+      "recipe": [
+        "Pelt of the Old Wolf",
+        "Hyperstone",
+        "Talisman of Evasion"
+      ],
+      "heroes": [
+        "Gyrocopter",
+        "Legion Commander",
+        "Lina",
+        "Axe",
+        "Kez",
+        "Marci",
+        "Mars",
+        "Mirana",
+        "Sniper",
+        "Spirit Breaker",
+        "Troll Warlord",
+        "Ursa",
+        "Void Spirit",
+        "Windranger",
+        "Dawnbreaker"
+      ]
+    },
+    "Enchanted Quiver": {
+      "kind": "relic_part",
+      "src": "/icons/midway/a1182a6f43860e82.webp"
+    },
+    "Ethereal Blade": {
+      "kind": "item",
+      "src": "/icons/dota/items/ethereal_blade.webp"
+    },
+    "Eul's Scepter of Divinity": {
+      "kind": "item",
+      "src": "/icons/dota/items/cyclone.webp"
+    },
+    "Eye of Skadi": {
+      "kind": "item",
+      "src": "/icons/dota/items/skadi.webp"
+    },
+    "Fairy's Trinket": {
+      "kind": "relic_part",
+      "src": "/icons/midway/5b114e3e7fa6be23.webp"
+    },
+    "Falcon Blade": {
+      "kind": "item",
+      "src": "/icons/dota/items/falcon_blade.webp"
+    },
+    "Force Boots": {
+      "kind": "relic",
+      "src": "/icons/dota/items/force_boots.webp",
+      "recipe": [
+        "Boots of Speed",
+        "Force Staff",
+        "Aether Lens"
+      ],
+      "heroes": [
+        "Crystal Maiden",
+        "Dark Seer",
+        "Hoodwink",
+        "Lina",
+        "Timbersaw",
+        "Arc Warden",
+        "Dazzle",
+        "Invoker",
+        "Keeper of the Light",
+        "Largo",
+        "Mirana",
+        "Oracle",
+        "Snapfire",
+        "Techies",
+        "Venomancer",
+        "Bex & Bogg"
+      ]
+    },
+    "Force Staff": {
+      "kind": "item",
+      "src": "/icons/dota/items/force_staff.webp"
+    },
+    "Giant's Ring": {
+      "kind": "relic",
+      "src": "/icons/midway/d4b4b9b18198fd11.webp",
+      "recipe": [
+        "Ring of Health",
+        "Reaver",
+        "Ogre Axe"
+      ],
+      "heroes": [
+        "Dark Seer",
+        "Kunkka",
+        "Legion Commander",
+        "Timbersaw",
+        "Axe",
+        "Largo",
+        "Marci",
+        "Mars",
+        "Snapfire",
+        "Spirit Breaker",
+        "Techies",
+        "Troll Warlord",
+        "Ursa",
+        "Venomancer",
+        "Dawnbreaker"
+      ]
+    },
+    "Gleipnir": {
+      "kind": "item",
+      "src": "/icons/dota/items/gungir.webp"
+    },
+    "Glimmer Cape": {
+      "kind": "item",
+      "src": "/icons/dota/items/glimmer_cape.webp"
+    },
+    "Guardian Greaves": {
+      "kind": "item",
+      "src": "/icons/dota/items/guardian_greaves.webp"
+    },
+    "Harpoon": {
+      "kind": "item",
+      "src": "/icons/dota/items/harpoon.webp"
+    },
+    "Havoc Hammer": {
+      "kind": "relic",
+      "src": "/icons/dota/items/havoc_hammer.webp",
+      "recipe": [
+        "Reaver",
+        "Chasm Stone",
+        "Mithril Hammer"
+      ],
+      "heroes": [
+        "Dark Seer",
+        "Kunkka",
+        "Legion Commander",
+        "Timbersaw",
+        "Axe",
+        "Largo",
+        "Mars",
+        "Snapfire",
+        "Spirit Breaker",
+        "Techies",
+        "Dawnbreaker",
+        "Bex & Bogg"
+      ]
+    },
+    "Headdress": {
+      "kind": "component",
+      "src": "/icons/dota/items/headdress.webp"
+    },
+    "Hurricane Pike": {
+      "kind": "item",
+      "src": "/icons/dota/items/hurricane_pike.webp"
+    },
+    "Hydra's Breath": {
+      "kind": "item",
+      "src": "/icons/dota/items/hydras_breath.webp"
+    },
+    "Kaya": {
+      "kind": "item",
+      "src": "/icons/dota/items/kaya.webp"
+    },
+    "Kaya and Sange": {
+      "kind": "item",
+      "src": "/icons/dota/items/kaya_and_sange.webp"
+    },
+    "Keen Optic": {
+      "kind": "relic_part",
+      "src": "/icons/dota/items/keen_optic.webp"
+    },
+    "Khanda": {
+      "kind": "relic",
+      "src": "/icons/dota/items/angels_demise.webp",
+      "recipe": [
+        "Phylactery",
+        "Crystalys"
+      ],
+      "heroes": [
+        "Hoodwink",
+        "Lina",
+        "Arc Warden",
+        "Largo",
+        "Oracle",
+        "Sniper"
+      ]
+    },
+    "Maelstrom": {
+      "kind": "item",
+      "src": "/icons/dota/items/maelstrom.webp"
+    },
+    "Mage Slayer": {
+      "kind": "item",
+      "src": "/icons/dota/items/mage_slayer.webp"
+    },
+    "Manta Style": {
+      "kind": "item",
+      "src": "/icons/dota/items/manta.webp"
+    },
+    "Mask of Madness": {
+      "kind": "item",
+      "src": "/icons/dota/items/mask_of_madness.webp"
+    },
+    "Mekansm": {
+      "kind": "item",
+      "src": "/icons/dota/items/mekansm.webp"
+    },
+    "Meteor Hammer": {
+      "kind": "item",
+      "src": "/icons/dota/items/meteor_hammer.webp"
+    },
+    "Minotaur Horn": {
+      "kind": "relic",
+      "src": "/icons/dota/items/minotaur_horn.webp",
+      "recipe": [
+        "Sange",
+        "Vanguard",
+        "Wind Lace"
+      ],
+      "heroes": [
+        "Dark Seer",
+        "Kunkka",
+        "Legion Commander",
+        "Timbersaw",
+        "Axe",
+        "Marci",
+        "Mars",
+        "Spirit Breaker",
+        "Dawnbreaker"
+      ]
+    },
+    "Mjollnir": {
+      "kind": "item",
+      "src": "/icons/dota/items/mjollnir.webp"
+    },
+    "Monkey King Bar": {
+      "kind": "item",
+      "src": "/icons/dota/items/monkey_king_bar.webp"
+    },
+    "Moon Shard": {
+      "kind": "item",
+      "src": "/icons/dota/items/moon_shard.webp"
+    },
+    "Necronomicon": {
+      "kind": "item",
+      "src": "/icons/dota/items/necronomicon.webp"
+    },
+    "Necronomicon 2": {
+      "kind": "item",
+      "src": "/icons/dota/items/necronomicon_2.webp"
+    },
+    "Necronomicon 3": {
+      "kind": "item",
+      "src": "/icons/dota/items/necronomicon_3.webp"
+    },
+    "Null Talisman": {
+      "kind": "item",
+      "src": "/icons/dota/items/null_talisman.webp"
+    },
+    "Oblivion Staff": {
+      "kind": "component",
+      "src": "/icons/dota/items/oblivion_staff.webp"
+    },
+    "Octarine Core": {
+      "kind": "item",
+      "src": "/icons/dota/items/octarine_core.webp"
+    },
+    "Orchid Malevolence": {
+      "kind": "item",
+      "src": "/icons/dota/items/orchid.webp"
+    },
+    "Overwhelming Blink": {
+      "kind": "item",
+      "src": "/icons/dota/items/overwhelming_blink.webp"
+    },
+    "Paladin Sword": {
+      "kind": "relic",
+      "src": "/icons/midway/bcfbffd80835482f.webp",
+      "recipe": [
+        "Sange",
+        "Vampire Fangs"
+      ],
+      "heroes": [
+        "Crystal Maiden",
+        "Dark Seer",
+        "Gyrocopter",
+        "Kunkka",
+        "Legion Commander",
+        "Lina",
+        "Timbersaw",
+        "Arc Warden",
+        "Axe",
+        "Invoker",
+        "Keeper of the Light",
+        "Kez",
+        "Largo",
+        "Marci",
+        "Mars",
+        "Mirana",
+        "Muerta",
+        "Oracle",
+        "Snapfire",
+        "Sniper",
+        "Spirit Breaker",
+        "Troll Warlord",
+        "Ursa",
+        "Venomancer",
+        "Void Spirit",
+        "Windranger",
+        "Dawnbreaker",
+        "Bex & Bogg"
+      ]
+    },
+    "Parasma": {
+      "kind": "item",
+      "src": "/icons/dota/items/devastator.webp"
+    },
+    "Pavise": {
+      "kind": "component",
+      "src": "/icons/dota/items/pavise.webp"
+    },
+    "Pelt of the Old Wolf": {
+      "kind": "relic_part",
+      "src": "/icons/dota/items/pelt_of_the_old_wolf.webp"
+    },
+    "Penta-Edged Sword": {
+      "kind": "relic",
+      "src": "/icons/dota/items/penta_edged_sword.webp",
+      "recipe": [
+        "Broom Handle",
+        "Broadsword",
+        "Sacred Relic"
+      ],
+      "heroes": [
+        "Kunkka",
+        "Legion Commander",
+        "Axe",
+        "Kez",
+        "Marci",
+        "Mars",
+        "Troll Warlord",
+        "Ursa",
+        "Dawnbreaker"
+      ]
+    },
+    "Perseverance": {
+      "kind": "component",
+      "src": "/icons/dota/items/pers.webp"
+    },
+    "Phase Boots": {
+      "kind": "item",
+      "src": "/icons/dota/items/phase_boots.webp"
+    },
+    "Phylactery": {
+      "kind": "item",
+      "src": "/icons/dota/items/phylactery.webp"
+    },
+    "Pipe of Insight": {
+      "kind": "item",
+      "src": "/icons/dota/items/pipe.webp"
+    },
+    "Power Treads": {
+      "kind": "item",
+      "src": "/icons/dota/items/power_treads.webp"
+    },
+    "Prince's Knife": {
+      "kind": "relic",
+      "src": "/icons/dota/items/princes_knife.webp",
+      "recipe": [
+        "Falcon Blade",
+        "Mage Slayer"
+      ],
+      "heroes": [
+        "Arc Warden",
+        "Gyrocopter",
+        "Hoodwink",
+        "Kez",
+        "Marci",
+        "Muerta",
+        "Spirit Breaker",
+        "Troll Warlord",
+        "Ursa",
+        "Venomancer",
+        "Void Spirit",
+        "Windranger"
+      ]
+    },
+    "Quickening Charm": {
+      "kind": "relic_part",
+      "src": "/icons/midway/27cd27b315a5a7cd.webp"
+    },
+    "Radiance": {
+      "kind": "item",
+      "src": "/icons/dota/items/radiance.webp"
+    },
+    "Refresher Orb": {
+      "kind": "item",
+      "src": "/icons/dota/items/refresher.webp"
+    },
+    "Ring of Basilius": {
+      "kind": "component",
+      "src": "/icons/dota/items/ring_of_basilius.webp"
+    },
+    "Ristul's Devotion": {
+      "kind": "item",
+      "src": "/icons/dota/items/ristuls_devotion.webp"
+    },
+    "Rod of Atos": {
+      "kind": "item",
+      "src": "/icons/dota/items/rod_of_atos.webp"
+    },
+    "Sabatons of Mordiggian": {
+      "kind": "item",
+      "src": "/icons/dota/items/berserkers_sabatons.webp"
+    },
+    "Sange": {
+      "kind": "item",
+      "src": "/icons/dota/items/sange.webp"
+    },
+    "Sange and Yasha": {
+      "kind": "item",
+      "src": "/icons/dota/items/sange_and_yasha.webp"
+    },
+    "Satanic": {
+      "kind": "item",
+      "src": "/icons/dota/items/satanic.webp"
+    },
+    "Shiva's Guard": {
+      "kind": "item",
+      "src": "/icons/dota/items/shivas_guard.webp"
+    },
+    "Slippers of the Abyss": {
+      "kind": "relic",
+      "src": "/icons/dota/items/slippers_of_the_abyss.webp",
+      "recipe": [
+        "Phase Boots",
+        "Mask of Madness",
+        "Talisman of Evasion"
+      ],
+      "heroes": [
+        "Gyrocopter",
+        "Kunkka",
+        "Legion Commander",
+        "Lina",
+        "Kez",
+        "Marci",
+        "Mirana",
+        "Muerta",
+        "Snapfire",
+        "Sniper",
+        "Spirit Breaker",
+        "Troll Warlord",
+        "Ursa",
+        "Venomancer",
+        "Void Spirit"
+      ]
+    },
+    "Solar Crest": {
+      "kind": "item",
+      "src": "/icons/dota/items/solar_crest.webp"
+    },
+    "Soul Booster": {
+      "kind": "component",
+      "src": "/icons/dota/items/soul_booster.webp"
+    },
+    "Soul Ring": {
+      "kind": "item",
+      "src": "/icons/dota/items/soul_ring.webp"
+    },
+    "Specialist's Array": {
+      "kind": "component",
+      "src": "/icons/dota/items/specialists_array.webp"
+    },
+    "Spell Prism": {
+      "kind": "relic",
+      "src": "/icons/midway/c7098ef56a644260.webp",
+      "recipe": [
+        "Quickening Charm",
+        "Ultimate Orb"
+      ],
+      "heroes": [
+        "Arc Warden",
+        "Axe",
+        "Bex & Bogg",
+        "Crystal Maiden",
+        "Dark Seer",
+        "Dawnbreaker",
+        "Dazzle",
+        "Gyrocopter",
+        "Hoodwink",
+        "Invoker",
+        "Keeper of the Light",
+        "Kez",
+        "Kunkka",
+        "Largo",
+        "Legion Commander",
+        "Lina",
+        "Marci",
+        "Mars",
+        "Mirana",
+        "Muerta",
+        "Oracle",
+        "Snapfire",
+        "Sniper",
+        "Spirit Breaker",
+        "Techies",
+        "Timbersaw",
+        "Troll Warlord",
+        "Ursa",
+        "Venomancer",
+        "Void Spirit",
+        "Windranger"
+      ]
+    },
+    "Starforge": {
+      "kind": "item",
+      "src": "/icons/dota/items/starforge.webp"
+    },
+    "Swift Blink": {
+      "kind": "item",
+      "src": "/icons/dota/items/swift_blink.webp"
+    },
+    "Telescope": {
+      "kind": "relic",
+      "src": "/icons/dota/items/spy_gadget.webp",
+      "recipe": [
+        "Keen Optic",
+        "Aether Lens",
+        "Ultimate Orb"
+      ],
+      "heroes": [
+        "Crystal Maiden",
+        "Hoodwink",
+        "Lina",
+        "Dazzle",
+        "Invoker",
+        "Keeper of the Light",
+        "Largo",
+        "Muerta",
+        "Oracle",
+        "Snapfire",
+        "Sniper",
+        "Techies",
+        "Venomancer"
+      ]
+    },
+    "Timeless Relic": {
+      "kind": "relic",
+      "src": "/icons/midway/4a992bbd5f9124a0.webp",
+      "recipe": [
+        "Fairy's Trinket",
+        "Mystic Staff"
+      ],
+      "heroes": [
+        "Crystal Maiden",
+        "Dark Seer",
+        "Gyrocopter",
+        "Hoodwink",
+        "Kunkka",
+        "Lina",
+        "Timbersaw",
+        "Arc Warden",
+        "Axe",
+        "Dazzle",
+        "Invoker",
+        "Keeper of the Light",
+        "Largo",
+        "Mars",
+        "Mirana",
+        "Muerta",
+        "Oracle",
+        "Snapfire",
+        "Sniper",
+        "Spirit Breaker",
+        "Techies",
+        "Venomancer",
+        "Void Spirit",
+        "Dawnbreaker",
+        "Bex & Bogg"
+      ]
+    },
+    "Tranquil Boots": {
+      "kind": "item",
+      "src": "/icons/dota/items/tranquil_boots.webp"
+    },
+    "Treads of Ermacor": {
+      "kind": "relic",
+      "src": "/icons/dota/items/treads_of_ermacor.webp",
+      "recipe": [
+        "Power Treads",
+        "Vambrace"
+      ],
+      "heroes": [
+        "Dark Seer",
+        "Gyrocopter",
+        "Hoodwink",
+        "Kunkka",
+        "Legion Commander",
+        "Lina",
+        "Arc Warden",
+        "Axe",
+        "Dazzle",
+        "Invoker",
+        "Kez",
+        "Marci",
+        "Mars",
+        "Mirana",
+        "Muerta",
+        "Snapfire",
+        "Sniper",
+        "Troll Warlord",
+        "Ursa",
+        "Void Spirit",
+        "Windranger",
+        "Dawnbreaker",
+        "Bex & Bogg"
+      ]
+    },
+    "Trickster Cloak": {
+      "kind": "relic",
+      "src": "/icons/midway/fdca7970911148d5.webp",
+      "recipe": [
+        "Solar Crest",
+        "Glimmer Cape"
+      ],
+      "heroes": [
+        "Crystal Maiden",
+        "Dark Seer",
+        "Hoodwink",
+        "Timbersaw",
+        "Dazzle",
+        "Keeper of the Light",
+        "Largo",
+        "Mirana",
+        "Oracle",
+        "Snapfire",
+        "Spirit Breaker",
+        "Techies",
+        "Venomancer",
+        "Windranger",
+        "Bex & Bogg"
+      ]
+    },
+    "Trident": {
+      "kind": "relic",
+      "src": "/icons/midway/839cce27a7a11728.webp",
+      "recipe": [
+        "Kaya",
+        "Sange",
+        "Yasha"
+      ],
+      "heroes": [
+        "Arc Warden",
+        "Dazzle",
+        "Invoker",
+        "Keeper of the Light",
+        "Kez",
+        "Mirana",
+        "Oracle",
+        "Spirit Breaker",
+        "Techies",
+        "Venomancer",
+        "Void Spirit",
+        "Windranger",
+        "Bex & Bogg"
+      ]
+    },
+    "Unwavering Condition": {
+      "kind": "event",
+      "src": "/icons/dota/items/unwavering_condition.webp"
+    },
+    "Vambrace": {
+      "kind": "relic_part",
+      "src": "/icons/dota/items/vambrace.webp"
+    },
+    "Vampire Fangs": {
+      "kind": "component",
+      "src": "/icons/dota/items/vampire_fangs.webp"
+    },
+    "Vanguard": {
+      "kind": "item",
+      "src": "/icons/dota/items/vanguard.webp"
+    },
+    "Veil of Discord": {
+      "kind": "item",
+      "src": "/icons/dota/items/veil_of_discord.webp"
+    },
+    "Vermillion Robe": {
+      "kind": "relic",
+      "src": "/icons/midway/604376a6193a84e1.webp",
+      "recipe": [
+        "Radiance",
+        "Crimson Guard"
+      ],
+      "heroes": [
+        "Axe",
+        "Bex & Bogg",
+        "Dawnbreaker",
+        "Kunkka",
+        "Largo",
+        "Legion Commander",
+        "Marci",
+        "Mars",
+        "Spirit Breaker",
+        "Timbersaw",
+        "Venomancer"
+      ]
+    },
+    "Vindicator's Axe": {
+      "kind": "relic",
+      "src": "/icons/dota/items/vindicators_axe.webp",
+      "recipe": [
+        "Mask of Madness",
+        "Demon Edge",
+        "Yasha"
+      ],
+      "heroes": [
+        "Gyrocopter",
+        "Legion Commander",
+        "Lina",
+        "Kez",
+        "Marci",
+        "Mirana",
+        "Muerta",
+        "Snapfire",
+        "Sniper",
+        "Spirit Breaker",
+        "Troll Warlord",
+        "Ursa",
+        "Venomancer",
+        "Void Spirit",
+        "Windranger",
+        "Dawnbreaker"
+      ]
+    },
+    "Vladmir's Offering": {
+      "kind": "item",
+      "src": "/icons/dota/items/vladmir.webp"
+    },
+    "Wand of the Brine": {
+      "kind": "relic",
+      "src": "/icons/dota/items/wand_of_the_brine.webp",
+      "recipe": [
+        "Mystic Staff",
+        "Kaya"
+      ],
+      "heroes": [
+        "Crystal Maiden",
+        "Dark Seer",
+        "Hoodwink",
+        "Lina",
+        "Dazzle",
+        "Keeper of the Light",
+        "Largo",
+        "Muerta",
+        "Oracle",
+        "Snapfire",
+        "Techies",
+        "Venomancer",
+        "Void Spirit",
+        "Bex & Bogg"
+      ]
+    },
+    "Watcher's Gaze": {
+      "kind": "relic",
+      "src": "/icons/dota/items/watchers_gaze.webp",
+      "recipe": [
+        "Desolator",
+        "Helm of Iron Will"
+      ],
+      "heroes": [
+        "Arc Warden",
+        "Dawnbreaker",
+        "Dazzle",
+        "Gyrocopter",
+        "Hoodwink",
+        "Kez",
+        "Kunkka",
+        "Legion Commander",
+        "Snapfire",
+        "Sniper",
+        "Troll Warlord",
+        "Ursa",
+        "Windranger"
+      ]
+    },
+    "Wind Waker": {
+      "kind": "item",
+      "src": "/icons/dota/items/wind_waker.webp"
+    },
+    "Witch Blade": {
+      "kind": "item",
+      "src": "/icons/dota/items/witch_blade.webp"
+    },
+    "Wraith Band": {
+      "kind": "item",
+      "src": "/icons/dota/items/wraith_band.webp"
+    },
+    "Yasha": {
+      "kind": "item",
+      "src": "/icons/dota/items/yasha.webp"
+    },
+    "Yasha and Kaya": {
+      "kind": "item",
+      "src": "/icons/dota/items/yasha_and_kaya.webp"
+    }
+  },
+  "heroes": {
+    "Arc Warden": {
+      "src": "/icons/dota/heroes/arc_warden.webp"
+    },
+    "Axe": {
+      "src": "/icons/dota/heroes/axe.webp"
+    },
+    "Bex & Bogg": {
+      "src": "/icons/dota/heroes/bex.webp"
+    },
+    "Crystal Maiden": {
+      "src": "/icons/dota/heroes/crystal_maiden.webp"
+    },
+    "Dark Seer": {
+      "src": "/icons/dota/heroes/dark_seer.webp"
+    },
+    "Dawnbreaker": {
+      "src": "/icons/dota/heroes/dawnbreaker.webp"
+    },
+    "Dazzle": {
+      "src": "/icons/dota/heroes/dazzle.webp"
+    },
+    "Gyrocopter": {
+      "src": "/icons/dota/heroes/gyrocopter.webp"
+    },
+    "Hoodwink": {
+      "src": "/icons/dota/heroes/hoodwink.webp"
+    },
+    "Invoker": {
+      "src": "/icons/dota/heroes/invoker.webp"
+    },
+    "Keeper of the Light": {
+      "src": "/icons/dota/heroes/keeper_of_the_light.webp"
+    },
+    "Kez": {
+      "src": "/icons/dota/heroes/kez.webp"
+    },
+    "Kunkka": {
+      "src": "/icons/dota/heroes/kunkka.webp"
+    },
+    "Largo": {
+      "src": "/icons/dota/heroes/largo.webp"
+    },
+    "Legion Commander": {
+      "src": "/icons/dota/heroes/legion_commander.webp"
+    },
+    "Lina": {
+      "src": "/icons/dota/heroes/lina.webp"
+    },
+    "Marci": {
+      "src": "/icons/dota/heroes/marci.webp"
+    },
+    "Mars": {
+      "src": "/icons/dota/heroes/mars.webp"
+    },
+    "Mirana": {
+      "src": "/icons/dota/heroes/mirana.webp"
+    },
+    "Muerta": {
+      "src": "/icons/dota/heroes/muerta.webp"
+    },
+    "Oracle": {
+      "src": "/icons/dota/heroes/oracle.webp"
+    },
+    "Snapfire": {
+      "src": "/icons/dota/heroes/snapfire.webp"
+    },
+    "Sniper": {
+      "src": "/icons/dota/heroes/sniper.webp"
+    },
+    "Spirit Breaker": {
+      "src": "/icons/dota/heroes/spirit_breaker.webp"
+    },
+    "Techies": {
+      "src": "/icons/dota/heroes/techies.webp"
+    },
+    "Timbersaw": {
+      "src": "/icons/dota/heroes/shredder.webp"
+    },
+    "Troll Warlord": {
+      "src": "/icons/dota/heroes/troll_warlord.webp"
+    },
+    "Ursa": {
+      "src": "/icons/dota/heroes/ursa.webp"
+    },
+    "Venomancer": {
+      "src": "/icons/dota/heroes/venomancer.webp"
+    },
+    "Void Spirit": {
+      "src": "/icons/dota/heroes/void_spirit.webp"
+    },
+    "Windranger": {
+      "src": "/icons/dota/heroes/windrunner.webp"
+    }
+  }
+}

@@ -1,0 +1,4938 @@
+{
+ "source": "https://battlepass.ru/dota2/temnyy-karnaval/balagan-bezumiya/primochki",
+ "reference": "https://unlucky.rip/#balagan/bafy",
+ "heroes": {
+  "Arc Warden": [
+   {
+    "id": "flux-3cf29316",
+    "ability": "Flux",
+    "labels": [
+     "Длительность"
+    ],
+    "icon": "arc_warden_flux-64.webp"
+   },
+   {
+    "id": "flux-9a40fa68",
+    "ability": "Flux",
+    "labels": [
+     "Урон/лечение в секунду"
+    ],
+    "icon": "arc_warden_flux-64.webp"
+   },
+   {
+    "id": "flux-45ece7cb",
+    "ability": "Flux",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "arc_warden_flux-64.webp"
+   },
+   {
+    "id": "flux-508d06ba",
+    "ability": "Flux",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "arc_warden_flux-64.webp"
+   },
+   {
+    "id": "magneticfield-03cda973",
+    "ability": "Magnetic Field",
+    "labels": [
+     "Бонус к скорости атаки"
+    ],
+    "icon": "arc_warden_magnetic_field-64.webp"
+   },
+   {
+    "id": "magneticfield-c65c2eff",
+    "ability": "Magnetic Field",
+    "labels": [
+     "Радиус",
+     "Длительность"
+    ],
+    "icon": "arc_warden_magnetic_field-64.webp"
+   },
+   {
+    "id": "magneticfield-45ece7cb",
+    "ability": "Magnetic Field",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "arc_warden_magnetic_field-64.webp"
+   },
+   {
+    "id": "magneticfield-508d06ba",
+    "ability": "Magnetic Field",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "arc_warden_magnetic_field-64.webp"
+   },
+   {
+    "id": "sparkwraith-a0847f33",
+    "ability": "Spark Wraith",
+    "labels": [
+     "Урон"
+    ],
+    "icon": "arc_warden_spark_wraith-64.webp"
+   },
+   {
+    "id": "sparkwraith-1cc90bdd",
+    "ability": "Spark Wraith",
+    "labels": [
+     "Радиус попадания духа",
+     "Радиус поиска"
+    ],
+    "icon": "arc_warden_spark_wraith-64.webp"
+   },
+   {
+    "id": "sparkwraith-f6d17851",
+    "ability": "Spark Wraith",
+    "labels": [
+     "Перезарядка",
+     "Расход маны",
+     "Длительность замедления"
+    ],
+    "icon": "arc_warden_spark_wraith-64.webp"
+   },
+   {
+    "id": "sparkwraith-508d06ba",
+    "ability": "Spark Wraith",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "arc_warden_spark_wraith-64.webp"
+   },
+   {
+    "id": "sparkwraith-0ae29fb4",
+    "ability": "Spark Wraith",
+    "labels": [
+     "Всего духов"
+    ],
+    "icon": "arc_warden_spark_wraith-64.webp"
+   },
+   {
+    "id": "runicinfusion-a5eb41e7",
+    "ability": "Runic Infusion",
+    "labels": [
+     "Длительность эффекта руны"
+    ],
+    "icon": "arc_warden_runic_infusion-64.webp"
+   },
+   {
+    "id": "runicinfusion-9bc1cbf3",
+    "ability": "Runic Infusion",
+    "labels": [
+     "Число рун"
+    ],
+    "icon": "arc_warden_runic_infusion-64.webp"
+   },
+   {
+    "id": "tempestdouble-3cf29316",
+    "ability": "Tempest Double",
+    "labels": [
+     "Длительность"
+    ],
+    "icon": "arc_warden_tempest_double-64.webp"
+   },
+   {
+    "id": "tempestdouble-67847287",
+    "ability": "Tempest Double",
+    "labels": [
+     "Перезарядка",
+     "Дальность применения"
+    ],
+    "icon": "arc_warden_tempest_double-64.webp"
+   }
+  ],
+  "Axe": [
+   {
+    "id": "berserkerscall-69c6b9ca",
+    "ability": "Berserker's Call",
+    "labels": [
+     "Доп. броня",
+     "Доп. скорость атаки"
+    ],
+    "icon": "axe_berserkers_call-64.webp"
+   },
+   {
+    "id": "berserkerscall-c65c2eff",
+    "ability": "Berserker's Call",
+    "labels": [
+     "Радиус",
+     "Длительность"
+    ],
+    "icon": "axe_berserkers_call-64.webp"
+   },
+   {
+    "id": "berserkerscall-45ece7cb",
+    "ability": "Berserker's Call",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "axe_berserkers_call-64.webp"
+   },
+   {
+    "id": "berserkerscall-508d06ba",
+    "ability": "Berserker's Call",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "axe_berserkers_call-64.webp"
+   },
+   {
+    "id": "battlehunger-3cf29316",
+    "ability": "Battle Hunger",
+    "labels": [
+     "Длительность"
+    ],
+    "icon": "axe_battle_hunger-64.webp"
+   },
+   {
+    "id": "battlehunger-a3f908a9",
+    "ability": "Battle Hunger",
+    "labels": [
+     "Вампиризм",
+     "Лечение в секунду"
+    ],
+    "icon": "axe_battle_hunger-64.webp"
+   },
+   {
+    "id": "battlehunger-45ece7cb",
+    "ability": "Battle Hunger",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "axe_battle_hunger-64.webp"
+   },
+   {
+    "id": "battlehunger-508d06ba",
+    "ability": "Battle Hunger",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "axe_battle_hunger-64.webp"
+   },
+   {
+    "id": "counterhelix-a0847f33",
+    "ability": "Counter Helix",
+    "labels": [
+     "Урон"
+    ],
+    "icon": "axe_counter_helix-64.webp"
+   },
+   {
+    "id": "counterhelix-5ec87887",
+    "ability": "Counter Helix",
+    "labels": [
+     "Радиус"
+    ],
+    "icon": "axe_counter_helix-64.webp"
+   },
+   {
+    "id": "counterhelix-508d06ba",
+    "ability": "Counter Helix",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "axe_counter_helix-64.webp"
+   },
+   {
+    "id": "counterhelix-7751f5b0",
+    "ability": "Counter Helix",
+    "labels": [
+     "Уменьшение урона от атак"
+    ],
+    "icon": "axe_counter_helix-64.webp"
+   },
+   {
+    "id": "cullingblade-e0c5c847",
+    "ability": "Culling Blade",
+    "labels": [
+     "Дальность прыжка",
+     "Дальность применения"
+    ],
+    "icon": "axe_culling_blade-64.webp"
+   },
+   {
+    "id": "cullingblade-a0847f33",
+    "ability": "Culling Blade",
+    "labels": [
+     "Урон"
+    ],
+    "icon": "axe_culling_blade-64.webp"
+   },
+   {
+    "id": "cullingblade-11ebee27",
+    "ability": "Culling Blade",
+    "labels": [
+     "Доп. скорость",
+     "Длительность ускорения"
+    ],
+    "icon": "axe_culling_blade-64.webp"
+   },
+   {
+    "id": "cullingblade-508d06ba",
+    "ability": "Culling Blade",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "axe_culling_blade-64.webp"
+   },
+   {
+    "id": "onemanarmy-ecc67cd6",
+    "ability": "One Man Army",
+    "labels": [
+     "Сила за ед. брони"
+    ],
+    "icon": "axe_one_man_army-64.webp"
+   }
+  ],
+  "Bex & Bogg": [
+   {
+    "id": "cosmichorrors-45ece7cb",
+    "ability": "Cosmic Horrors",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "bex_cosmic_horrors-64.webp"
+   },
+   {
+    "id": "cosmichorrors-7d93949a",
+    "ability": "Cosmic Horrors",
+    "labels": [
+     "Здоровье ужаса",
+     "Урон ужаса",
+     "Мин. урон ужаса",
+     "Макс. урон ужаса",
+     "Скорость передвижения ужаса"
+    ],
+    "icon": "bex_cosmic_horrors-64.webp"
+   },
+   {
+    "id": "cosmichorrors-0e25b164",
+    "ability": "Cosmic Horrors",
+    "labels": [
+     "Урон от попадания",
+     "Радиус",
+     "Длительность оцепенения"
+    ],
+    "icon": "bex_cosmic_horrors-64.webp"
+   },
+   {
+    "id": "cosmichorrors-508d06ba",
+    "ability": "Cosmic Horrors",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "bex_cosmic_horrors-64.webp"
+   },
+   {
+    "id": "eldritchgrasp-45ece7cb",
+    "ability": "Eldritch Grasp",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "bex_eldritch_grasp-64.webp"
+   },
+   {
+    "id": "eldritchgrasp-e3f0aa21",
+    "ability": "Eldritch Grasp",
+    "labels": [
+     "Урон в секунду",
+     "Урон от притягивания"
+    ],
+    "icon": "bex_eldritch_grasp-64.webp"
+   },
+   {
+    "id": "eldritchgrasp-508d06ba",
+    "ability": "Eldritch Grasp",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "bex_eldritch_grasp-64.webp"
+   },
+   {
+    "id": "eldritchgrasp-b1e28fe5",
+    "ability": "Eldritch Grasp",
+    "labels": [
+     "Длина захвата",
+     "Дистанция разрыва",
+     "Замедление передвижения",
+     "Радиус"
+    ],
+    "icon": "bex_eldritch_grasp-64.webp"
+   },
+   {
+    "id": "shriekofshuggoth-45ece7cb",
+    "ability": "Shriek of Shuggoth",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "bex_shriek-64.webp"
+   },
+   {
+    "id": "shriekofshuggoth-892b311d",
+    "ability": "Shriek of Shuggoth",
+    "labels": [
+     "Урон за срабатывание",
+     "Число срабатываний урона"
+    ],
+    "icon": "bex_shriek-64.webp"
+   },
+   {
+    "id": "shriekofshuggoth-508d06ba",
+    "ability": "Shriek of Shuggoth",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "bex_shriek-64.webp"
+   },
+   {
+    "id": "shriekofshuggoth-9bf47023",
+    "ability": "Shriek of Shuggoth",
+    "labels": [
+     "Радиус",
+     "Радиус во время ульта"
+    ],
+    "icon": "bex_shriek-64.webp"
+   },
+   {
+    "id": "tendrilfrombeyond-a95d23ee",
+    "ability": "Tendril from Beyond",
+    "labels": [
+     "Дальность атаки",
+     "Длительность замедления"
+    ],
+    "icon": "bex_tendril-64.webp"
+   },
+   {
+    "id": "tendrilfrombeyond-b0d47d8c",
+    "ability": "Tendril from Beyond",
+    "labels": [
+     "Интервал атак",
+     "Урон"
+    ],
+    "icon": "bex_tendril-64.webp"
+   },
+   {
+    "id": "thehowlingmass-45ece7cb",
+    "ability": "The Howling Mass",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "bex_howling_mass-64.webp"
+   },
+   {
+    "id": "thehowlingmass-a2b84d7b",
+    "ability": "The Howling Mass",
+    "labels": [
+     "Урон в секунду",
+     "Радиус урона"
+    ],
+    "icon": "bex_howling_mass-64.webp"
+   },
+   {
+    "id": "thehowlingmass-a826c6a4",
+    "ability": "The Howling Mass",
+    "labels": [
+     "Длительность",
+     "Здоровье барьера"
+    ],
+    "icon": "bex_howling_mass-64.webp"
+   },
+   {
+    "id": "thehowlingmass-28c50595",
+    "ability": "The Howling Mass",
+    "labels": [
+     "Порог барьера"
+    ],
+    "icon": "bex_howling_mass-64.webp"
+   },
+   {
+    "id": "thehowlingmass-508d06ba",
+    "ability": "The Howling Mass",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "bex_howling_mass-64.webp"
+   },
+   {
+    "id": "engorge-45ece7cb",
+    "ability": "Engorge",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "bex_engorge-64.webp"
+   },
+   {
+    "id": "engorge-a0847f33",
+    "ability": "Engorge",
+    "labels": [
+     "Урон"
+    ],
+    "icon": "bex_engorge-64.webp"
+   },
+   {
+    "id": "mouthofmadness-a8f7619b",
+    "ability": "Mouth of Madness",
+    "labels": [
+     "Моментальный урон",
+     "Магический урон от атак жертвы"
+    ],
+    "icon": "bex_madness-64.webp"
+   }
+  ],
+  "Crystal Maiden": [
+   {
+    "id": "crystalnova-a0847f33",
+    "ability": "Crystal Nova",
+    "labels": [
+     "Урон"
+    ],
+    "icon": "crystal_maiden_crystal_nova-64.webp"
+   },
+   {
+    "id": "crystalnova-f41c56cc",
+    "ability": "Crystal Nova",
+    "labels": [
+     "Радиус",
+     "Замедление передвижения"
+    ],
+    "icon": "crystal_maiden_crystal_nova-64.webp"
+   },
+   {
+    "id": "crystalnova-45ece7cb",
+    "ability": "Crystal Nova",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "crystal_maiden_crystal_nova-64.webp"
+   },
+   {
+    "id": "crystalnova-508d06ba",
+    "ability": "Crystal Nova",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "crystal_maiden_crystal_nova-64.webp"
+   },
+   {
+    "id": "frostbite-289cdc46",
+    "ability": "Frostbite",
+    "labels": [
+     "Урон в секунду"
+    ],
+    "icon": "crystal_maiden_frostbite-64.webp"
+   },
+   {
+    "id": "frostbite-3cf29316",
+    "ability": "Frostbite",
+    "labels": [
+     "Длительность"
+    ],
+    "icon": "crystal_maiden_frostbite-64.webp"
+   },
+   {
+    "id": "frostbite-45ece7cb",
+    "ability": "Frostbite",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "crystal_maiden_frostbite-64.webp"
+   },
+   {
+    "id": "frostbite-508d06ba",
+    "ability": "Frostbite",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "crystal_maiden_frostbite-64.webp"
+   },
+   {
+    "id": "arcaneaura-22d4a415",
+    "ability": "Arcane Aura",
+    "labels": [
+     "Доп. восстановление маны",
+     "Восполнение маны"
+    ],
+    "icon": "crystal_maiden_brilliance_aura-64.webp"
+   },
+   {
+    "id": "arcaneaura-98c81844",
+    "ability": "Arcane Aura",
+    "labels": [
+     "Перезарядка"
+    ],
+    "icon": "crystal_maiden_brilliance_aura-64.webp"
+   },
+   {
+    "id": "arcaneaura-508d06ba",
+    "ability": "Arcane Aura",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "crystal_maiden_brilliance_aura-64.webp"
+   },
+   {
+    "id": "glacialguard-8d7c9494",
+    "ability": "Glacial Guard",
+    "labels": [
+     "Барьер от расходуемой маны"
+    ],
+    "icon": "crystal_maiden_glacial_guard-64.webp"
+   },
+   {
+    "id": "freezingfield-f90e4a7f",
+    "ability": "Freezing Field",
+    "labels": [
+     "Радиус",
+     "Замедление атаки",
+     "Замедление передвижения"
+    ],
+    "icon": "crystal_maiden_freezing_field-64.webp"
+   },
+   {
+    "id": "freezingfield-c6e6f9a5",
+    "ability": "Freezing Field",
+    "labels": [
+     "Урон от взрыва",
+     "Число взрывов"
+    ],
+    "icon": "crystal_maiden_freezing_field-64.webp"
+   },
+   {
+    "id": "freezingfield-45ece7cb",
+    "ability": "Freezing Field",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "crystal_maiden_freezing_field-64.webp"
+   },
+   {
+    "id": "freezingfield-508d06ba",
+    "ability": "Freezing Field",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "crystal_maiden_freezing_field-64.webp"
+   }
+  ],
+  "Dark Seer": [
+   {
+    "id": "vacuum-5ec87887",
+    "ability": "Vacuum",
+    "labels": [
+     "Радиус"
+    ],
+    "icon": "dark_seer_vacuum-64.webp"
+   },
+   {
+    "id": "vacuum-a0847f33",
+    "ability": "Vacuum",
+    "labels": [
+     "Урон"
+    ],
+    "icon": "dark_seer_vacuum-64.webp"
+   },
+   {
+    "id": "vacuum-45ece7cb",
+    "ability": "Vacuum",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "dark_seer_vacuum-64.webp"
+   },
+   {
+    "id": "vacuum-508d06ba",
+    "ability": "Vacuum",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "dark_seer_vacuum-64.webp"
+   },
+   {
+    "id": "ionshell-5ec87887",
+    "ability": "Ion Shell",
+    "labels": [
+     "Радиус"
+    ],
+    "icon": "dark_seer_ion_shell-64.webp"
+   },
+   {
+    "id": "ionshell-289cdc46",
+    "ability": "Ion Shell",
+    "labels": [
+     "Урон в секунду"
+    ],
+    "icon": "dark_seer_ion_shell-64.webp"
+   },
+   {
+    "id": "ionshell-45ece7cb",
+    "ability": "Ion Shell",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "dark_seer_ion_shell-64.webp"
+   },
+   {
+    "id": "ionshell-508d06ba",
+    "ability": "Ion Shell",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "dark_seer_ion_shell-64.webp"
+   },
+   {
+    "id": "surge-3cf29316",
+    "ability": "Surge",
+    "labels": [
+     "Длительность"
+    ],
+    "icon": "dark_seer_surge-64.webp"
+   },
+   {
+    "id": "surge-fb382de2",
+    "ability": "Surge",
+    "labels": [
+     "Доп. скорость передвижения"
+    ],
+    "icon": "dark_seer_surge-64.webp"
+   },
+   {
+    "id": "surge-45ece7cb",
+    "ability": "Surge",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "dark_seer_surge-64.webp"
+   },
+   {
+    "id": "surge-508d06ba",
+    "ability": "Surge",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "dark_seer_surge-64.webp"
+   },
+   {
+    "id": "surge-6b4b4ed1",
+    "ability": "Surge",
+    "labels": [
+     "Радиус следа",
+     "Замедление передвижения от следа"
+    ],
+    "icon": "dark_seer_surge-64.webp"
+   },
+   {
+    "id": "surge-02f70a56",
+    "ability": "Surge",
+    "labels": [
+     "Урон следа в секунду"
+    ],
+    "icon": "dark_seer_surge-64.webp"
+   },
+   {
+    "id": "normalpunch-ce5c7ad2",
+    "ability": "Normal Punch",
+    "labels": [
+     "Максимальный урон"
+    ],
+    "icon": "dark_seer_normal_punch-64.webp"
+   },
+   {
+    "id": "normalpunch-f5e24565",
+    "ability": "Normal Punch",
+    "labels": [
+     "Макс. длительность оглушения",
+     "Макс. дальность толчка"
+    ],
+    "icon": "dark_seer_normal_punch-64.webp"
+   },
+   {
+    "id": "quickwit-ec67ddc3",
+    "ability": "Quick Wit",
+    "labels": [
+     "Скорость атаки за ед. интеллекта"
+    ],
+    "icon": "dark_seer_aggrandize-64.webp"
+   },
+   {
+    "id": "wallofreplica-327f2eb6",
+    "ability": "Wall of Replica",
+    "labels": [
+     "Урон копий",
+     "Время действия стены"
+    ],
+    "icon": "dark_seer_wall_of_replica-64.webp"
+   },
+   {
+    "id": "wallofreplica-854c3c50",
+    "ability": "Wall of Replica",
+    "labels": [
+     "Урон",
+     "Длительность замедления"
+    ],
+    "icon": "dark_seer_wall_of_replica-64.webp"
+   },
+   {
+    "id": "wallofreplica-45ece7cb",
+    "ability": "Wall of Replica",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "dark_seer_wall_of_replica-64.webp"
+   },
+   {
+    "id": "wallofreplica-508d06ba",
+    "ability": "Wall of Replica",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "dark_seer_wall_of_replica-64.webp"
+   }
+  ],
+  "Dawnbreaker": [
+   {
+    "id": "starbreaker-45ece7cb",
+    "ability": "Starbreaker",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "dawnbreaker_fire_wreath-64.webp"
+   },
+   {
+    "id": "starbreaker-0fe46252",
+    "ability": "Starbreaker",
+    "labels": [
+     "Урон от удара",
+     "Доп. урон от взмахов и удара"
+    ],
+    "icon": "dawnbreaker_fire_wreath-64.webp"
+   },
+   {
+    "id": "starbreaker-508d06ba",
+    "ability": "Starbreaker",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "dawnbreaker_fire_wreath-64.webp"
+   },
+   {
+    "id": "starbreaker-1275204d",
+    "ability": "Starbreaker",
+    "labels": [
+     "Радиус удара",
+     "Длительность оглушения",
+     "Радиус взмахов и удара"
+    ],
+    "icon": "dawnbreaker_fire_wreath-64.webp"
+   },
+   {
+    "id": "celestialhammer-45ece7cb",
+    "ability": "Celestial Hammer",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "dawnbreaker_celestial_hammer-64.webp"
+   },
+   {
+    "id": "celestialhammer-58a1f4e1",
+    "ability": "Celestial Hammer",
+    "labels": [
+     "Урон в секунду от огненного следа",
+     "Длительность огненного следа",
+     "Урон молота"
+    ],
+    "icon": "dawnbreaker_celestial_hammer-64.webp"
+   },
+   {
+    "id": "celestialhammer-508d06ba",
+    "ability": "Celestial Hammer",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "dawnbreaker_celestial_hammer-64.webp"
+   },
+   {
+    "id": "celestialhammer-8113a1f3",
+    "ability": "Celestial Hammer",
+    "labels": [
+     "Радиус огненного следа",
+     "Дальность применения"
+    ],
+    "icon": "dawnbreaker_celestial_hammer-64.webp"
+   },
+   {
+    "id": "luminosity-ec30d197",
+    "ability": "Luminosity",
+    "labels": [
+     "Критический урон"
+    ],
+    "icon": "dawnbreaker_luminosity-64.webp"
+   },
+   {
+    "id": "luminosity-472f3ef2",
+    "ability": "Luminosity",
+    "labels": [
+     "Лечение от капитанов",
+     "Лечение от существ",
+     "Радиус лечения"
+    ],
+    "icon": "dawnbreaker_luminosity-64.webp"
+   },
+   {
+    "id": "luminosity-508d06ba",
+    "ability": "Luminosity",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "dawnbreaker_luminosity-64.webp"
+   },
+   {
+    "id": "breakofdawn-4d3d0ce4",
+    "ability": "Break of Dawn",
+    "labels": [
+     "Урон за эффект"
+    ],
+    "icon": "dawnbreaker_break_of_dawn-64.webp"
+   },
+   {
+    "id": "solarguardian-45ece7cb",
+    "ability": "Solar Guardian",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "dawnbreaker_solar_guardian-64.webp"
+   },
+   {
+    "id": "solarguardian-508d06ba",
+    "ability": "Solar Guardian",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "dawnbreaker_solar_guardian-64.webp"
+   },
+   {
+    "id": "solarguardian-900e0a58",
+    "ability": "Solar Guardian",
+    "labels": [
+     "Урон за пульсацию",
+     "Лечение за пульсацию"
+    ],
+    "icon": "dawnbreaker_solar_guardian-64.webp"
+   },
+   {
+    "id": "solarguardian-c6c07792",
+    "ability": "Solar Guardian",
+    "labels": [
+     "Урон от приземления",
+     "Длительность оглушения",
+     "Радиус приземления"
+    ],
+    "icon": "dawnbreaker_solar_guardian-64.webp"
+   },
+   {
+    "id": "solarguardian-f10973ca",
+    "ability": "Solar Guardian",
+    "labels": [
+     "Длительность ауры со скипетром"
+    ],
+    "icon": "dawnbreaker_solar_guardian-64.webp"
+   }
+  ],
+  "Dazzle": [
+   {
+    "id": "poisontouch-fc18643d",
+    "ability": "Poison Touch",
+    "labels": [
+     "Целей"
+    ],
+    "icon": "dazzle_poison_touch-64.webp"
+   },
+   {
+    "id": "poisontouch-289cdc46",
+    "ability": "Poison Touch",
+    "labels": [
+     "Урон в секунду"
+    ],
+    "icon": "dazzle_poison_touch-64.webp"
+   },
+   {
+    "id": "poisontouch-45ece7cb",
+    "ability": "Poison Touch",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "dazzle_poison_touch-64.webp"
+   },
+   {
+    "id": "poisontouch-508d06ba",
+    "ability": "Poison Touch",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "dazzle_poison_touch-64.webp"
+   },
+   {
+    "id": "shallowgrave-3cf29316",
+    "ability": "Shallow Grave",
+    "labels": [
+     "Длительность"
+    ],
+    "icon": "dazzle_shallow_grave-64.webp"
+   },
+   {
+    "id": "shallowgrave-5d789d64",
+    "ability": "Shallow Grave",
+    "labels": [
+     "Усиление лечения за 10% отсутствующего здоровья"
+    ],
+    "icon": "dazzle_shallow_grave-64.webp"
+   },
+   {
+    "id": "shallowgrave-45ece7cb",
+    "ability": "Shallow Grave",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "dazzle_shallow_grave-64.webp"
+   },
+   {
+    "id": "shallowgrave-508d06ba",
+    "ability": "Shallow Grave",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "dazzle_shallow_grave-64.webp"
+   },
+   {
+    "id": "shadowwave-a0847f33",
+    "ability": "Shadow Wave",
+    "labels": [
+     "Урон"
+    ],
+    "icon": "dazzle_shadow_wave-64.webp"
+   },
+   {
+    "id": "shadowwave-e8a98788",
+    "ability": "Shadow Wave",
+    "labels": [
+     "Макс. целей",
+     "Макс. целей лечения"
+    ],
+    "icon": "dazzle_shadow_wave-64.webp"
+   },
+   {
+    "id": "shadowwave-45ece7cb",
+    "ability": "Shadow Wave",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "dazzle_shadow_wave-64.webp"
+   },
+   {
+    "id": "shadowwave-508d06ba",
+    "ability": "Shadow Wave",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "dazzle_shadow_wave-64.webp"
+   },
+   {
+    "id": "weave-a33d2f74",
+    "ability": "Weave",
+    "labels": [
+     "Изменение брони за эффект"
+    ],
+    "icon": "dazzle_innate_weave-64.webp"
+   },
+   {
+    "id": "nothlprojection-b403e093",
+    "ability": "Nothl Projection",
+    "labels": [
+     "Дальность применения"
+    ],
+    "icon": "dazzle_nothl_projection-64.webp"
+   },
+   {
+    "id": "nothlprojection-7ede11e4",
+    "ability": "Nothl Projection",
+    "labels": [
+     "Макс. длительность"
+    ],
+    "icon": "dazzle_nothl_projection-64.webp"
+   },
+   {
+    "id": "nothlprojection-45ece7cb",
+    "ability": "Nothl Projection",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "dazzle_nothl_projection-64.webp"
+   },
+   {
+    "id": "nothlprojection-508d06ba",
+    "ability": "Nothl Projection",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "dazzle_nothl_projection-64.webp"
+   }
+  ],
+  "Gyrocopter": [
+   {
+    "id": "rocketbarrage-5ec87887",
+    "ability": "Rocket Barrage",
+    "labels": [
+     "Радиус"
+    ],
+    "icon": "gyrocopter_rocket_barrage-64.webp"
+   },
+   {
+    "id": "rocketbarrage-c6b48e4e",
+    "ability": "Rocket Barrage",
+    "labels": [
+     "Ракет в секунду"
+    ],
+    "icon": "gyrocopter_rocket_barrage-64.webp"
+   },
+   {
+    "id": "rocketbarrage-45ece7cb",
+    "ability": "Rocket Barrage",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "gyrocopter_rocket_barrage-64.webp"
+   },
+   {
+    "id": "rocketbarrage-508d06ba",
+    "ability": "Rocket Barrage",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "gyrocopter_rocket_barrage-64.webp"
+   },
+   {
+    "id": "homingmissile-392ab348",
+    "ability": "Homing Missile",
+    "labels": [
+     "Увеличение урона",
+     "Длительность увеличения урона"
+    ],
+    "icon": "gyrocopter_homing_missile-64.webp"
+   },
+   {
+    "id": "homingmissile-a0847f33",
+    "ability": "Homing Missile",
+    "labels": [
+     "Урон"
+    ],
+    "icon": "gyrocopter_homing_missile-64.webp"
+   },
+   {
+    "id": "homingmissile-e98a9cb2",
+    "ability": "Homing Missile",
+    "labels": [
+     "Время восстановления заряда",
+     "Расход маны"
+    ],
+    "icon": "gyrocopter_homing_missile-64.webp"
+   },
+   {
+    "id": "homingmissile-508d06ba",
+    "ability": "Homing Missile",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "gyrocopter_homing_missile-64.webp"
+   },
+   {
+    "id": "flakcannon-4f868399",
+    "ability": "Flak Cannon",
+    "labels": [
+     "Число залпов"
+    ],
+    "icon": "gyrocopter_flak_cannon-64.webp"
+   },
+   {
+    "id": "flakcannon-4bfb478a",
+    "ability": "Flak Cannon",
+    "labels": [
+     "Число доп. целей"
+    ],
+    "icon": "gyrocopter_flak_cannon-64.webp"
+   },
+   {
+    "id": "flakcannon-45ece7cb",
+    "ability": "Flak Cannon",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "gyrocopter_flak_cannon-64.webp"
+   },
+   {
+    "id": "flakcannon-508d06ba",
+    "ability": "Flak Cannon",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "gyrocopter_flak_cannon-64.webp"
+   },
+   {
+    "id": "afterburner-f5c4d1d7",
+    "ability": "Afterburner",
+    "labels": [
+     "Доп. скорость за героя",
+     "Доп. скорость за крипа"
+    ],
+    "icon": "gyrocopter_afterburner-64.webp"
+   },
+   {
+    "id": "sidegunner-21635d35",
+    "ability": "Side Gunner",
+    "labels": [
+     "Число турелей"
+    ],
+    "icon": "gyrocopter_side_gunner_spawn_ability-64.webp"
+   },
+   {
+    "id": "sidegunner-e3163d5f",
+    "ability": "Side Gunner",
+    "labels": [
+     "Интервал атак"
+    ],
+    "icon": "gyrocopter_side_gunner_spawn_ability-64.webp"
+   },
+   {
+    "id": "calldown-41519894",
+    "ability": "Call Down",
+    "labels": [
+     "Радиус",
+     "Замедление"
+    ],
+    "icon": "gyrocopter_call_down-64.webp"
+   },
+   {
+    "id": "calldown-4e3d35ba",
+    "ability": "Call Down",
+    "labels": [
+     "Число ударов",
+     "Урон"
+    ],
+    "icon": "gyrocopter_call_down-64.webp"
+   },
+   {
+    "id": "calldown-45ece7cb",
+    "ability": "Call Down",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "gyrocopter_call_down-64.webp"
+   },
+   {
+    "id": "calldown-508d06ba",
+    "ability": "Call Down",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "gyrocopter_call_down-64.webp"
+   }
+  ],
+  "Hoodwink": [
+   {
+    "id": "acornshot-e63829c0",
+    "ability": "Acorn Shot",
+    "labels": [
+     "Отскоков"
+    ],
+    "icon": "hoodwink_acorn_shot-64.webp"
+   },
+   {
+    "id": "acornshot-2bad416a",
+    "ability": "Acorn Shot",
+    "labels": [
+     "Базовый урон",
+     "Доля урона от атаки"
+    ],
+    "icon": "hoodwink_acorn_shot-64.webp"
+   },
+   {
+    "id": "acornshot-45ece7cb",
+    "ability": "Acorn Shot",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "hoodwink_acorn_shot-64.webp"
+   },
+   {
+    "id": "acornshot-508d06ba",
+    "ability": "Acorn Shot",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "hoodwink_acorn_shot-64.webp"
+   },
+   {
+    "id": "bushwhack-5ec87887",
+    "ability": "Bushwhack",
+    "labels": [
+     "Радиус"
+    ],
+    "icon": "hoodwink_bushwhack-64.webp"
+   },
+   {
+    "id": "bushwhack-c621d8e0",
+    "ability": "Bushwhack",
+    "labels": [
+     "Суммарный урон"
+    ],
+    "icon": "hoodwink_bushwhack-64.webp"
+   },
+   {
+    "id": "bushwhack-45ece7cb",
+    "ability": "Bushwhack",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "hoodwink_bushwhack-64.webp"
+   },
+   {
+    "id": "bushwhack-508d06ba",
+    "ability": "Bushwhack",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "hoodwink_bushwhack-64.webp"
+   },
+   {
+    "id": "scurry-fb382de2",
+    "ability": "Scurry",
+    "labels": [
+     "Доп. скорость передвижения"
+    ],
+    "icon": "hoodwink_scurry-64.webp"
+   },
+   {
+    "id": "scurry-3cf29316",
+    "ability": "Scurry",
+    "labels": [
+     "Длительность"
+    ],
+    "icon": "hoodwink_scurry-64.webp"
+   },
+   {
+    "id": "scurry-508d06ba",
+    "ability": "Scurry",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "hoodwink_scurry-64.webp"
+   },
+   {
+    "id": "decoy-45ece7cb",
+    "ability": "Decoy",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "hoodwink_decoy-64.webp"
+   },
+   {
+    "id": "decoy-09153846",
+    "ability": "Decoy",
+    "labels": [
+     "Урон от Sharpshooter",
+     "Радиус оглушения"
+    ],
+    "icon": "hoodwink_decoy-64.webp"
+   },
+   {
+    "id": "huntersboomerang-5c882927",
+    "ability": "Hunter's Boomerang",
+    "labels": [
+     "Урон",
+     "Доп. урон от заклинаний"
+    ],
+    "icon": "hoodwink_hunters_boomerang-64.webp"
+   },
+   {
+    "id": "huntersboomerang-45ece7cb",
+    "ability": "Hunter's Boomerang",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "hoodwink_hunters_boomerang-64.webp"
+   },
+   {
+    "id": "sharpshooter-2e897aaf",
+    "ability": "Sharpshooter",
+    "labels": [
+     "Макс. урон"
+    ],
+    "icon": "hoodwink_sharpshooter-64.webp"
+   },
+   {
+    "id": "sharpshooter-45ece7cb",
+    "ability": "Sharpshooter",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "hoodwink_sharpshooter-64.webp"
+   },
+   {
+    "id": "sharpshooter-508d06ba",
+    "ability": "Sharpshooter",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "hoodwink_sharpshooter-64.webp"
+   },
+   {
+    "id": "mistwoodswayfarer-3d6ec815",
+    "ability": "Mistwoods Wayfarer",
+    "labels": [
+     "Шанс срабатывания"
+    ],
+    "icon": "hoodwink_mistwoods_wayfarer-64.webp"
+   }
+  ],
+  "Invoker": [
+   {
+    "id": "quas-508d06ba",
+    "ability": "Quas",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "invoker_quas-64.webp"
+   },
+   {
+    "id": "wex-508d06ba",
+    "ability": "Wex",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "invoker_wex-64.webp"
+   },
+   {
+    "id": "exort-508d06ba",
+    "ability": "Exort",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "invoker_exort-64.webp"
+   },
+   {
+    "id": "coldsnap-45ece7cb",
+    "ability": "Cold Snap",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "invoker_cold_snap-64.webp"
+   },
+   {
+    "id": "coldsnap-cdb97905",
+    "ability": "Cold Snap",
+    "labels": [
+     "Урон от заморозки (Quas)",
+     "Длительность Cold Snap (Quas)"
+    ],
+    "icon": "invoker_cold_snap-64.webp"
+   },
+   {
+    "id": "ghostwalk-45ece7cb",
+    "ability": "Ghost Walk",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "invoker_ghost_walk-64.webp"
+   },
+   {
+    "id": "ghostwalk-aadd6aa3",
+    "ability": "Ghost Walk",
+    "labels": [
+     "Скорость владельца (Wex)",
+     "Восстановление здоровья (Quas)"
+    ],
+    "icon": "invoker_ghost_walk-64.webp"
+   },
+   {
+    "id": "tornado-45ece7cb",
+    "ability": "Tornado",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "invoker_tornado-64.webp"
+   },
+   {
+    "id": "tornado-df72f9fd",
+    "ability": "Tornado",
+    "labels": [
+     "Базовый урон",
+     "Дальность перемещения (Wex)"
+    ],
+    "icon": "invoker_tornado-64.webp"
+   },
+   {
+    "id": "emp-45ece7cb",
+    "ability": "E.M.P.",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "invoker_emp-64.webp"
+   },
+   {
+    "id": "emp-dcc76dd3",
+    "ability": "E.M.P.",
+    "labels": [
+     "Мана за поражённое существо",
+     "Мана за поражённого капитана",
+     "Урон (Wex)"
+    ],
+    "icon": "invoker_emp-64.webp"
+   },
+   {
+    "id": "emp-5ec87887",
+    "ability": "E.M.P.",
+    "labels": [
+     "Радиус"
+    ],
+    "icon": "invoker_emp-64.webp"
+   },
+   {
+    "id": "alacrity-45ece7cb",
+    "ability": "Alacrity",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "invoker_alacrity-64.webp"
+   },
+   {
+    "id": "alacrity-51292c21",
+    "ability": "Alacrity",
+    "labels": [
+     "Доп. скорость атаки (Wex)",
+     "Длительность",
+     "Дополнительный урон (Exort)"
+    ],
+    "icon": "invoker_alacrity-64.webp"
+   },
+   {
+    "id": "chaosmeteor-45ece7cb",
+    "ability": "Chaos Meteor",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "invoker_chaos_meteor-64.webp"
+   },
+   {
+    "id": "chaosmeteor-3af6ca1d",
+    "ability": "Chaos Meteor",
+    "labels": [
+     "Урон от горения в секунду (Exort)",
+     "Дальность перемещения (Wex)",
+     "Урон при касании (Exort)"
+    ],
+    "icon": "invoker_chaos_meteor-64.webp"
+   },
+   {
+    "id": "sunstrike-45ece7cb",
+    "ability": "Sun Strike",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "invoker_sun_strike-64.webp"
+   },
+   {
+    "id": "sunstrike-5d3ed47a",
+    "ability": "Sun Strike",
+    "labels": [
+     "Радиус",
+     "Урон (Exort)"
+    ],
+    "icon": "invoker_sun_strike-64.webp"
+   },
+   {
+    "id": "forgespirit-45ece7cb",
+    "ability": "Forge Spirit",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "invoker_forge_spirit-64.webp"
+   },
+   {
+    "id": "forgespirit-25f3068b",
+    "ability": "Forge Spirit",
+    "labels": [
+     "Урон (Exort)",
+     "Здоровье (Quas)"
+    ],
+    "icon": "invoker_forge_spirit-64.webp"
+   },
+   {
+    "id": "forgespirit-5b0dec8d",
+    "ability": "Forge Spirit",
+    "labels": [
+     "Число духов (Exort)",
+     "Число духов (Quas)"
+    ],
+    "icon": "invoker_forge_spirit-64.webp"
+   },
+   {
+    "id": "icewall-45ece7cb",
+    "ability": "Ice Wall",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "invoker_ice_wall-64.webp"
+   },
+   {
+    "id": "icewall-5bb08ec4",
+    "ability": "Ice Wall",
+    "labels": [
+     "Урон в секунду (Exort)",
+     "Время действия (Quas)"
+    ],
+    "icon": "invoker_ice_wall-64.webp"
+   },
+   {
+    "id": "deafeningblast-45ece7cb",
+    "ability": "Deafening Blast",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "invoker_deafening_blast-64.webp"
+   },
+   {
+    "id": "deafeningblast-974ba534",
+    "ability": "Deafening Blast",
+    "labels": [
+     "Урон (Exort)",
+     "Длительность толчка (Quas)"
+    ],
+    "icon": "invoker_deafening_blast-64.webp"
+   }
+  ],
+  "Keeper of the Light": [
+   {
+    "id": "illuminate-2e897aaf",
+    "ability": "Illuminate",
+    "labels": [
+     "Макс. урон"
+    ],
+    "icon": "keeper_of_the_light_illuminate-64.webp"
+   },
+   {
+    "id": "illuminate-9306bb2c",
+    "ability": "Illuminate",
+    "labels": [
+     "Расстояние"
+    ],
+    "icon": "keeper_of_the_light_illuminate-64.webp"
+   },
+   {
+    "id": "illuminate-45ece7cb",
+    "ability": "Illuminate",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "keeper_of_the_light_illuminate-64.webp"
+   },
+   {
+    "id": "blindinglight-3cf29316",
+    "ability": "Blinding Light",
+    "labels": [
+     "Длительность"
+    ],
+    "icon": "keeper_of_the_light_blinding_light-64.webp"
+   },
+   {
+    "id": "blindinglight-45ece7cb",
+    "ability": "Blinding Light",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "keeper_of_the_light_blinding_light-64.webp"
+   },
+   {
+    "id": "blindinglight-508d06ba",
+    "ability": "Blinding Light",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "keeper_of_the_light_blinding_light-64.webp"
+   },
+   {
+    "id": "blindinglight-a0847f33",
+    "ability": "Blinding Light",
+    "labels": [
+     "Урон"
+    ],
+    "icon": "keeper_of_the_light_blinding_light-64.webp"
+   },
+   {
+    "id": "chakramagic-5f79f90e",
+    "ability": "Chakra Magic",
+    "labels": [
+     "Восстановление маны"
+    ],
+    "icon": "keeper_of_the_light_chakra_magic-64.webp"
+   },
+   {
+    "id": "chakramagic-1f156177",
+    "ability": "Chakra Magic",
+    "labels": [
+     "Уменьшение перезарядок"
+    ],
+    "icon": "keeper_of_the_light_chakra_magic-64.webp"
+   },
+   {
+    "id": "chakramagic-98c81844",
+    "ability": "Chakra Magic",
+    "labels": [
+     "Перезарядка"
+    ],
+    "icon": "keeper_of_the_light_chakra_magic-64.webp"
+   },
+   {
+    "id": "chakramagic-508d06ba",
+    "ability": "Chakra Magic",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "keeper_of_the_light_chakra_magic-64.webp"
+   },
+   {
+    "id": "willowisp-a0847f33",
+    "ability": "Will-O-Wisp",
+    "labels": [
+     "Урон"
+    ],
+    "icon": "keeper_of_the_light_will_o_wisp-64.webp"
+   },
+   {
+    "id": "spiritform-11fdc880",
+    "ability": "Spirit Form",
+    "labels": [
+     "Длительность",
+     "Бонус к дальности заклинаний"
+    ],
+    "icon": "keeper_of_the_light_spirit_form-64.webp"
+   },
+   {
+    "id": "spiritform-8998277a",
+    "ability": "Spirit Form",
+    "labels": [
+     "Лечение от Illuminate"
+    ],
+    "icon": "keeper_of_the_light_spirit_form-64.webp"
+   },
+   {
+    "id": "spiritform-45ece7cb",
+    "ability": "Spirit Form",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "keeper_of_the_light_spirit_form-64.webp"
+   },
+   {
+    "id": "spiritform-508d06ba",
+    "ability": "Spirit Form",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "keeper_of_the_light_spirit_form-64.webp"
+   },
+   {
+    "id": "brightspeed-fb382de2",
+    "ability": "Bright Speed",
+    "labels": [
+     "Доп. скорость передвижения"
+    ],
+    "icon": "keeper_of_the_light_bright_speed-64.webp"
+   }
+  ],
+  "Kez": [
+   {
+    "id": "echoslash-cfd0634f",
+    "ability": "Echo Slash",
+    "labels": [
+     "Урон от атаки"
+    ],
+    "icon": "kez_echo_slash-64.webp"
+   },
+   {
+    "id": "echoslash-45ece7cb",
+    "ability": "Echo Slash",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "kez_echo_slash-64.webp"
+   },
+   {
+    "id": "echoslash-508d06ba",
+    "ability": "Echo Slash",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "kez_echo_slash-64.webp"
+   },
+   {
+    "id": "grapplingclaw-ae6e5bfa",
+    "ability": "Grappling Claw",
+    "labels": [
+     "Дальность применения",
+     "Скорость притягивания"
+    ],
+    "icon": "kez_grappling_claw-64.webp"
+   },
+   {
+    "id": "grapplingclaw-45ece7cb",
+    "ability": "Grappling Claw",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "kez_grappling_claw-64.webp"
+   },
+   {
+    "id": "grapplingclaw-508d06ba",
+    "ability": "Grappling Claw",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "kez_grappling_claw-64.webp"
+   },
+   {
+    "id": "kazuraikatana-289cdc46",
+    "ability": "Kazurai Katana",
+    "labels": [
+     "Урон в секунду"
+    ],
+    "icon": "kez_kazurai_katana-64.webp"
+   },
+   {
+    "id": "kazuraikatana-508d06ba",
+    "ability": "Kazurai Katana",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "kez_kazurai_katana-64.webp"
+   },
+   {
+    "id": "kazuraikatana-45ece7cb",
+    "ability": "Kazurai Katana",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "kez_kazurai_katana-64.webp"
+   },
+   {
+    "id": "raptordance-fb560e6c",
+    "ability": "Raptor Dance",
+    "labels": [
+     "Число ударов"
+    ],
+    "icon": "kez_raptor_dance-64.webp"
+   },
+   {
+    "id": "raptordance-9f4eada1",
+    "ability": "Raptor Dance",
+    "labels": [
+     "Радиус ударов"
+    ],
+    "icon": "kez_raptor_dance-64.webp"
+   },
+   {
+    "id": "raptordance-40ced904",
+    "ability": "Raptor Dance",
+    "labels": [
+     "Базовый урон"
+    ],
+    "icon": "kez_raptor_dance-64.webp"
+   },
+   {
+    "id": "raptordance-45ece7cb",
+    "ability": "Raptor Dance",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "kez_raptor_dance-64.webp"
+   },
+   {
+    "id": "raptordance-508d06ba",
+    "ability": "Raptor Dance",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "kez_raptor_dance-64.webp"
+   },
+   {
+    "id": "falconrush-45ece7cb",
+    "ability": "Falcon Rush",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "kez_falcon_rush-64.webp"
+   },
+   {
+    "id": "falconrush-508d06ba",
+    "ability": "Falcon Rush",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "kez_falcon_rush-64.webp"
+   },
+   {
+    "id": "falconrush-3cf29316",
+    "ability": "Falcon Rush",
+    "labels": [
+     "Длительность"
+    ],
+    "icon": "kez_falcon_rush-64.webp"
+   },
+   {
+    "id": "falconrush-08f605d7",
+    "ability": "Falcon Rush",
+    "labels": [
+     "Урон повторных атак"
+    ],
+    "icon": "kez_falcon_rush-64.webp"
+   },
+   {
+    "id": "talontoss-45ece7cb",
+    "ability": "Talon Toss",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "kez_talon_toss-64.webp"
+   },
+   {
+    "id": "talontoss-508d06ba",
+    "ability": "Talon Toss",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "kez_talon_toss-64.webp"
+   },
+   {
+    "id": "talontoss-a0847f33",
+    "ability": "Talon Toss",
+    "labels": [
+     "Урон"
+    ],
+    "icon": "kez_talon_toss-64.webp"
+   },
+   {
+    "id": "talontoss-63d9351f",
+    "ability": "Talon Toss",
+    "labels": [
+     "Число отскоков"
+    ],
+    "icon": "kez_talon_toss-64.webp"
+   },
+   {
+    "id": "shodosai-508d06ba",
+    "ability": "Shodo Sai",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "kez_shodo_sai-64.webp"
+   },
+   {
+    "id": "shodosai-ec30d197",
+    "ability": "Shodo Sai",
+    "labels": [
+     "Критический урон"
+    ],
+    "icon": "kez_shodo_sai-64.webp"
+   },
+   {
+    "id": "shodosai-c8151429",
+    "ability": "Shodo Sai",
+    "labels": [
+     "Шанс критической атаки"
+    ],
+    "icon": "kez_shodo_sai-64.webp"
+   },
+   {
+    "id": "shodosai-45ece7cb",
+    "ability": "Shodo Sai",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "kez_shodo_sai-64.webp"
+   },
+   {
+    "id": "ravensveil-24b9e464",
+    "ability": "Raven's Veil",
+    "labels": [
+     "Длит. невидимости",
+     "Доп. скорость передвижения"
+    ],
+    "icon": "kez_ravens_veil-64.webp"
+   },
+   {
+    "id": "ravensveil-45ece7cb",
+    "ability": "Raven's Veil",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "kez_ravens_veil-64.webp"
+   },
+   {
+    "id": "ravensveil-508d06ba",
+    "ability": "Raven's Veil",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "kez_ravens_veil-64.webp"
+   }
+  ],
+  "Kunkka": [
+   {
+    "id": "torrent-a0847f33",
+    "ability": "Torrent",
+    "labels": [
+     "Урон"
+    ],
+    "icon": "kunkka_torrent-64.webp"
+   },
+   {
+    "id": "torrent-f41c56cc",
+    "ability": "Torrent",
+    "labels": [
+     "Радиус",
+     "Замедление передвижения"
+    ],
+    "icon": "kunkka_torrent-64.webp"
+   },
+   {
+    "id": "torrent-45ece7cb",
+    "ability": "Torrent",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "kunkka_torrent-64.webp"
+   },
+   {
+    "id": "torrent-508d06ba",
+    "ability": "Torrent",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "kunkka_torrent-64.webp"
+   },
+   {
+    "id": "tidebringer-0ade6401",
+    "ability": "Tidebringer",
+    "labels": [
+     "Дополнительный урон",
+     "Прорубающий урон"
+    ],
+    "icon": "kunkka_tidebringer-64.webp"
+   },
+   {
+    "id": "tidebringer-79439040",
+    "ability": "Tidebringer",
+    "labels": [
+     "Дальность прорубания"
+    ],
+    "icon": "kunkka_tidebringer-64.webp"
+   },
+   {
+    "id": "tidebringer-98c81844",
+    "ability": "Tidebringer",
+    "labels": [
+     "Перезарядка"
+    ],
+    "icon": "kunkka_tidebringer-64.webp"
+   },
+   {
+    "id": "tidebringer-508d06ba",
+    "ability": "Tidebringer",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "kunkka_tidebringer-64.webp"
+   },
+   {
+    "id": "xmarksthespot-508d06ba",
+    "ability": "X Marks the Spot",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "kunkka_x_marks_the_spot-64.webp"
+   },
+   {
+    "id": "xmarksthespot-4caff6fe",
+    "ability": "X Marks the Spot",
+    "labels": [
+     "Урон от возвращения"
+    ],
+    "icon": "kunkka_x_marks_the_spot-64.webp"
+   },
+   {
+    "id": "xmarksthespot-4a5d31a8",
+    "ability": "X Marks the Spot",
+    "labels": [
+     "Доп. скорость передвижения",
+     "Доп. броня"
+    ],
+    "icon": "kunkka_x_marks_the_spot-64.webp"
+   },
+   {
+    "id": "admiralsrum-d65201b1",
+    "ability": "Admiral's Rum",
+    "labels": [
+     "Откладываемый урон",
+     "Перезарядка"
+    ],
+    "icon": "kunkka_admirals_rum-64.webp"
+   },
+   {
+    "id": "tidalwave-a0847f33",
+    "ability": "Tidal Wave",
+    "labels": [
+     "Урон"
+    ],
+    "icon": "kunkka_tidal_wave-64.webp"
+   },
+   {
+    "id": "tidalwave-435275b2",
+    "ability": "Tidal Wave",
+    "labels": [
+     "Радиус",
+     "Длительность толчка"
+    ],
+    "icon": "kunkka_tidal_wave-64.webp"
+   },
+   {
+    "id": "ghostship-a0847f33",
+    "ability": "Ghostship",
+    "labels": [
+     "Урон"
+    ],
+    "icon": "kunkka_ghostship-64.webp"
+   },
+   {
+    "id": "ghostship-fbd7eea1",
+    "ability": "Ghostship",
+    "labels": [
+     "Ширина",
+     "Длительность оглушения"
+    ],
+    "icon": "kunkka_ghostship-64.webp"
+   },
+   {
+    "id": "ghostship-45ece7cb",
+    "ability": "Ghostship",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "kunkka_ghostship-64.webp"
+   },
+   {
+    "id": "ghostship-508d06ba",
+    "ability": "Ghostship",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "kunkka_ghostship-64.webp"
+   },
+   {
+    "id": "ghostship-439a22a4",
+    "ability": "Ghostship",
+    "labels": [
+     "Число доп. кораблей"
+    ],
+    "icon": "kunkka_ghostship-64.webp"
+   },
+   {
+    "id": "ghostship-00b3cba2",
+    "ability": "Ghostship",
+    "labels": [
+     "Урон ядер",
+     "Число залпов"
+    ],
+    "icon": "kunkka_ghostship-64.webp"
+   }
+  ],
+  "Largo": [
+   {
+    "id": "catchylick-dac74842",
+    "ability": "Catchy Lick",
+    "labels": [
+     "Доп. восстановление здоровья",
+     "Урон"
+    ],
+    "icon": "largo_catchy_lick-64.webp"
+   },
+   {
+    "id": "catchylick-45ece7cb",
+    "ability": "Catchy Lick",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "largo_catchy_lick-64.webp"
+   },
+   {
+    "id": "catchylick-a4a35c56",
+    "ability": "Catchy Lick",
+    "labels": [
+     "Дальность применения",
+     "Дальность притягивания врага",
+     "Дальность притягивания союзника"
+    ],
+    "icon": "largo_catchy_lick-64.webp"
+   },
+   {
+    "id": "catchylick-508d06ba",
+    "ability": "Catchy Lick",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "largo_catchy_lick-64.webp"
+   },
+   {
+    "id": "frogstomp-5ec87887",
+    "ability": "Frogstomp",
+    "labels": [
+     "Радиус"
+    ],
+    "icon": "largo_frogstomp-64.webp"
+   },
+   {
+    "id": "frogstomp-f594dbe3",
+    "ability": "Frogstomp",
+    "labels": [
+     "Урон за притоп",
+     "Число притопов"
+    ],
+    "icon": "largo_frogstomp-64.webp"
+   },
+   {
+    "id": "frogstomp-45ece7cb",
+    "ability": "Frogstomp",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "largo_frogstomp-64.webp"
+   },
+   {
+    "id": "frogstomp-508d06ba",
+    "ability": "Frogstomp",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "largo_frogstomp-64.webp"
+   },
+   {
+    "id": "croakofgenius-e0e95f58",
+    "ability": "Croak of Genius",
+    "labels": [
+     "Уменьшение расхода маны"
+    ],
+    "icon": "largo_croak_of_genius-64.webp"
+   },
+   {
+    "id": "croakofgenius-9b7823c3",
+    "ability": "Croak of Genius",
+    "labels": [
+     "Урон эха"
+    ],
+    "icon": "largo_croak_of_genius-64.webp"
+   },
+   {
+    "id": "croakofgenius-508d06ba",
+    "ability": "Croak of Genius",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "largo_croak_of_genius-64.webp"
+   },
+   {
+    "id": "encore-838d093c",
+    "ability": "Encore",
+    "labels": [
+     "Доп. длительность"
+    ],
+    "icon": "largo_encore-64.webp"
+   },
+   {
+    "id": "amphibianrhapsody-508d06ba",
+    "ability": "Amphibian Rhapsody",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "largo_amphibian_rhapsody-64.webp"
+   },
+   {
+    "id": "bullbellyblitz-a0847f33",
+    "ability": "Bullbelly Blitz",
+    "labels": [
+     "Урон"
+    ],
+    "icon": "largo_song_fight_song-64.webp"
+   },
+   {
+    "id": "hotfeethustle-fb382de2",
+    "ability": "Hotfeet Hustle",
+    "labels": [
+     "Доп. скорость передвижения"
+    ],
+    "icon": "largo_song_double_time-64.webp"
+   },
+   {
+    "id": "islandelixir-1ff35db6",
+    "ability": "Island Elixir",
+    "labels": [
+     "Лечение"
+    ],
+    "icon": "largo_song_good_vibrations-64.webp"
+   }
+  ],
+  "Legion Commander": [
+   {
+    "id": "overwhelmingodds-45ece7cb",
+    "ability": "Overwhelming Odds",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "legion_commander_overwhelming_odds-64.webp"
+   },
+   {
+    "id": "overwhelmingodds-f567a071",
+    "ability": "Overwhelming Odds",
+    "labels": [
+     "Урон за крипа",
+     "Урон за капитана"
+    ],
+    "icon": "legion_commander_overwhelming_odds-64.webp"
+   },
+   {
+    "id": "overwhelmingodds-6b52bd0f",
+    "ability": "Overwhelming Odds",
+    "labels": [
+     "Доп. скорость атаки"
+    ],
+    "icon": "legion_commander_overwhelming_odds-64.webp"
+   },
+   {
+    "id": "overwhelmingodds-508d06ba",
+    "ability": "Overwhelming Odds",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "legion_commander_overwhelming_odds-64.webp"
+   },
+   {
+    "id": "overwhelmingodds-c1b2c6da",
+    "ability": "Overwhelming Odds",
+    "labels": [
+     "Барьер за крипа",
+     "Барьер за капитана"
+    ],
+    "icon": "legion_commander_overwhelming_odds-64.webp"
+   },
+   {
+    "id": "overwhelmingodds-ba1f53f9",
+    "ability": "Overwhelming Odds",
+    "labels": [
+     "Длительность барьера"
+    ],
+    "icon": "legion_commander_overwhelming_odds-64.webp"
+   },
+   {
+    "id": "presstheattack-3cf29316",
+    "ability": "Press The Attack",
+    "labels": [
+     "Длительность"
+    ],
+    "icon": "legion_commander_press_the_attack-64.webp"
+   },
+   {
+    "id": "presstheattack-fb382de2",
+    "ability": "Press The Attack",
+    "labels": [
+     "Доп. скорость передвижения"
+    ],
+    "icon": "legion_commander_press_the_attack-64.webp"
+   },
+   {
+    "id": "presstheattack-152b2666",
+    "ability": "Press The Attack",
+    "labels": [
+     "Доп. восстановление здоровья"
+    ],
+    "icon": "legion_commander_press_the_attack-64.webp"
+   },
+   {
+    "id": "presstheattack-508d06ba",
+    "ability": "Press The Attack",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "legion_commander_press_the_attack-64.webp"
+   },
+   {
+    "id": "presstheattack-5ec87887",
+    "ability": "Press The Attack",
+    "labels": [
+     "Радиус"
+    ],
+    "icon": "legion_commander_press_the_attack-64.webp"
+   },
+   {
+    "id": "momentofcourage-420a1cfb",
+    "ability": "Moment of Courage",
+    "labels": [
+     "Вампиризм"
+    ],
+    "icon": "legion_commander_moment_of_courage-64.webp"
+   },
+   {
+    "id": "momentofcourage-a72d8bb6",
+    "ability": "Moment of Courage",
+    "labels": [
+     "Доля урона от атаки"
+    ],
+    "icon": "legion_commander_moment_of_courage-64.webp"
+   },
+   {
+    "id": "momentofcourage-508d06ba",
+    "ability": "Moment of Courage",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "legion_commander_moment_of_courage-64.webp"
+   },
+   {
+    "id": "outfightthem-da6b71aa",
+    "ability": "Outfight Them!",
+    "labels": [
+     "Доп. броня"
+    ],
+    "icon": "legion_commander_outfight_them-64.webp"
+   },
+   {
+    "id": "gladiatorsunite-dc97e26f",
+    "ability": "Gladiators, Unite!",
+    "labels": [
+     "Радиус",
+     "Продолжительность"
+    ],
+    "icon": "legion_commander_gladiators_unite-64.webp"
+   },
+   {
+    "id": "gladiatorsunite-b19360f5",
+    "ability": "Gladiators, Unite!",
+    "labels": [
+     "Доп. урон за убитого крипа",
+     "Доп. урон за убитого капитана",
+     "Макс. постоянный урон за применение"
+    ],
+    "icon": "legion_commander_gladiators_unite-64.webp"
+   },
+   {
+    "id": "gladiatorsunite-45ece7cb",
+    "ability": "Gladiators, Unite!",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "legion_commander_gladiators_unite-64.webp"
+   },
+   {
+    "id": "gladiatorsunite-508d06ba",
+    "ability": "Gladiators, Unite!",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "legion_commander_gladiators_unite-64.webp"
+   }
+  ],
+  "Lina": [
+   {
+    "id": "dragonslave-a0847f33",
+    "ability": "Dragon Slave",
+    "labels": [
+     "Урон"
+    ],
+    "icon": "lina_dragon_slave-64.webp"
+   },
+   {
+    "id": "dragonslave-ee8173df",
+    "ability": "Dragon Slave",
+    "labels": [
+     "Ширина",
+     "Конечная ширина"
+    ],
+    "icon": "lina_dragon_slave-64.webp"
+   },
+   {
+    "id": "dragonslave-45ece7cb",
+    "ability": "Dragon Slave",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "lina_dragon_slave-64.webp"
+   },
+   {
+    "id": "dragonslave-508d06ba",
+    "ability": "Dragon Slave",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "lina_dragon_slave-64.webp"
+   },
+   {
+    "id": "lightstrikearray-a0847f33",
+    "ability": "Light Strike Array",
+    "labels": [
+     "Урон"
+    ],
+    "icon": "lina_light_strike_array-64.webp"
+   },
+   {
+    "id": "lightstrikearray-b4c6b2a7",
+    "ability": "Light Strike Array",
+    "labels": [
+     "Радиус",
+     "Длительность оглушения"
+    ],
+    "icon": "lina_light_strike_array-64.webp"
+   },
+   {
+    "id": "lightstrikearray-45ece7cb",
+    "ability": "Light Strike Array",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "lina_light_strike_array-64.webp"
+   },
+   {
+    "id": "lightstrikearray-508d06ba",
+    "ability": "Light Strike Array",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "lina_light_strike_array-64.webp"
+   },
+   {
+    "id": "fierysoul-03f4c9e3",
+    "ability": "Fiery Soul",
+    "labels": [
+     "Макс. эффектов"
+    ],
+    "icon": "lina_fiery_soul-64.webp"
+   },
+   {
+    "id": "fierysoul-ed719997",
+    "ability": "Fiery Soul",
+    "labels": [
+     "Доп. скорость атаки",
+     "Доп. скорость передвижения"
+    ],
+    "icon": "lina_fiery_soul-64.webp"
+   },
+   {
+    "id": "fierysoul-508d06ba",
+    "ability": "Fiery Soul",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "lina_fiery_soul-64.webp"
+   },
+   {
+    "id": "flamecloak-3cf29316",
+    "ability": "Flame Cloak",
+    "labels": [
+     "Длительность"
+    ],
+    "icon": "lina_flame_cloak-64.webp"
+   },
+   {
+    "id": "flamecloak-a5e82238",
+    "ability": "Flame Cloak",
+    "labels": [
+     "Доп. урон от заклинаний",
+     "Сопротивление магии"
+    ],
+    "icon": "lina_flame_cloak-64.webp"
+   },
+   {
+    "id": "slowburn-d13829e1",
+    "ability": "Slow Burn",
+    "labels": [
+     "Урон от горения"
+    ],
+    "icon": "lina_slow_burn-64.webp"
+   },
+   {
+    "id": "lagunablade-a0847f33",
+    "ability": "Laguna Blade",
+    "labels": [
+     "Урон"
+    ],
+    "icon": "lina_laguna_blade-64.webp"
+   },
+   {
+    "id": "lagunablade-45ece7cb",
+    "ability": "Laguna Blade",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "lina_laguna_blade-64.webp"
+   },
+   {
+    "id": "lagunablade-508d06ba",
+    "ability": "Laguna Blade",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "lina_laguna_blade-64.webp"
+   }
+  ],
+  "Marci": [
+   {
+    "id": "dispose-a0847f33",
+    "ability": "Dispose",
+    "labels": [
+     "Урон"
+    ],
+    "icon": "marci_grapple-64.webp"
+   },
+   {
+    "id": "dispose-bc182649",
+    "ability": "Dispose",
+    "labels": [
+     "Длительность замедления",
+     "Замедление передвижения",
+     "Радиус"
+    ],
+    "icon": "marci_grapple-64.webp"
+   },
+   {
+    "id": "dispose-45ece7cb",
+    "ability": "Dispose",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "marci_grapple-64.webp"
+   },
+   {
+    "id": "dispose-508d06ba",
+    "ability": "Dispose",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "marci_grapple-64.webp"
+   },
+   {
+    "id": "rebound-1ec6184b",
+    "ability": "Rebound",
+    "labels": [
+     "Урон по области",
+     "Длительность оглушения"
+    ],
+    "icon": "marci_companion_run-64.webp"
+   },
+   {
+    "id": "rebound-5f0a5188",
+    "ability": "Rebound",
+    "labels": [
+     "Дальность применения",
+     "Дальность скачка и применения"
+    ],
+    "icon": "marci_companion_run-64.webp"
+   },
+   {
+    "id": "rebound-45ece7cb",
+    "ability": "Rebound",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "marci_companion_run-64.webp"
+   },
+   {
+    "id": "rebound-508d06ba",
+    "ability": "Rebound",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "marci_companion_run-64.webp"
+   },
+   {
+    "id": "bodyguard-420a1cfb",
+    "ability": "Bodyguard",
+    "labels": [
+     "Вампиризм"
+    ],
+    "icon": "marci_bodyguard-64.webp"
+   },
+   {
+    "id": "bodyguard-4ba6854d",
+    "ability": "Bodyguard",
+    "labels": [
+     "Доп. урон атак от базового"
+    ],
+    "icon": "marci_bodyguard-64.webp"
+   },
+   {
+    "id": "bodyguard-c1f0d574",
+    "ability": "Bodyguard",
+    "labels": [
+     "Здоровье общего барьера",
+     "Длительность"
+    ],
+    "icon": "marci_bodyguard-64.webp"
+   },
+   {
+    "id": "bodyguard-508d06ba",
+    "ability": "Bodyguard",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "marci_bodyguard-64.webp"
+   },
+   {
+    "id": "specialdelivery-ecede14b",
+    "ability": "Special Delivery",
+    "labels": [
+     "Радиус",
+     "Урон"
+    ],
+    "icon": "marci_special_delivery-64.webp"
+   },
+   {
+    "id": "unleash-13b4e552",
+    "ability": "Unleash",
+    "labels": [
+     "Длительность",
+     "Ударов в комбинации ярости"
+    ],
+    "icon": "marci_unleash-64.webp"
+   },
+   {
+    "id": "unleash-4f51cb83",
+    "ability": "Unleash",
+    "labels": [
+     "Радиус пульсации",
+     "Урон от пульсации"
+    ],
+    "icon": "marci_unleash-64.webp"
+   },
+   {
+    "id": "unleash-45ece7cb",
+    "ability": "Unleash",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "marci_unleash-64.webp"
+   },
+   {
+    "id": "unleash-508d06ba",
+    "ability": "Unleash",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "marci_unleash-64.webp"
+   }
+  ],
+  "Mars": [
+   {
+    "id": "spearofmars-a0847f33",
+    "ability": "Spear of Mars",
+    "labels": [
+     "Урон"
+    ],
+    "icon": "mars_spear-64.webp"
+   },
+   {
+    "id": "spearofmars-c1e2102b",
+    "ability": "Spear of Mars",
+    "labels": [
+     "Длительность оглушения",
+     "Ширина копья"
+    ],
+    "icon": "mars_spear-64.webp"
+   },
+   {
+    "id": "spearofmars-45ece7cb",
+    "ability": "Spear of Mars",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "mars_spear-64.webp"
+   },
+   {
+    "id": "spearofmars-508d06ba",
+    "ability": "Spear of Mars",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "mars_spear-64.webp"
+   },
+   {
+    "id": "spearofmars-81385226",
+    "ability": "Spear of Mars",
+    "labels": [
+     "Макс. пронзённых капитанов",
+     "Урон копья в секунду"
+    ],
+    "icon": "mars_spear-64.webp"
+   },
+   {
+    "id": "godsrebuke-ec30d197",
+    "ability": "God's Rebuke",
+    "labels": [
+     "Критический урон"
+    ],
+    "icon": "mars_gods_rebuke-64.webp"
+   },
+   {
+    "id": "godsrebuke-b81f53d9",
+    "ability": "God's Rebuke",
+    "labels": [
+     "Доп. урон по капитанам и боссам"
+    ],
+    "icon": "mars_gods_rebuke-64.webp"
+   },
+   {
+    "id": "godsrebuke-45ece7cb",
+    "ability": "God's Rebuke",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "mars_gods_rebuke-64.webp"
+   },
+   {
+    "id": "godsrebuke-508d06ba",
+    "ability": "God's Rebuke",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "mars_gods_rebuke-64.webp"
+   },
+   {
+    "id": "bulwark-1f9bc93a",
+    "ability": "Bulwark",
+    "labels": [
+     "Снижение урона спереди",
+     "Снижение урона сбоку"
+    ],
+    "icon": "mars_bulwark-64.webp"
+   },
+   {
+    "id": "bulwark-ade5eecd",
+    "ability": "Bulwark",
+    "labels": [
+     "Штраф к скорости при активации",
+     "Доп. броня"
+    ],
+    "icon": "mars_bulwark-64.webp"
+   },
+   {
+    "id": "bulwark-508d06ba",
+    "ability": "Bulwark",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "mars_bulwark-64.webp"
+   },
+   {
+    "id": "dauntless-4db82525",
+    "ability": "Dauntless",
+    "labels": [
+     "Восстановление здоровья за существо",
+     "Восстановление % здоровья за капитана",
+     "Восстановление % здоровья за босса"
+    ],
+    "icon": "mars-sq-96.webp"
+   },
+   {
+    "id": "arenaofblood-2d63294a",
+    "ability": "Arena of Blood",
+    "labels": [
+     "Урон копья"
+    ],
+    "icon": "mars_arena_of_blood-64.webp"
+   },
+   {
+    "id": "arenaofblood-3823cb8d",
+    "ability": "Arena of Blood",
+    "labels": [
+     "Восстановление здоровья союзников"
+    ],
+    "icon": "mars_arena_of_blood-64.webp"
+   },
+   {
+    "id": "arenaofblood-45ece7cb",
+    "ability": "Arena of Blood",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "mars_arena_of_blood-64.webp"
+   },
+   {
+    "id": "arenaofblood-508d06ba",
+    "ability": "Arena of Blood",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "mars_arena_of_blood-64.webp"
+   },
+   {
+    "id": "arenaofblood-6a89f801",
+    "ability": "Arena of Blood",
+    "labels": [
+     "Урон усиления за убийство",
+     "Лечение и мана за убийство"
+    ],
+    "icon": "mars_arena_of_blood-64.webp"
+   }
+  ],
+  "Mirana": [
+   {
+    "id": "starstorm-a0847f33",
+    "ability": "Starstorm",
+    "labels": [
+     "Урон"
+    ],
+    "icon": "mirana_starfall-64.webp"
+   },
+   {
+    "id": "starstorm-79148a65",
+    "ability": "Starstorm",
+    "labels": [
+     "Радиус",
+     "Радиус второй звезды"
+    ],
+    "icon": "mirana_starfall-64.webp"
+   },
+   {
+    "id": "starstorm-45ece7cb",
+    "ability": "Starstorm",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "mirana_starfall-64.webp"
+   },
+   {
+    "id": "starstorm-508d06ba",
+    "ability": "Starstorm",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "mirana_starfall-64.webp"
+   },
+   {
+    "id": "sacredarrow-708b427a",
+    "ability": "Sacred Arrow",
+    "labels": [
+     "Макс. дополнительный урон"
+    ],
+    "icon": "mirana_arrow-64.webp"
+   },
+   {
+    "id": "sacredarrow-45ece7cb",
+    "ability": "Sacred Arrow",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "mirana_arrow-64.webp"
+   },
+   {
+    "id": "sacredarrow-508d06ba",
+    "ability": "Sacred Arrow",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "mirana_arrow-64.webp"
+   },
+   {
+    "id": "leap-c73f5424",
+    "ability": "Leap",
+    "labels": [
+     "Зарядов"
+    ],
+    "icon": "mirana_leap-64.webp"
+   },
+   {
+    "id": "leap-d353faf9",
+    "ability": "Leap",
+    "labels": [
+     "Доп. скорость",
+     "Бонус к скорости атаки"
+    ],
+    "icon": "mirana_leap-64.webp"
+   },
+   {
+    "id": "leap-508d06ba",
+    "ability": "Leap",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "mirana_leap-64.webp"
+   },
+   {
+    "id": "celestialquiver-4dedce6c",
+    "ability": "Celestial Quiver",
+    "labels": [
+     "Перезарядка",
+     "Доп. урон"
+    ],
+    "icon": "mirana_celestial_quiver-64.webp"
+   },
+   {
+    "id": "solarflare-ab727f26",
+    "ability": "Solar Flare",
+    "labels": [
+     "Макс. скорость атаки",
+     "Макс. урон"
+    ],
+    "icon": "mirana_solar_flare-64.webp"
+   },
+   {
+    "id": "solarflare-3cf29316",
+    "ability": "Solar Flare",
+    "labels": [
+     "Длительность"
+    ],
+    "icon": "mirana_solar_flare-64.webp"
+   },
+   {
+    "id": "solarflare-45ece7cb",
+    "ability": "Solar Flare",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "mirana_solar_flare-64.webp"
+   },
+   {
+    "id": "solarflare-508d06ba",
+    "ability": "Solar Flare",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "mirana_solar_flare-64.webp"
+   }
+  ],
+  "Muerta": [
+   {
+    "id": "deadshot-45ece7cb",
+    "ability": "Dead Shot",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "muerta_dead_shot-64.webp"
+   },
+   {
+    "id": "deadshot-a0847f33",
+    "ability": "Dead Shot",
+    "labels": [
+     "Урон"
+    ],
+    "icon": "muerta_dead_shot-64.webp"
+   },
+   {
+    "id": "deadshot-4482e341",
+    "ability": "Dead Shot",
+    "labels": [
+     "Радиус",
+     "Конечный радиус рикошета"
+    ],
+    "icon": "muerta_dead_shot-64.webp"
+   },
+   {
+    "id": "deadshot-508d06ba",
+    "ability": "Dead Shot",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "muerta_dead_shot-64.webp"
+   },
+   {
+    "id": "deadshot-eb6ef142",
+    "ability": "Dead Shot",
+    "labels": [
+     "Расширение рикошета в секунду"
+    ],
+    "icon": "muerta_dead_shot-64.webp"
+   },
+   {
+    "id": "thecalling-edaf4e26",
+    "ability": "The Calling",
+    "labels": [
+     "Число призраков",
+     "Макс. скорость"
+    ],
+    "icon": "muerta_the_calling-64.webp"
+   },
+   {
+    "id": "thecalling-5ec87887",
+    "ability": "The Calling",
+    "labels": [
+     "Радиус"
+    ],
+    "icon": "muerta_the_calling-64.webp"
+   },
+   {
+    "id": "thecalling-508d06ba",
+    "ability": "The Calling",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "muerta_the_calling-64.webp"
+   },
+   {
+    "id": "thecalling-a0847f33",
+    "ability": "The Calling",
+    "labels": [
+     "Урон"
+    ],
+    "icon": "muerta_the_calling-64.webp"
+   },
+   {
+    "id": "thecalling-45ece7cb",
+    "ability": "The Calling",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "muerta_the_calling-64.webp"
+   },
+   {
+    "id": "gunslinger-fcccb375",
+    "ability": "Gunslinger",
+    "labels": [
+     "Шанс"
+    ],
+    "icon": "muerta_gunslinger-64.webp"
+   },
+   {
+    "id": "gunslinger-907c9550",
+    "ability": "Gunslinger",
+    "labels": [
+     "Дополнительный урон"
+    ],
+    "icon": "muerta_gunslinger-64.webp"
+   },
+   {
+    "id": "gunslinger-508d06ba",
+    "ability": "Gunslinger",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "muerta_gunslinger-64.webp"
+   },
+   {
+    "id": "spectralblast-45ece7cb",
+    "ability": "Spectral Blast",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "muerta_spectral_slug-64.webp"
+   },
+   {
+    "id": "spectralblast-999525b1",
+    "ability": "Spectral Blast",
+    "labels": [
+     "Урон",
+     "Макс. дальность отталкивания"
+    ],
+    "icon": "muerta_spectral_slug-64.webp"
+   },
+   {
+    "id": "piercetheveil-45ece7cb",
+    "ability": "Pierce the Veil",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "muerta_pierce_the_veil-64.webp"
+   },
+   {
+    "id": "piercetheveil-94ac6006",
+    "ability": "Pierce the Veil",
+    "labels": [
+     "Длительность эффекта"
+    ],
+    "icon": "muerta_pierce_the_veil-64.webp"
+   },
+   {
+    "id": "piercetheveil-ef35e537",
+    "ability": "Pierce the Veil",
+    "labels": [
+     "Доп. базовый урон"
+    ],
+    "icon": "muerta_pierce_the_veil-64.webp"
+   },
+   {
+    "id": "piercetheveil-508d06ba",
+    "ability": "Pierce the Veil",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "muerta_pierce_the_veil-64.webp"
+   },
+   {
+    "id": "supernatural-7b809ae6",
+    "ability": "Supernatural",
+    "labels": [
+     "Доп. урон от заклинаний за раунд"
+    ],
+    "icon": "muerta_supernatural-64.webp"
+   }
+  ],
+  "Oracle": [
+   {
+    "id": "fortunesend-a0847f33",
+    "ability": "Fortune's End",
+    "labels": [
+     "Урон"
+    ],
+    "icon": "oracle_fortunes_end-64.webp"
+   },
+   {
+    "id": "fortunesend-d4ccff69",
+    "ability": "Fortune's End",
+    "labels": [
+     "Мин. длительность обездвиживания",
+     "Макс. длительность обездвиживания",
+     "Радиус"
+    ],
+    "icon": "oracle_fortunes_end-64.webp"
+   },
+   {
+    "id": "fortunesend-45ece7cb",
+    "ability": "Fortune's End",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "oracle_fortunes_end-64.webp"
+   },
+   {
+    "id": "fortunesend-508d06ba",
+    "ability": "Fortune's End",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "oracle_fortunes_end-64.webp"
+   },
+   {
+    "id": "fatesedict-ba38fb6f",
+    "ability": "Fate's Edict",
+    "labels": [
+     "Снижение урона"
+    ],
+    "icon": "oracle_fates_edict-64.webp"
+   },
+   {
+    "id": "fatesedict-3cf29316",
+    "ability": "Fate's Edict",
+    "labels": [
+     "Длительность"
+    ],
+    "icon": "oracle_fates_edict-64.webp"
+   },
+   {
+    "id": "fatesedict-b1a8997c",
+    "ability": "Fate's Edict",
+    "labels": [
+     "Время восстановления заряда"
+    ],
+    "icon": "oracle_fates_edict-64.webp"
+   },
+   {
+    "id": "fatesedict-c8d183a1",
+    "ability": "Fate's Edict",
+    "labels": [
+     "Дальность применения",
+     "Расход маны"
+    ],
+    "icon": "oracle_fates_edict-64.webp"
+   },
+   {
+    "id": "purifyingflames-a0847f33",
+    "ability": "Purifying Flames",
+    "labels": [
+     "Урон"
+    ],
+    "icon": "oracle_purifying_flames-64.webp"
+   },
+   {
+    "id": "purifyingflames-0b982594",
+    "ability": "Purifying Flames",
+    "labels": [
+     "Лечение в секунду",
+     "Полное лечение"
+    ],
+    "icon": "oracle_purifying_flames-64.webp"
+   },
+   {
+    "id": "purifyingflames-45ece7cb",
+    "ability": "Purifying Flames",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "oracle_purifying_flames-64.webp"
+   },
+   {
+    "id": "purifyingflames-508d06ba",
+    "ability": "Purifying Flames",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "oracle_purifying_flames-64.webp"
+   },
+   {
+    "id": "rainofdestiny-69b33b0b",
+    "ability": "Rain of Destiny",
+    "labels": [
+     "Урон/лечение в секунду",
+     "Длительность",
+     "Радиус"
+    ],
+    "icon": "oracle_rain_of_destiny-64.webp"
+   },
+   {
+    "id": "rainofdestiny-45ece7cb",
+    "ability": "Rain of Destiny",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "oracle_rain_of_destiny-64.webp"
+   },
+   {
+    "id": "divinersdeck-c26178e4",
+    "ability": "Diviner's Deck",
+    "labels": [
+     "Бонусы карт таро"
+    ],
+    "icon": "oracle_diviners_deck-64.webp"
+   },
+   {
+    "id": "falsepromise-3cf29316",
+    "ability": "False Promise",
+    "labels": [
+     "Длительность"
+    ],
+    "icon": "oracle_false_promise-64.webp"
+   },
+   {
+    "id": "falsepromise-3e9a9643",
+    "ability": "False Promise",
+    "labels": [
+     "Усиление отсроченного лечения"
+    ],
+    "icon": "oracle_false_promise-64.webp"
+   },
+   {
+    "id": "falsepromise-45ece7cb",
+    "ability": "False Promise",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "oracle_false_promise-64.webp"
+   },
+   {
+    "id": "falsepromise-508d06ba",
+    "ability": "False Promise",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "oracle_false_promise-64.webp"
+   }
+  ],
+  "Snapfire": [
+   {
+    "id": "scatterblast-a0847f33",
+    "ability": "Scatterblast",
+    "labels": [
+     "Урон"
+    ],
+    "icon": "snapfire_scatterblast-64.webp"
+   },
+   {
+    "id": "scatterblast-a80d7527",
+    "ability": "Scatterblast",
+    "labels": [
+     "Дальность применения",
+     "Дальность выстрела в упор",
+     "Конечная ширина выстрела"
+    ],
+    "icon": "snapfire_scatterblast-64.webp"
+   },
+   {
+    "id": "scatterblast-45ece7cb",
+    "ability": "Scatterblast",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "snapfire_scatterblast-64.webp"
+   },
+   {
+    "id": "scatterblast-508d06ba",
+    "ability": "Scatterblast",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "snapfire_scatterblast-64.webp"
+   },
+   {
+    "id": "firesnapcookie-b7e13bda",
+    "ability": "Firesnap Cookie",
+    "labels": [
+     "Урон от приземления"
+    ],
+    "icon": "snapfire_firesnap_cookie-64.webp"
+   },
+   {
+    "id": "firesnapcookie-69ef108c",
+    "ability": "Firesnap Cookie",
+    "labels": [
+     "Радиус приземления"
+    ],
+    "icon": "snapfire_firesnap_cookie-64.webp"
+   },
+   {
+    "id": "firesnapcookie-45ece7cb",
+    "ability": "Firesnap Cookie",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "snapfire_firesnap_cookie-64.webp"
+   },
+   {
+    "id": "firesnapcookie-508d06ba",
+    "ability": "Firesnap Cookie",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "snapfire_firesnap_cookie-64.webp"
+   },
+   {
+    "id": "lilshredder-e0a0be5d",
+    "ability": "Lil' Shredder",
+    "labels": [
+     "Базовый урон",
+     "Урон от атаки"
+    ],
+    "icon": "snapfire_lil_shredder-64.webp"
+   },
+   {
+    "id": "lilshredder-8903a0da",
+    "ability": "Lil' Shredder",
+    "labels": [
+     "Число атак"
+    ],
+    "icon": "snapfire_lil_shredder-64.webp"
+   },
+   {
+    "id": "lilshredder-45ece7cb",
+    "ability": "Lil' Shredder",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "snapfire_lil_shredder-64.webp"
+   },
+   {
+    "id": "lilshredder-508d06ba",
+    "ability": "Lil' Shredder",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "snapfire_lil_shredder-64.webp"
+   },
+   {
+    "id": "mortimerkisses-50de1aa6",
+    "ability": "Mortimer Kisses",
+    "labels": [
+     "Урон от шара",
+     "Урон в секунду от лужи"
+    ],
+    "icon": "snapfire_mortimer_kisses-64.webp"
+   },
+   {
+    "id": "mortimerkisses-f29a27f6",
+    "ability": "Mortimer Kisses",
+    "labels": [
+     "Время действия лужи",
+     "Радиус попадания"
+    ],
+    "icon": "snapfire_mortimer_kisses-64.webp"
+   },
+   {
+    "id": "mortimerkisses-ac867cd0",
+    "ability": "Mortimer Kisses",
+    "labels": [
+     "Число шаров"
+    ],
+    "icon": "snapfire_mortimer_kisses-64.webp"
+   },
+   {
+    "id": "mortimerkisses-45ece7cb",
+    "ability": "Mortimer Kisses",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "snapfire_mortimer_kisses-64.webp"
+   },
+   {
+    "id": "mortimerkisses-508d06ba",
+    "ability": "Mortimer Kisses",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "snapfire_mortimer_kisses-64.webp"
+   },
+   {
+    "id": "boomstick-e0a74043",
+    "ability": "Boomstick",
+    "labels": [
+     "Макс. увеличение урона"
+    ],
+    "icon": "snapfire_boomstick-64.webp"
+   }
+  ],
+  "Sniper": [
+   {
+    "id": "shrapnel-a0847f33",
+    "ability": "Shrapnel",
+    "labels": [
+     "Урон"
+    ],
+    "icon": "sniper_shrapnel-64.webp"
+   },
+   {
+    "id": "shrapnel-5ec87887",
+    "ability": "Shrapnel",
+    "labels": [
+     "Радиус"
+    ],
+    "icon": "sniper_shrapnel-64.webp"
+   },
+   {
+    "id": "shrapnel-e98a9cb2",
+    "ability": "Shrapnel",
+    "labels": [
+     "Время восстановления заряда",
+     "Расход маны"
+    ],
+    "icon": "sniper_shrapnel-64.webp"
+   },
+   {
+    "id": "shrapnel-508d06ba",
+    "ability": "Shrapnel",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "sniper_shrapnel-64.webp"
+   },
+   {
+    "id": "headshot-999525b1",
+    "ability": "Headshot",
+    "labels": [
+     "Урон",
+     "Макс. дальность отталкивания"
+    ],
+    "icon": "sniper_headshot-64.webp"
+   },
+   {
+    "id": "headshot-fcccb375",
+    "ability": "Headshot",
+    "labels": [
+     "Шанс"
+    ],
+    "icon": "sniper_headshot-64.webp"
+   },
+   {
+    "id": "headshot-508d06ba",
+    "ability": "Headshot",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "sniper_headshot-64.webp"
+   },
+   {
+    "id": "takeaim-2c94a2f5",
+    "ability": "Take Aim",
+    "labels": [
+     "Доп. дальность атаки при активации",
+     "Доп. дальность атаки пассивно"
+    ],
+    "icon": "sniper_take_aim-64.webp"
+   },
+   {
+    "id": "takeaim-3cf29316",
+    "ability": "Take Aim",
+    "labels": [
+     "Длительность"
+    ],
+    "icon": "sniper_take_aim-64.webp"
+   },
+   {
+    "id": "takeaim-508d06ba",
+    "ability": "Take Aim",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "sniper_take_aim-64.webp"
+   },
+   {
+    "id": "concussivegrenade-e06edd5c",
+    "ability": "Concussive Grenade",
+    "labels": [
+     "Урон",
+     "Дальность толчка"
+    ],
+    "icon": "sniper_concussive_grenade-64.webp"
+   },
+   {
+    "id": "concussivegrenade-bc182649",
+    "ability": "Concussive Grenade",
+    "labels": [
+     "Радиус",
+     "Замедление передвижения",
+     "Длительность замедления"
+    ],
+    "icon": "sniper_concussive_grenade-64.webp"
+   },
+   {
+    "id": "keenscope-907c9550",
+    "ability": "Keen Scope",
+    "labels": [
+     "Дополнительный урон"
+    ],
+    "icon": "sniper_keen_scope-64.webp"
+   },
+   {
+    "id": "assassinate-a0847f33",
+    "ability": "Assassinate",
+    "labels": [
+     "Урон"
+    ],
+    "icon": "sniper_assassinate-64.webp"
+   },
+   {
+    "id": "assassinate-45ece7cb",
+    "ability": "Assassinate",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "sniper_assassinate-64.webp"
+   },
+   {
+    "id": "assassinate-508d06ba",
+    "ability": "Assassinate",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "sniper_assassinate-64.webp"
+   }
+  ],
+  "Spirit Breaker": [
+   {
+    "id": "chargeofdarkness-a27ae525",
+    "ability": "Charge of Darkness",
+    "labels": [
+     "Доп. скорость разбега"
+    ],
+    "icon": "spirit_breaker_charge_of_darkness-64.webp"
+   },
+   {
+    "id": "chargeofdarkness-45ece7cb",
+    "ability": "Charge of Darkness",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "spirit_breaker_charge_of_darkness-64.webp"
+   },
+   {
+    "id": "chargeofdarkness-508d06ba",
+    "ability": "Charge of Darkness",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "spirit_breaker_charge_of_darkness-64.webp"
+   },
+   {
+    "id": "bulldoze-6d2c3f37",
+    "ability": "Bulldoze",
+    "labels": [
+     "Скорость передвижения"
+    ],
+    "icon": "spirit_breaker_bulldoze-64.webp"
+   },
+   {
+    "id": "bulldoze-3cf29316",
+    "ability": "Bulldoze",
+    "labels": [
+     "Длительность"
+    ],
+    "icon": "spirit_breaker_bulldoze-64.webp"
+   },
+   {
+    "id": "bulldoze-45ece7cb",
+    "ability": "Bulldoze",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "spirit_breaker_bulldoze-64.webp"
+   },
+   {
+    "id": "bulldoze-508d06ba",
+    "ability": "Bulldoze",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "spirit_breaker_bulldoze-64.webp"
+   },
+   {
+    "id": "bulldoze-570a6eb6",
+    "ability": "Bulldoze",
+    "labels": [
+     "Барьер"
+    ],
+    "icon": "spirit_breaker_bulldoze-64.webp"
+   },
+   {
+    "id": "greaterbash-116d00c7",
+    "ability": "Greater Bash",
+    "labels": [
+     "Шанс оглушающего удара"
+    ],
+    "icon": "spirit_breaker_greater_bash-64.webp"
+   },
+   {
+    "id": "greaterbash-9bb29a4c",
+    "ability": "Greater Bash",
+    "labels": [
+     "Урон от скорости передвижения"
+    ],
+    "icon": "spirit_breaker_greater_bash-64.webp"
+   },
+   {
+    "id": "greaterbash-508d06ba",
+    "ability": "Greater Bash",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "spirit_breaker_greater_bash-64.webp"
+   },
+   {
+    "id": "greaterbash-acff486a",
+    "ability": "Greater Bash",
+    "labels": [
+     "Доп. урон по невосприимчивым к эффектам"
+    ],
+    "icon": "spirit_breaker_greater_bash-64.webp"
+   },
+   {
+    "id": "empoweringhaste-89bf998a",
+    "ability": "Empowering Haste",
+    "labels": [
+     "Доп. скорость от героев",
+     "Доп. скорость от крипов"
+    ],
+    "icon": "spirit_breaker_bull_rush-64.webp"
+   },
+   {
+    "id": "netherstrike-b403e093",
+    "ability": "Nether Strike",
+    "labels": [
+     "Дальность применения"
+    ],
+    "icon": "spirit_breaker_nether_strike-64.webp"
+   },
+   {
+    "id": "netherstrike-907c9550",
+    "ability": "Nether Strike",
+    "labels": [
+     "Дополнительный урон"
+    ],
+    "icon": "spirit_breaker_nether_strike-64.webp"
+   },
+   {
+    "id": "netherstrike-45ece7cb",
+    "ability": "Nether Strike",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "spirit_breaker_nether_strike-64.webp"
+   },
+   {
+    "id": "netherstrike-508d06ba",
+    "ability": "Nether Strike",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "spirit_breaker_nether_strike-64.webp"
+   }
+  ],
+  "Techies": [
+   {
+    "id": "stickybomb-45ece7cb",
+    "ability": "Sticky Bomb",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "techies_sticky_bomb-64.webp"
+   },
+   {
+    "id": "stickybomb-a0847f33",
+    "ability": "Sticky Bomb",
+    "labels": [
+     "Урон"
+    ],
+    "icon": "techies_sticky_bomb-64.webp"
+   },
+   {
+    "id": "stickybomb-d1e700df",
+    "ability": "Sticky Bomb",
+    "labels": [
+     "Радиус приклеивания",
+     "Радиус взрыва"
+    ],
+    "icon": "techies_sticky_bomb-64.webp"
+   },
+   {
+    "id": "stickybomb-508d06ba",
+    "ability": "Sticky Bomb",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "techies_sticky_bomb-64.webp"
+   },
+   {
+    "id": "reactivetazer-2b9f64c0",
+    "ability": "Reactive Tazer",
+    "labels": [
+     "Длительность заряда"
+    ],
+    "icon": "techies_reactive_tazer-64.webp"
+   },
+   {
+    "id": "reactivetazer-a0847f33",
+    "ability": "Reactive Tazer",
+    "labels": [
+     "Урон"
+    ],
+    "icon": "techies_reactive_tazer-64.webp"
+   },
+   {
+    "id": "reactivetazer-fb382de2",
+    "ability": "Reactive Tazer",
+    "labels": [
+     "Доп. скорость передвижения"
+    ],
+    "icon": "techies_reactive_tazer-64.webp"
+   },
+   {
+    "id": "reactivetazer-508d06ba",
+    "ability": "Reactive Tazer",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "techies_reactive_tazer-64.webp"
+   },
+   {
+    "id": "blastoff-208f4542",
+    "ability": "Blast Off!",
+    "labels": [
+     "Радиус взрыва"
+    ],
+    "icon": "techies_suicide-64.webp"
+   },
+   {
+    "id": "blastoff-3fd9abbe",
+    "ability": "Blast Off!",
+    "labels": [
+     "Полный урон"
+    ],
+    "icon": "techies_suicide-64.webp"
+   },
+   {
+    "id": "blastoff-45ece7cb",
+    "ability": "Blast Off!",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "techies_suicide-64.webp"
+   },
+   {
+    "id": "blastoff-508d06ba",
+    "ability": "Blast Off!",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "techies_suicide-64.webp"
+   },
+   {
+    "id": "mad-f9d16108",
+    "ability": "M.A.D.",
+    "labels": [
+     "Восстановление от макс. маны"
+    ],
+    "icon": "techies_mutually_assured_destruction-64.webp"
+   },
+   {
+    "id": "proximitymines-208f4542",
+    "ability": "Proximity Mines",
+    "labels": [
+     "Радиус взрыва"
+    ],
+    "icon": "techies_land_mines-64.webp"
+   },
+   {
+    "id": "proximitymines-aacb4c78",
+    "ability": "Proximity Mines",
+    "labels": [
+     "Зарядов",
+     "Расход маны"
+    ],
+    "icon": "techies_land_mines-64.webp"
+   },
+   {
+    "id": "proximitymines-a0847f33",
+    "ability": "Proximity Mines",
+    "labels": [
+     "Урон"
+    ],
+    "icon": "techies_land_mines-64.webp"
+   },
+   {
+    "id": "proximitymines-508d06ba",
+    "ability": "Proximity Mines",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "techies_land_mines-64.webp"
+   }
+  ],
+  "Timbersaw": [
+   {
+    "id": "whirlingdeath-babe3dff",
+    "ability": "Whirling Death",
+    "labels": [
+     "Радиус",
+     "Доп. атрибуты за существо"
+    ],
+    "icon": "shredder_whirling_death-64.webp"
+   },
+   {
+    "id": "whirlingdeath-8981faed",
+    "ability": "Whirling Death",
+    "labels": [
+     "Урон",
+     "Доп. урон за дерево"
+    ],
+    "icon": "shredder_whirling_death-64.webp"
+   },
+   {
+    "id": "whirlingdeath-45ece7cb",
+    "ability": "Whirling Death",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "shredder_whirling_death-64.webp"
+   },
+   {
+    "id": "whirlingdeath-508d06ba",
+    "ability": "Whirling Death",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "shredder_whirling_death-64.webp"
+   },
+   {
+    "id": "timberchain-46d4658c",
+    "ability": "Timber Chain",
+    "labels": [
+     "Дальность применения",
+     "Скорость"
+    ],
+    "icon": "shredder_timber_chain-64.webp"
+   },
+   {
+    "id": "timberchain-ecede14b",
+    "ability": "Timber Chain",
+    "labels": [
+     "Радиус",
+     "Урон"
+    ],
+    "icon": "shredder_timber_chain-64.webp"
+   },
+   {
+    "id": "timberchain-45ece7cb",
+    "ability": "Timber Chain",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "shredder_timber_chain-64.webp"
+   },
+   {
+    "id": "timberchain-508d06ba",
+    "ability": "Timber Chain",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "shredder_timber_chain-64.webp"
+   },
+   {
+    "id": "reactivearmor-5052d8d3",
+    "ability": "Reactive Armor",
+    "labels": [
+     "Доп. броня",
+     "Доп. восстановление здоровья"
+    ],
+    "icon": "shredder_reactive_armor-64.webp"
+   },
+   {
+    "id": "reactivearmor-1559979f",
+    "ability": "Reactive Armor",
+    "labels": [
+     "Максимум эффектов"
+    ],
+    "icon": "shredder_reactive_armor-64.webp"
+   },
+   {
+    "id": "reactivearmor-94ac6006",
+    "ability": "Reactive Armor",
+    "labels": [
+     "Длительность эффекта"
+    ],
+    "icon": "shredder_reactive_armor-64.webp"
+   },
+   {
+    "id": "reactivearmor-508d06ba",
+    "ability": "Reactive Armor",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "shredder_reactive_armor-64.webp"
+   },
+   {
+    "id": "flamethrower-32dd8a97",
+    "ability": "Flamethrower",
+    "labels": [
+     "Урон в секунду",
+     "Ширина",
+     "Дальность"
+    ],
+    "icon": "shredder_flamethrower-64.webp"
+   },
+   {
+    "id": "flamethrower-3cf29316",
+    "ability": "Flamethrower",
+    "labels": [
+     "Длительность"
+    ],
+    "icon": "shredder_flamethrower-64.webp"
+   },
+   {
+    "id": "chakram-5ec87887",
+    "ability": "Chakram",
+    "labels": [
+     "Радиус"
+    ],
+    "icon": "shredder_chakram-64.webp"
+   },
+   {
+    "id": "chakram-900d824f",
+    "ability": "Chakram",
+    "labels": [
+     "Моментальный урон",
+     "Урон в секунду"
+    ],
+    "icon": "shredder_chakram-64.webp"
+   },
+   {
+    "id": "chakram-508d06ba",
+    "ability": "Chakram",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "shredder_chakram-64.webp"
+   },
+   {
+    "id": "exposuretherapy-5f79f90e",
+    "ability": "Exposure Therapy",
+    "labels": [
+     "Восстановление маны"
+    ],
+    "icon": "shredder_exposure_therapy-64.webp"
+   }
+  ],
+  "Troll Warlord": [
+   {
+    "id": "battlestance-2c7bd0ea",
+    "ability": "Battle Stance",
+    "labels": [
+     "Броня за 30 скорости атаки"
+    ],
+    "icon": "troll_warlord_switch_stance-64.webp"
+   },
+   {
+    "id": "whirlingaxesranged-a0847f33",
+    "ability": "Whirling Axes (Ranged)",
+    "labels": [
+     "Урон"
+    ],
+    "icon": "troll_warlord_whirling_axes_ranged-64.webp"
+   },
+   {
+    "id": "whirlingaxesranged-e6ad018f",
+    "ability": "Whirling Axes (Ranged)",
+    "labels": [
+     "Дальность",
+     "Длительность замедления"
+    ],
+    "icon": "troll_warlord_whirling_axes_ranged-64.webp"
+   },
+   {
+    "id": "whirlingaxesranged-45ece7cb",
+    "ability": "Whirling Axes (Ranged)",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "troll_warlord_whirling_axes_ranged-64.webp"
+   },
+   {
+    "id": "whirlingaxesranged-508d06ba",
+    "ability": "Whirling Axes (Ranged)",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "troll_warlord_whirling_axes_ranged-64.webp"
+   },
+   {
+    "id": "whirlingaxesmelee-a0847f33",
+    "ability": "Whirling Axes (Melee)",
+    "labels": [
+     "Урон"
+    ],
+    "icon": "troll_warlord_whirling_axes_melee-64.webp"
+   },
+   {
+    "id": "whirlingaxesmelee-a1374735",
+    "ability": "Whirling Axes (Melee)",
+    "labels": [
+     "Радиус",
+     "Длительность промахов"
+    ],
+    "icon": "troll_warlord_whirling_axes_melee-64.webp"
+   },
+   {
+    "id": "whirlingaxesmelee-45ece7cb",
+    "ability": "Whirling Axes (Melee)",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "troll_warlord_whirling_axes_melee-64.webp"
+   },
+   {
+    "id": "whirlingaxesmelee-508d06ba",
+    "ability": "Whirling Axes (Melee)",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "troll_warlord_whirling_axes_melee-64.webp"
+   },
+   {
+    "id": "fervor-5383fd0e",
+    "ability": "Fervor",
+    "labels": [
+     "Макс. число эффектов"
+    ],
+    "icon": "troll_warlord_fervor-64.webp"
+   },
+   {
+    "id": "fervor-b58011c0",
+    "ability": "Fervor",
+    "labels": [
+     "Скорость атаки за эффект"
+    ],
+    "icon": "troll_warlord_fervor-64.webp"
+   },
+   {
+    "id": "fervor-508d06ba",
+    "ability": "Fervor",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "troll_warlord_fervor-64.webp"
+   },
+   {
+    "id": "berserkersrage-11dfaa44",
+    "ability": "Berserker's Rage",
+    "labels": [
+     "Шанс оцепенения",
+     "Шанс травмы",
+     "Длительность оцепенения",
+     "Длительность травмы"
+    ],
+    "icon": "troll_warlord_berserkers_rage-64.webp"
+   },
+   {
+    "id": "berserkersrage-80eb5c86",
+    "ability": "Berserker's Rage",
+    "labels": [
+     "Урон от травмы",
+     "Замедление атаки от травмы",
+     "Замедление передвижения от травмы"
+    ],
+    "icon": "troll_warlord_berserkers_rage-64.webp"
+   },
+   {
+    "id": "berserkersrage-fb382de2",
+    "ability": "Berserker's Rage",
+    "labels": [
+     "Доп. скорость передвижения"
+    ],
+    "icon": "troll_warlord_berserkers_rage-64.webp"
+   },
+   {
+    "id": "berserkersrage-508d06ba",
+    "ability": "Berserker's Rage",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "troll_warlord_berserkers_rage-64.webp"
+   },
+   {
+    "id": "battletrance-3cf29316",
+    "ability": "Battle Trance",
+    "labels": [
+     "Длительность"
+    ],
+    "icon": "troll_warlord_battle_trance-64.webp"
+   },
+   {
+    "id": "battletrance-420a1cfb",
+    "ability": "Battle Trance",
+    "labels": [
+     "Вампиризм"
+    ],
+    "icon": "troll_warlord_battle_trance-64.webp"
+   },
+   {
+    "id": "battletrance-6b52bd0f",
+    "ability": "Battle Trance",
+    "labels": [
+     "Доп. скорость атаки"
+    ],
+    "icon": "troll_warlord_battle_trance-64.webp"
+   },
+   {
+    "id": "battletrance-45ece7cb",
+    "ability": "Battle Trance",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "troll_warlord_battle_trance-64.webp"
+   },
+   {
+    "id": "battletrance-508d06ba",
+    "ability": "Battle Trance",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "troll_warlord_battle_trance-64.webp"
+   }
+  ],
+  "Ursa": [
+   {
+    "id": "earthshock-45ece7cb",
+    "ability": "Earthshock",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "ursa_earthshock-64.webp"
+   },
+   {
+    "id": "earthshock-08cb2af3",
+    "ability": "Earthshock",
+    "labels": [
+     "Радиус",
+     "Дальность прыжка",
+     "Замедление передвижения"
+    ],
+    "icon": "ursa_earthshock-64.webp"
+   },
+   {
+    "id": "earthshock-a0847f33",
+    "ability": "Earthshock",
+    "labels": [
+     "Урон"
+    ],
+    "icon": "ursa_earthshock-64.webp"
+   },
+   {
+    "id": "overpower-45ece7cb",
+    "ability": "Overpower",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "ursa_overpower-64.webp"
+   },
+   {
+    "id": "overpower-d7352b35",
+    "ability": "Overpower",
+    "labels": [
+     "Атак"
+    ],
+    "icon": "ursa_overpower-64.webp"
+   },
+   {
+    "id": "overpower-6b52bd0f",
+    "ability": "Overpower",
+    "labels": [
+     "Доп. скорость атаки"
+    ],
+    "icon": "ursa_overpower-64.webp"
+   },
+   {
+    "id": "furyswipes-ec123574",
+    "ability": "Fury Swipes",
+    "labels": [
+     "Урон за атаку"
+    ],
+    "icon": "ursa_fury_swipes-64.webp"
+   },
+   {
+    "id": "furyswipes-db30b259",
+    "ability": "Fury Swipes",
+    "labels": [
+     "Макс. число эффектов",
+     "Время сброса",
+     "Время сброса (боссы)"
+    ],
+    "icon": "ursa_fury_swipes-64.webp"
+   },
+   {
+    "id": "maul-02ca8e1f",
+    "ability": "Maul",
+    "labels": [
+     "Урон от здоровья"
+    ],
+    "icon": "ursa_maul-64.webp"
+   },
+   {
+    "id": "enrage-98c81844",
+    "ability": "Enrage",
+    "labels": [
+     "Перезарядка"
+    ],
+    "icon": "ursa_enrage-64.webp"
+   },
+   {
+    "id": "enrage-ba38fb6f",
+    "ability": "Enrage",
+    "labels": [
+     "Снижение урона"
+    ],
+    "icon": "ursa_enrage-64.webp"
+   },
+   {
+    "id": "enrage-3cf29316",
+    "ability": "Enrage",
+    "labels": [
+     "Длительность"
+    ],
+    "icon": "ursa_enrage-64.webp"
+   }
+  ],
+  "Venomancer": [
+   {
+    "id": "venomousgale-45ece7cb",
+    "ability": "Venomous Gale",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "venomancer_venomous_gale-64.webp"
+   },
+   {
+    "id": "venomousgale-776f72da",
+    "ability": "Venomous Gale",
+    "labels": [
+     "Дальность применения",
+     "Скорость снаряда"
+    ],
+    "icon": "venomancer_venomous_gale-64.webp"
+   },
+   {
+    "id": "venomousgale-2ae7e9ff",
+    "ability": "Venomous Gale",
+    "labels": [
+     "Урон от попадания",
+     "Периодический урон"
+    ],
+    "icon": "venomancer_venomous_gale-64.webp"
+   },
+   {
+    "id": "venomousgale-508d06ba",
+    "ability": "Venomous Gale",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "venomancer_venomous_gale-64.webp"
+   },
+   {
+    "id": "snakekiss-1acab712",
+    "ability": "Snakekiss",
+    "labels": [
+     "Начальное лечение",
+     "Лечение в секунду"
+    ],
+    "icon": "venomancer_snakebite-64.webp"
+   },
+   {
+    "id": "snakekiss-ed719997",
+    "ability": "Snakekiss",
+    "labels": [
+     "Доп. скорость передвижения",
+     "Доп. скорость атаки"
+    ],
+    "icon": "venomancer_snakebite-64.webp"
+   },
+   {
+    "id": "snakekiss-3cf29316",
+    "ability": "Snakekiss",
+    "labels": [
+     "Длительность"
+    ],
+    "icon": "venomancer_snakebite-64.webp"
+   },
+   {
+    "id": "snakekiss-508d06ba",
+    "ability": "Snakekiss",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "venomancer_snakebite-64.webp"
+   },
+   {
+    "id": "plagueward-45ece7cb",
+    "ability": "Plague Ward",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "venomancer_plague_ward-64.webp"
+   },
+   {
+    "id": "plagueward-478aded2",
+    "ability": "Plague Ward",
+    "labels": [
+     "Урон тотема",
+     "Здоровье тотема"
+    ],
+    "icon": "venomancer_plague_ward-64.webp"
+   },
+   {
+    "id": "plagueward-508d06ba",
+    "ability": "Plague Ward",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "venomancer_plague_ward-64.webp"
+   },
+   {
+    "id": "poisonsting-289cdc46",
+    "ability": "Poison Sting",
+    "labels": [
+     "Урон в секунду"
+    ],
+    "icon": "venomancer_poison_sting-64.webp"
+   },
+   {
+    "id": "noxiousplague-45ece7cb",
+    "ability": "Noxious Plague",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "venomancer_noxious_plague-64.webp"
+   },
+   {
+    "id": "noxiousplague-fba285f2",
+    "ability": "Noxious Plague",
+    "labels": [
+     "Число передач"
+    ],
+    "icon": "venomancer_noxious_plague-64.webp"
+   },
+   {
+    "id": "noxiousplague-7f1c8739",
+    "ability": "Noxious Plague",
+    "labels": [
+     "Начальный урон",
+     "Урон в секунду"
+    ],
+    "icon": "venomancer_noxious_plague-64.webp"
+   },
+   {
+    "id": "noxiousplague-508d06ba",
+    "ability": "Noxious Plague",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "venomancer_noxious_plague-64.webp"
+   }
+  ],
+  "Void Spirit": [
+   {
+    "id": "aetherremnant-a0847f33",
+    "ability": "Aether Remnant",
+    "labels": [
+     "Урон"
+    ],
+    "icon": "void_spirit_aether_remnant-64.webp"
+   },
+   {
+    "id": "aetherremnant-59d4e606",
+    "ability": "Aether Remnant",
+    "labels": [
+     "Длительность притягивания",
+     "Дальность поиска цели",
+     "Радиус притягивания"
+    ],
+    "icon": "void_spirit_aether_remnant-64.webp"
+   },
+   {
+    "id": "aetherremnant-45ece7cb",
+    "ability": "Aether Remnant",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "void_spirit_aether_remnant-64.webp"
+   },
+   {
+    "id": "aetherremnant-508d06ba",
+    "ability": "Aether Remnant",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "void_spirit_aether_remnant-64.webp"
+   },
+   {
+    "id": "dissimilate-a0847f33",
+    "ability": "Dissimilate",
+    "labels": [
+     "Урон"
+    ],
+    "icon": "void_spirit_dissimilate-64.webp"
+   },
+   {
+    "id": "dissimilate-45ece7cb",
+    "ability": "Dissimilate",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "void_spirit_dissimilate-64.webp"
+   },
+   {
+    "id": "dissimilate-508d06ba",
+    "ability": "Dissimilate",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "void_spirit_dissimilate-64.webp"
+   },
+   {
+    "id": "resonantpulse-a0847f33",
+    "ability": "Resonant Pulse",
+    "labels": [
+     "Урон"
+    ],
+    "icon": "void_spirit_resonant_pulse-64.webp"
+   },
+   {
+    "id": "resonantpulse-ff80a469",
+    "ability": "Resonant Pulse",
+    "labels": [
+     "Базовое здоровье барьера",
+     "Барьер за капитана",
+     "Барьер за крипа"
+    ],
+    "icon": "void_spirit_resonant_pulse-64.webp"
+   },
+   {
+    "id": "resonantpulse-45ece7cb",
+    "ability": "Resonant Pulse",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "void_spirit_resonant_pulse-64.webp"
+   },
+   {
+    "id": "resonantpulse-508d06ba",
+    "ability": "Resonant Pulse",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "void_spirit_resonant_pulse-64.webp"
+   },
+   {
+    "id": "resonantpulse-ed1ad44e",
+    "ability": "Resonant Pulse",
+    "labels": [
+     "Сила метки"
+    ],
+    "icon": "void_spirit_resonant_pulse-64.webp"
+   },
+   {
+    "id": "resonantpulse-11917673",
+    "ability": "Resonant Pulse",
+    "labels": [
+     "Максимум зарядов"
+    ],
+    "icon": "void_spirit_resonant_pulse-64.webp"
+   },
+   {
+    "id": "intrinsicedge-f7c141fa",
+    "ability": "Intrinsic Edge",
+    "labels": [
+     "Увеличение неосновных бонусов от атрибутов",
+     "Доп. урон за единицу атрибута"
+    ],
+    "icon": "void_spirit_intrinsic_edge-64.webp"
+   },
+   {
+    "id": "astralstep-6d1ee3d1",
+    "ability": "Astral Step",
+    "labels": [
+     "Дальность",
+     "Доп. действенность предметов"
+    ],
+    "icon": "void_spirit_astral_step-64.webp"
+   },
+   {
+    "id": "astralstep-70968dca",
+    "ability": "Astral Step",
+    "labels": [
+     "Урон от метки пустоты",
+     "Замедление передвижения"
+    ],
+    "icon": "void_spirit_astral_step-64.webp"
+   },
+   {
+    "id": "astralstep-e98a9cb2",
+    "ability": "Astral Step",
+    "labels": [
+     "Время восстановления заряда",
+     "Расход маны"
+    ],
+    "icon": "void_spirit_astral_step-64.webp"
+   },
+   {
+    "id": "astralstep-508d06ba",
+    "ability": "Astral Step",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "void_spirit_astral_step-64.webp"
+   }
+  ],
+  "Windranger": [
+   {
+    "id": "shackleshot-4d16e2f0",
+    "ability": "Shackleshot",
+    "labels": [
+     "Длительность сковывания"
+    ],
+    "icon": "windrunner_shackleshot-64.webp"
+   },
+   {
+    "id": "shackleshot-45ece7cb",
+    "ability": "Shackleshot",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "windrunner_shackleshot-64.webp"
+   },
+   {
+    "id": "shackleshot-a0847f33",
+    "ability": "Shackleshot",
+    "labels": [
+     "Урон"
+    ],
+    "icon": "windrunner_shackleshot-64.webp"
+   },
+   {
+    "id": "shackleshot-508d06ba",
+    "ability": "Shackleshot",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "windrunner_shackleshot-64.webp"
+   },
+   {
+    "id": "powershot-a0847f33",
+    "ability": "Powershot",
+    "labels": [
+     "Урон"
+    ],
+    "icon": "windrunner_powershot-64.webp"
+   },
+   {
+    "id": "powershot-b4aef07d",
+    "ability": "Powershot",
+    "labels": [
+     "Ширина стрелы",
+     "Замедление",
+     "Длительность замедления"
+    ],
+    "icon": "windrunner_powershot-64.webp"
+   },
+   {
+    "id": "powershot-45ece7cb",
+    "ability": "Powershot",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "windrunner_powershot-64.webp"
+   },
+   {
+    "id": "powershot-508d06ba",
+    "ability": "Powershot",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "windrunner_powershot-64.webp"
+   },
+   {
+    "id": "windrun-fb382de2",
+    "ability": "Windrun",
+    "labels": [
+     "Доп. скорость передвижения"
+    ],
+    "icon": "windrunner_windrun-64.webp"
+   },
+   {
+    "id": "windrun-3cf29316",
+    "ability": "Windrun",
+    "labels": [
+     "Длительность"
+    ],
+    "icon": "windrunner_windrun-64.webp"
+   },
+   {
+    "id": "windrun-45ece7cb",
+    "ability": "Windrun",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "windrunner_windrun-64.webp"
+   },
+   {
+    "id": "windrun-508d06ba",
+    "ability": "Windrun",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "windrunner_windrun-64.webp"
+   },
+   {
+    "id": "focusfire-ba38fb6f",
+    "ability": "Focus Fire",
+    "labels": [
+     "Снижение урона"
+    ],
+    "icon": "windrunner_focusfire-64.webp"
+   },
+   {
+    "id": "focusfire-3cf29316",
+    "ability": "Focus Fire",
+    "labels": [
+     "Длительность"
+    ],
+    "icon": "windrunner_focusfire-64.webp"
+   },
+   {
+    "id": "focusfire-45ece7cb",
+    "ability": "Focus Fire",
+    "labels": [
+     "Перезарядка",
+     "Расход маны"
+    ],
+    "icon": "windrunner_focusfire-64.webp"
+   },
+   {
+    "id": "focusfire-508d06ba",
+    "ability": "Focus Fire",
+    "labels": [
+     "Уровень способности"
+    ],
+    "icon": "windrunner_focusfire-64.webp"
+   },
+   {
+    "id": "tailwind-3cf29316",
+    "ability": "Tailwind",
+    "labels": [
+     "Длительность"
+    ],
+    "icon": "windrunner_tailwind-64.webp"
+   },
+   {
+    "id": "tailwind-bbdba7ba",
+    "ability": "Tailwind",
+    "labels": [
+     "Доп. скорость передвижения за эффект",
+     "Макс. скорость передвижения"
+    ],
+    "icon": "windrunner_tailwind-64.webp"
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "item-active",
+   "ability": "Предмет",
+   "labels": [
+    "Активная способность"
+   ],
+   "icon": "item-active.webp"
+  },
+  {
+   "id": "item-passive",
+   "ability": "Предмет",
+   "labels": [
+    "Базовые характеристики"
+   ],
+   "icon": "item-passive.webp"
+  },
+  {
+   "id": "item-charge",
+   "ability": "Предмет",
+   "labels": [
+    "Второй заряд"
+   ],
+   "icon": "item-charge.webp"
+  },
+  {
+   "id": "item-amplifier",
+   "ability": "Предмет",
+   "labels": [
+    "Общий усилитель"
+   ],
+   "icon": "item-amplifier.webp"
+  },
+  {
+   "id": "item-adjacent",
+   "ability": "Предмет",
+   "labels": [
+    "Соседний усилитель"
+   ],
+   "icon": "item-adjacent.webp"
+  },
+  {
+   "id": "item-acorn",
+   "ability": "Предмет",
+   "labels": [
+    "Усилитель Acorn Shot"
+   ],
+   "icon": "item-acorn.webp"
+  }
+ ]
+}

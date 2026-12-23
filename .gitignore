@@ -1,0 +1,9 @@
+local/
+dist/
+__pycache__/
+*.pyc
+*.tmp
+*.lnk
+*.zip
+*.exe
+.venv/

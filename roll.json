@@ -1,0 +1,13 @@
+{
+  "profile": "muerta",
+  "hero": "Muerta",
+  "item": "Daedalus",
+  "via": "Crystalys",
+  "column": 1,
+  "max_rolls": 4,
+  "max_recipe": 2300,
+  "max_per_roll": 7000,
+  "max_gross": 28000,
+  "reserve": 2000,
+  "fast": true
+}
