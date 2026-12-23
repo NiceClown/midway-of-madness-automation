@@ -142,7 +142,7 @@ def describe_item(name,hero):
         hint=tr("in hero pool") if hero in data["heroes"] else tr("outside hero pool")
         return f"{label}   •   {hero} {hint} Unlucky", " + ".join(data["recipe"])
     if data.get("kind")=="event":
-        return label,tr("This item has not been confirmed in the three shop columns.")
+        return label,tr("This item has not been confirmed in the main shop columns.")
     uses=[n for n,info in artwork()["items"].items()
           if name in info.get("recipe",()) and hero in info.get("heroes",())]
     if uses:
@@ -152,7 +152,7 @@ def describe_item(name,hero):
 
 def defaults():
     roll=load(ROOT/"roll.json")
-    return dict(item=roll["item"],hero=roll["hero"],column=3,skip_negative=True,
+    return dict(item=roll["item"],hero=roll["hero"],client="ru",column=3,skip_negative=True,
                 collect=False,via=roll.get("via",""),continuous=True,
                 **{name:roll[name] for name in LIMITS})
 
@@ -173,7 +173,10 @@ def suggested_via(item):
 
 
 def validated(values,*,allow_empty=False):
-    v={k:values[k] for k in defaults()}
+    v={k:values[k] for k in defaults() if k!="client"}
+    v["client"]=values.get("client","ru")
+    if v["client"] not in ("ru","en"):
+        raise ValueError(tr("Unknown Dota 2 language."))
     items,heroes=catalog()
     if v["hero"] not in heroes:
         raise ValueError(tr("Select a hero."))
@@ -190,7 +193,7 @@ def validated(values,*,allow_empty=False):
     check_pool(v["hero"],v["item"],v["via"])
     if v["collect"] and v["item"] and v["via"]==v["item"]:
         raise ValueError(tr("Target and prerequisite must be different."))
-    if v["column"] not in (1,2,3):
+    if type(v["column"]) is not int or v["column"] not in (1,2,3,4):
         raise ValueError(tr("Choose a column."))
     for name,caption in LIMITS.items():
         caption=tr(caption)
@@ -260,6 +263,8 @@ def command(values,*,live=False,approval=None):
         python=python.with_name("python.exe")
     args=[str(python),"-B","-u","-X","utf8",str(ROOT/"shop.py")]
     args+=(["live","--confirm","SOLO"] if live else ["scan","--dry-run"])
+    if v["client"]=="en":
+        args+=["--client","en"]
     args+=["--collect" if v["collect"] else "--find-only","--fast","--any-effect",
            "--hero",v["hero"],"--manual-hero","--item",v["item"],"--column",str(v["column"]),"--switch-after","2"]
     profile=calibration_for(v["hero"])

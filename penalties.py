@@ -27,6 +27,12 @@ def penalty_rows(strip,*,require_all=False):
         red=bool(belt.mean()>.54 and (belt.mean(1)>.43).sum()>=21)
         ib,ig,ir=cv2.split(block[-45:-8,280:332].astype(np.float32))
         jewel=((ir-ig>42)&(ir-ib>28)&(ir>70)&(ig<.65*ir)).sum()
+        # Unaffordable components can be shaded. Require both a continuous
+        # maroon footer and the separate red gem before rejecting a dim row.
+        shaded=(r-g>17)&(r-b>14)&(r>32)&(g<.63*r)
+        if jewel>=100 and shaded.mean()>.62 and (shaded.mean(1)>.5).sum()>=22:
+            bad.append(number)
+            continue
         # A standalone "Жуткая" modifier puts the red gem in the body
         # and the red rarity ribbon underneath, without a second footer.
         cb,cg,cr=cv2.split(block[82:148,20:245].astype(np.float32))

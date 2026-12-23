@@ -114,8 +114,8 @@ def find_target(s, cfg):
     t = cfg["target"]
     if not key(s.hero) or key(s.hero) != key(t["hero"]):
         raise Stop(tr("Hero differs or name unreadable: ") + s.hero)
-    if len(s.offers) != 3:
-        raise Stop(tr("Three distinct columns required"))
+    if len(s.offers) not in (3,4):
+        raise Stop(tr("Three or four columns required"))
     errors = []
     for col, o in enumerate(s.offers):
         if len(key(o.item)) < 2 or not o.cards:

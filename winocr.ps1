@@ -14,7 +14,9 @@ $taskMethod = [System.WindowsRuntimeSystemExtensions].GetMethods() | Where-Objec
 } | Select-Object -First 1
 $waitResult = $taskMethod.MakeGenericMethod([Windows.Media.Ocr.OcrResult])
 $engines = @{}
-foreach ($tag in @('en-US', 'ru')) {
+$languages = @('en-US')
+if ($env:MIDWAY_OCR_CLIENT -ne 'en') { $languages += 'ru' }
+foreach ($tag in $languages) {
     $engines[$tag] = [Windows.Media.Ocr.OcrEngine]::TryCreateFromLanguage([Windows.Globalization.Language]::new($tag))
     if (!$engines[$tag]) { throw "Windows OCR unavailable: $tag" }
 }

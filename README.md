@@ -1,8 +1,8 @@
 # Midway of Madness Automation
 
-**Russian Dota 2 client only.** Windows x64 · English and Russian launcher · 2560 × 1440 calibration
+**1.1.0 beta 1** · Windows x64 · English and Russian Dota 2 clients · Three or four main shop columns
 
-[Download the Windows installer](https://github.com/NiceClown/midway-of-madness-automation/releases/latest/download/MidwayOfMadnessAutomation-1.0.0-Setup.exe) · [Illustrated guide](GUIDE.md) · [Release notes](https://github.com/NiceClown/midway-of-madness-automation/releases/latest) · [Credits](NOTICE.md)
+[Download the 1.1.0 beta 1 Windows installer](https://github.com/NiceClown/midway-of-madness-automation/releases/download/v1.1.0-beta.1/MidwayOfMadnessAutomation-1.1.0-beta.1-Setup.exe) · [Stable installer 1.0.0 (Russian client only)](https://github.com/NiceClown/midway-of-madness-automation/releases/download/v1.0.0/MidwayOfMadnessAutomation-1.0.0-Setup.exe) · [Illustrated guide](GUIDE.md) · [Release notes](https://github.com/NiceClown/midway-of-madness-automation/releases/tag/v1.1.0-beta.1) · [Credits](NOTICE.md)
 
 Choose a hero, an item and the augments you want in Dota 2’s **Midway of Madness**. The launcher reads the visible shop, checks each matching column separately and can stop with the offer still in the shop. You can also opt into automatic assembly.
 
@@ -14,16 +14,28 @@ Choose a hero, an item and the augments you want in Dota 2’s **Midway of Madne
 
 [Follow the illustrated walkthrough](GUIDE.md) to choose an item, approve augments by picture and check a dry-run match against the correct shop column.
 
+## What changed in the beta
+
+Choose **Dota 2 language** separately from the launcher's display language. Count the main offers from left to right. **Column 4** is available only when the shop shows four main items. The augment panel and limited offers are excluded. The worker checks the shop borders and inventory position when you press F8. If the language, geometry or selected column cannot be confirmed, it stops before buying.
+
+| Action | What it checks |
+| --- | --- |
+| **Open Image** | Reads a local file without controlling the desktop. English screenshots support flexible shop layouts and show a result for each column. Russian screenshots require a native capture. |
+| **Dry Run** | Checks the calibrated HUD, both gold counters, slots and offers. Reports a match or the first proposed action. No mouse input. |
+| **Start** | Enables real input after F8. Rolling buys, locks and resells temporary components. Auto-assembly is a separate option. |
+
+**Verification status.** We replayed two manual four-column sessions with a virtual mouse. Bracer changed to Yasha in Russian column 4 and Vampire Fangs changed to Mask of Madness in English column 2. Missing intermediate views were simulated from adjacent captures. We also tested assembly with simulated inventory results. English input and four-column input have not been tested in a running game. Start with a single roll and check the result. See the [English examples](GUIDE.md#english-shop-examples).
+
 ## Install
 
 1. Download the **Setup.exe** release asset and run it. Choose **Install**. The installer is unsigned. It includes a private Python runtime, the launcher, icons and calibration profiles. No separate Python installation or package downloads are required.
-2. Select **Open launcher** or use the optional desktop shortcut. The app opens idle. It installs under `%LOCALAPPDATA%\MidwayOfMadnessAutomation` for the current user. Run the same installer again to open or uninstall it. Uninstall keeps local preferences and calibration.
+2. Select **Open launcher** or use the optional desktop shortcut. The app opens idle. The beta installs under `%LOCALAPPDATA%\MidwayOfMadnessAutomationBeta` with separate preferences. The stable build uses `%LOCALAPPDATA%\MidwayOfMadnessAutomation`. Use the matching installer to open or uninstall a build. Uninstall keeps local preferences and calibration.
 3. Choose **English** or **Russian** in the upper-right language selector. Changing the launcher language does not change what the shop reader recognizes.
-4. Windows OCR for **Russian and English (US)**, Windows PowerShell 5.1 and .NET Framework 4.8 are required. The app does not install Windows features. The game must be running on an unlocked desktop, in the foreground, with the shop fully visible.
+4. Both clients need Windows OCR for **English (US)**. The Russian client also needs **Russian** OCR. Both modes use Windows PowerShell 5.1 and .NET Framework 4.8. The app does not install Windows features. F8 capture requires an unlocked desktop with the game in the foreground and the shop fully visible.
 
 ## First run
 
-1. **Hero** is a manual selection. Choose the hero you are actually playing and a starting column. The catalog filters items by hero, not by round.
+1. Set **Dota 2 language** to match the game. **Hero** is a manual selection. Choose the hero you are actually playing and a starting column. The catalog filters items by hero, not by round.
 2. Type an item name or open **Catalog**. Choose an exact match. Use **Ctrl+F** to return to search.
 3. Open **Augments**. Click multiple illustrated cards, then **Save**. The large icon identifies an ability. The corner badge distinguishes its effects. For Marci, try **Unleash → Duration · Strikes per fury**.
 4. Review **Limits**. Set the gold reserve, maximum recipe price and per-roll budget. Turn off continuous mode for a fixed roll count and total budget.
@@ -50,6 +62,6 @@ Unclear prices, covered menus, ambiguous stat labels, insufficient space or an u
 
 ## Compatibility and verification
 
-The included profiles use a **2560 × 1440 game client area** and a Russian HUD. English game menus and other layouts are unsupported. Even at the same resolution, HUD scale and shop position can affect recognition. Test your setup before enabling input. Interface checks are based on visible pixels and local Windows OCR. There is no process injection, memory reader or anti-cheat integration.
+The included live profiles use a **2560 × 1440 game client area** and the default HUD scale. The three-column English control layout was tested with simulated geometry. Even at the same resolution, HUD scale and shop position can affect recognition. Test your setup before enabling input. Interface checks are based on visible pixels and local Windows OCR. There is no process injection, memory reader or anti-cheat integration.
 
 The catalog covers 31 heroes, 568 ability variants and six item modifiers. Recorded shop frames from Marci and Muerta were used to evaluate recognition. The full catalog has not been validated in live play. Different game updates or labels may require new samples. See the [source and calibration guide](DEVELOPMENT.md).

@@ -21,18 +21,22 @@ def args_for(argv):
     p=argparse.ArgumentParser(description=tr("Midway of Madness Automation • inspect or roll the shop"))
     commands=p.add_subparsers(dest="mode")
     commands.add_parser("target",help=tr("target and limits"))
-    commands.add_parser("doctor",help=tr("check Windows OCR and calibration samples"))
+    doctor=commands.add_parser("doctor",help=tr("check Windows OCR and calibration samples"))
+    doctor.add_argument("--client",choices=("ru","en"),default="ru",help=tr("Dota 2 language."))
     commands.add_parser("learn",help=tr("use two F8 captures to calibrate a free recipe without input"))
     commands.add_parser("capture",help=tr("press F8 to capture the visible game window without moving the mouse"))
     scan=commands.add_parser("scan",help=tr("dry run, waits for F8 unless --file is provided"))
     scan.add_argument("--dry-run",action="store_true",help=tr("explicit dry run, already the default for scan"))
     scan.add_argument("--file",type=Path)
+    menu=commands.add_parser("english-menu",help=tr("inspect three English menu rows in a local image"))
+    menu.add_argument("file",type=Path)
     scan.add_argument("--native-frame",action="store_true",help=tr("use the screen profile for a raw Windows capture"))
     c=commands.add_parser("teach",help=tr("calibrate from a local screenshot"))
     c.add_argument("kind",choices=["layout","base","lock-menu","locked","sell-menu","recipe-slot","active","pending"])
     c.add_argument("file",type=Path)
     c.add_argument("--slot",type=int,choices=range(1,7))
-    c.add_argument("--col",type=int,choices=(1,2,3))
+    c.add_argument("--col",type=int,choices=(1,2,3,4))
+    c.add_argument("--columns",type=int,choices=(3,4),default=3)
     live=commands.add_parser("live",help=tr("game input only after F8"))
     live.add_argument("--continuous",action="store_true",help=tr("continue until match or stop, full refunds release budget"))
     live.add_argument("--recover",help=tr("local log of a confirmed unfinished roll"))
@@ -44,6 +48,7 @@ def args_for(argv):
     activity.add_argument("--dry-run",action="store_true")
     roll.add_argument("--file",type=Path,help=tr("inspect a file without clicks"))
     for sub in (scan, live, roll):
+        sub.add_argument("--client",choices=("ru","en"),default="ru",help=tr("Dota 2 language."))
         sub.add_argument("--any-effect", action="store_true",
                          help=tr("find any augment without changing the saved target"))
         sub.add_argument("--fast",action="store_true",help=tr("wait for two stable frames after a change"))
@@ -57,14 +62,25 @@ def args_for(argv):
         sub.add_argument("--skip-negative",action="store_true",help=tr("skip offers with a red penalty bar"))
         sub.add_argument("--collect",action="store_true",help=tr("build the target after the optional --via item"))
         sub.add_argument("--find-only",action="store_true",help=tr("stop on a matching offer after refund"))
-        sub.add_argument("--column",type=int,choices=(1,2,3),help=tr("starting column"))
+        sub.add_argument("--column",type=int,choices=(1,2,3,4),help=tr("starting column"))
         sub.add_argument("--switch-after",type=int,default=2,help=tr("switch after N repeats, 0 stops"))
-        sub.add_argument("--skip-column",type=int,choices=(1,2,3),action="append",default=[])
+        sub.add_argument("--skip-column",type=int,choices=(1,2,3,4),action="append",default=[])
         sub.add_argument("--max-recipe",type=int,help=tr("maximum scroll price for selected column"))
         sub.add_argument("--via",default="",help=tr("additional stop on a prerequisite"))
         for name in ("max-per-roll","max-gross","reserve","max-rolls"):
             sub.add_argument("--"+name,type=int)
     args=p.parse_args(argv)
+    args.inspection=False
+    if args.mode!="doctor" and getattr(args,"client",None)=="en":
+        if not args.hero or not args.item:
+            p.error(tr("Select a hero and an item for English inspection."))
+        args.inspection=args.mode=="scan" and not args.native_frame and (args.file is not None or not args.column)
+        if not args.inspection and not args.column:
+            p.error(tr("Choose a column."))
+        args.any_effect=args.manual_hero=True
+        if not args.collect:
+            args.find_only=True
+        args.column=args.column or 1
     args.autoroll=args.mode=="roll"
     if args.autoroll:
         if args.collect:
@@ -77,8 +93,8 @@ def args_for(argv):
                 setattr(args,field,defaults[field])
             if type(getattr(args,field)) is not int:
                 p.error(tr("Limit or column must be an integer"))
-        if args.column not in (1,2,3):
-            p.error(tr("Column must be between 1 and 3"))
+        if args.column not in (1,2,3,4):
+            p.error(tr("Column must be between 1 and 4"))
         args.profile=args.profile or defaults.get("profile")
         args.hero=args.hero or defaults["hero"]
         args.via=args.via or ("" if args.item else defaults.get("via",""))
@@ -124,11 +140,51 @@ def args_for(argv):
     return args
 
 
+def english_preview(args):
+    import os
+    from english_shop import inspect,menu_labels,report
+    screen=ocr=None
+    marker=LOCAL/("stop"+str(os.getpid()))
+    def check_file():
+        if marker.is_file():
+            raise Stop(tr("interrupted"))
+    try:
+        if args.file is None:
+            from desktop import Screen
+            screen=Screen()
+            screen.arm()
+            frame=screen.capture()
+        else:
+            frame=load_image(args.file)
+        ocr=WindowsOCR(client="en",check=screen.check if screen else check_file)
+        if args.mode=="english-menu":
+            print(" | ".join(t or tr("Unconfirmed") for t in menu_labels(frame,ocr)))
+            return
+        rows=inspect(frame,ocr,args.hero,args.item,skip_negative=args.skip_negative,approval=args.approval)
+        ocr.check()
+        report(rows)
+    finally:
+        if screen:
+            screen.close()
+        if ocr:
+            ocr.close()
+        if not screen:
+            marker.unlink(missing_ok=True)
+
+
 def main(argv=None):
     args=args_for(argv)
+    if args.mode=="doctor" and args.client=="en":
+        ocr=WindowsOCR(client="en")
+        ocr.close()
+        print(tr("English (US) Windows OCR ready."))
+        return
+    if args.mode=="english-menu" or args.inspection:
+        return english_preview(args)
     if args.mode is None and not (ROOT/"tests"/"shop.png").is_file():
         args=args_for(["doctor"])
     cfg=read_config()
+    cfg["client"]=getattr(args,"client","ru")
     if getattr(args,"any_effect",False):
         cfg["any_effect"]=True
     cfg["fast"]=getattr(args,"fast",False)
@@ -223,10 +279,10 @@ def main(argv=None):
             cv2.imencode(".png",frame)[1].tofile(name)
             print(tr("Saved window capture:"),name)
             return
-        ocr=WindowsOCR()
+        ocr=WindowsOCR(client=cfg["client"])
         t=cfg["target"]
         if args.mode=="doctor":
-            print(tr("Russian Dota 2 client required."))
+            print(tr("For English OCR diagnostics use doctor --client en."))
         elif args.approval:
             mode=tr("approved only") if args.approval.only else tr("at least one")
             print(tr("Augments | {} / {} | selected {} | {}").format(t['hero'], t['item'], len(args.approval.ids), mode))
@@ -255,7 +311,11 @@ def main(argv=None):
         if args.mode is None or (args.mode=="scan" and args.file):
             file=sample if args.mode is None else args.file
             print(tr("DRY RUN • file"),file)
-            port=Preview(cfg,samples,ocr,frame=load_image(file))
+            frame=load_image(file)
+            if col:
+                from shop_profiles import bind_shop
+                bind_shop(cfg,samples,frame,col,ocr)
+            port=Preview(cfg,samples,ocr,frame=frame)
         else:
             from desktop import Screen
             screen=Screen()
@@ -267,6 +327,10 @@ def main(argv=None):
             else:
                 print(tr("DRY RUN • single frame without input"))
             screen.arm()
+            if col:
+                from shop_profiles import bind_shop
+                ocr.check=screen.check
+                bind_shop(cfg,samples,screen.capture(),col,ocr)
             if args.mode=="live":
                 from desktop import Mouse
                 port=Live(cfg,samples,ocr,screen,Mouse(screen))

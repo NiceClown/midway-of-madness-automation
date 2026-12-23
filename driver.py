@@ -332,7 +332,7 @@ class Live(Preview):
             for k in ("wallet","inventory","backpack","hero","money"):
                 if not steady(crop(expected,self.layout[k]),crop(fresh,self.layout[k])):
                     raise Stop(tr("Inventory or balance changed before menu"))
-            for i in range(3):
+            for i in range(len(self.layout['columns'])):
                 if not steady(column(expected,self.layout,i)[:44],column(fresh,self.layout,i)[:44]):
                     raise Stop(tr("Header changed before menu"))
         elif menu is None:
@@ -409,7 +409,7 @@ class Live(Preview):
                         values=[amount(col[cy-1:cy+27,98:320],15,"after") for col in (a,b)]
                         if not all(v.affordable for v in values) or price_value(self.ocr,values[0])!=price_value(self.ocr,values[1]):
                             raise Stop(tr("Component price changed on hover"))
-            for i in range(3):
+            for i in range(len(self.layout['columns'])):
                 if not steady(column(hovered,self.layout,i)[:51],column(expected,self.layout,i)[:51]):
                     raise Stop(tr("Header changed on hover"))
         else:

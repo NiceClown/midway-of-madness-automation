@@ -105,7 +105,7 @@ def step_frame(port,cfg,action,before):
 
 def run_column(port,cfg,col,maximum=0,via="",*,live=False,log=print):
     validate(cfg)
-    if col not in range(3) or type(maximum)!=int or maximum<0:
+    if col not in range(len(cfg["layout"]["columns"])) or type(maximum)!=int or maximum<0:
         raise Stop(tr("Check the column and recipe limit"))
     limits=cfg["limits"]
     port.deadline=time.monotonic()+limits["max_seconds"]
@@ -254,7 +254,7 @@ def run_collection(port,cfg,col,maximum,via,*,live=False,log=print):
     mode=tr("Search") if cfg.get("find_only") else tr("Build")
     chain=(via+" → " if via else "")+title
     log(tr("{} {} | column {} | {} gold").format(mode, chain, col + 1, state.gold))
-    log(" / ".join(state.titles))
+    log(tr("Shop columns")+" | "+" / ".join(state.titles))
     from samples import LOCAL
     from vision import load_image
     if cfg.get("recover") and (LOCAL/cfg["recover"]/"parts.json").exists():

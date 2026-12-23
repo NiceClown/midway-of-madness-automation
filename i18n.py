@@ -1,4 +1,4 @@
-"""Display language is independent of Russian shop recognition and saved effect IDs."""
+"""Display language is independent of game language and saved effect IDs."""
 import json
 import os
 from pathlib import Path

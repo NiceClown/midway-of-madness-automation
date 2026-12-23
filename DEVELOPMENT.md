@@ -1,10 +1,10 @@
 # Development and calibration
 
-The application supports **the Russian Dota 2 client only**. The display language is independent of game recognition. Russian phrases in recognition profiles, search aliases, tests and translations are intentional.
+The beta supports English and Russian clients with three or four main shop columns. Only Start or an explicit live command with confirmation can create a mouse device. Launcher language is independent of game recognition. Russian phrases in recognition profiles, search aliases, tests and translations are intentional.
 
 ## Run the source
 
-Use Windows x64, CPython 3.12 with Tkinter, Windows PowerShell 5.1 and Russian and US English Windows OCR. The tested Python package versions are listed in [requirements.txt](requirements.txt). The source and build scripts never download packages. Release users can run the offline installer.
+Use Windows x64, CPython 3.12 with Tkinter, Windows PowerShell 5.1 and US English Windows OCR. The Russian client also requires Russian OCR. The tested Python package versions are listed in [requirements.txt](requirements.txt). The source and build scripts never download packages. Release users can run the offline installer.
 
 From a checkout where the dependencies are available, run these commands in PowerShell.
 
@@ -29,6 +29,23 @@ python -B -X utf8 shop.py scan --dry-run --file local/shop.png --native-frame --
 
 Use `--approve` once per approved ID from [the catalog](assets/augments.json). Add `--approved-only` to require every visible augment to be approved. The launcher passes its selections explicitly. A direct command does not load the UI's saved approval list.
 
+## English client inspection
+
+The English path uses only the en-US OCR engine. Image inspection reads an English file at several scales. For the calibrated purchase preflight, add `--column` and `--native-frame` with a native 2560 × 1440 screenshot. Omit `--file` for a single F8 capture.
+
+```powershell
+python -B -X utf8 shop.py doctor --client en
+python -B -X utf8 shop.py scan --client en --file local/shop.png --hero "Arc Warden" --item Crystalys --skip-negative
+python -B -X utf8 shop.py scan --client en --file local/shop.png --hero Gyrocopter --item Crystalys --approve calldown-41519894
+python -B -X utf8 shop.py english-menu local/menu.png
+python -B -X utf8 shop.py scan --client en --file local/shop.png --native-frame --hero Marci --item Vanguard --column 2 --max-recipe 2300 --max-per-roll 7000 --max-gross 7000 --skip-negative --fast
+python -B -X utf8 shop.py scan --file local/shop.png --native-frame --manual-hero --hero Marci --item Daedalus --column 4 --any-effect --find-only --max-recipe 2300 --fast
+```
+
+The menu diagnostic expects a tight crop of three complete rows with equal height, starting with Show in Shop. It distinguishes Lock Combining from Unlock Combining and rejects longer sale labels. It cannot validate a slot or infer which item owns a menu. Live controls use spatially anchored templates instead. They check the source icon, the menu action and its lock state together. A sale must restore the expected gold. The shop language, column count and inventory edge must stay fixed throughout a transaction.
+
+Private regression runs used real English and Russian frames with simulated intermediate views. They covered the component lock, paid recipe, backpack scroll, reverse sales and a full refund. A closed shop, a wrong language, a lock mismatch or a partial refund stopped the replay. The assembly test used mock inventory results. Full game input on the new layouts remains unverified.
+
 ## Profiles and privacy
 
 The launcher seeds `local/samples.json` and `local/muerta.json` from [calibration](calibration) only if the local files are missing. The profile name describes the HUD samples. The selected hero determines the actual item pool and effects. Check the display size, HUD scale and shop position before testing. The shipped configuration is for a 2560 × 1440 game area.
@@ -45,7 +62,7 @@ python shop.py teach locked local/locked.png --slot 1
 python shop.py teach active local/active.png --col 2
 ```
 
-For layout, select columns left to right, from the title plate to the bottom edge, excluding the global reroll button. Use a visible empty slot for the base frame. For menu samples select one label without a price or an adjacent action. Use separate images for each state. The `learn` command asks for two F8 captures to learn the free recipe and backpack. Always inspect the selected profile before any live use.
+For four-column manual calibration use `teach layout local/shop.png --columns 4`. For layout, select columns left to right, from the title plate to the bottom edge, excluding the global reroll button. Use a visible empty slot for the base frame. For menu samples select one label without a price or an adjacent action. Use separate images for each state. The `learn` command asks for two F8 captures to learn the free recipe and backpack. Always inspect the selected profile before any live use.
 
 Keep `local/` private. Screenshots can contain player names and chat. Logs can contain personal paths. Only reviewed static calibration crops are packaged.
 

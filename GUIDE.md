@@ -1,12 +1,31 @@
 # Illustrated shop guide
 
-[Download the installer](https://github.com/NiceClown/midway-of-madness-automation/releases/latest/download/MidwayOfMadnessAutomation-1.0.0-Setup.exe) · [Back to the project](README.md) · [See one complete roll](#what-a-roll-does)
+[Back to the project](README.md) · [See one complete roll](#what-a-roll-does)
 
-**Russian Dota 2 client only.** The launcher can display English or Russian. The shop examples below show the supported Russian game interface with English annotations. You can follow steps 1–5 without any game clicks.
+## English shop examples
+
+In the beta, set **Dota 2 language** to **English** and select the hero and item. Use **Open Image** with a saved PNG, JPEG or WebP shop screenshot. Each row in the log describes a separate column. A component number counts from the top of that column. Full-size originals give the best results.
+
+| Reference | What to look for with **Skip items with penalties** enabled |
+| --- | --- |
+| [Arc Warden, four offers](https://github.com/ValveSoftware/Dota2-Gameplay/issues/38382) | Bracer has a shaded penalty on component 2. Crystalys has a red Eldritch card on component 1. Maelstrom's cooldown and mana cost reductions are beneficial. The side offer is separate. |
+| [Troll Warlord, second screenshot](https://github.com/ValveSoftware/Dota2-Gameplay/issues/37790) | Sange has a red penalty below its normal augment. Specialist's Array in column 3 has Fervor. |
+| [Hoodwink, narrow HUD](https://github.com/ValveSoftware/Dota2-Gameplay/issues/38418) | Reject Maelstrom in column 3. Its second component increases shop costs. A positive number can be a penalty. |
+| [Gyrocopter shop in the CyberScore guide](https://cyberscore.live/en/articles/midway-of-madness-complete-guide-and-tips/) | Compare Call Down on Pelt of the Old Wolf with Call Down on Crystalys. The stat pairs differ. |
+
+These third-party screenshots are linked for reference and excluded from the installer. Image inspection can work on layouts that cannot be used for input. Before enabling clicks, run **Dry Run** inside the game with the 2560 × 1440 HUD. Some small labels remain unreadable.
+
+The screenshots below show a Russian client and the earlier launcher. In the beta, pick the game language in **Dota 2 language**. The language switch at the top changes the launcher text. Steps 1–5 require no game clicks.
+
+### Four-column example
+
+Count the four item headings from the left. Ignore the side offers. In our recorded English Marci shop the columns read Pipe of Insight, Vampire Fangs, Vanguard and Power Treads. Choose **Column 2** to roll Vampire Fangs. Its Voodoo Mask had Unleash with strikes per fury and duration. Vanguard in column 3 had a different Unleash effect. A penalty on columns 1 or 4 does not apply to either mask.
+
+The manual transaction went from 23,208 to 21,108 gold, then back to 23,208 after the scroll and masks were sold. Only column 2 changed. Its new Mask of Madness had a penalty on the second component. **Skip items with penalties** excludes it as a target. Temporary rolls remain possible. If the shop closes during a sale, the worker stops. Reopen it and inspect any remaining purchases before starting again.
 
 ## 1. Choose the hero and starting column
 
-In this example we want **Phase Boots** for **Muerta**. Choose Muerta manually and set **Starting column** to **Right**. Select your actual hero in your own session. The launcher uses this choice to decide which items and augments to show.
+In this example we want **Phase Boots** for **Muerta**. Choose Muerta manually and set **Starting column** to **Column 3** (shown as **Right** in the older screenshot). Select your actual hero in your own session. The launcher uses this choice to decide which items and augments to show.
 
 Leave **Buy and assemble matches** unchecked to stop with the matching offer still in the shop. Keep **Skip items with penalties** checked to exclude any offer with a red penalty on a component.
 

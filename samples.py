@@ -40,8 +40,8 @@ def write_json(path, data):
 
 def check_layout(layout):
     w,h = layout["size"]
-    if len(layout["columns"]) != 3 or min(w,h)<680:
-        raise Stop(tr("Three columns required"))
+    if len(layout["columns"]) not in (3,4) or min(w,h)<680:
+        raise Stop(tr("Three or four columns required"))
     rects = layout["columns"] + [layout[k] for k in ("shop","close","hero","money","wallet","inventory","backpack")]
     for x,y,a,b in rects:
         if x<0 or y<0 or x+a>w or y+b>h or min(a,b)<10:
@@ -49,11 +49,17 @@ def check_layout(layout):
     for x,y,a,b in layout["columns"]:
         if not .31<a/b<.41 or a<176:
             raise Stop(tr("Select each column from the top edge of its header to its base"))
-    if any(left[0]+left[2]>=right[0] for left,right in zip(rects[:2],rects[1:3])):
+    if any(left[0]+left[2]>=right[0] for left,right in zip(layout["columns"],layout["columns"][1:])):
         raise Stop(tr("Columns must run left to right without overlap"))
     x,y = layout["park"]
     if not 0<=x<w or not 0<=y<h:
         raise Stop(tr("Cursor parking point outside screen"))
+
+
+def matches_anchor(frame, rect, template):
+    patch=crop(frame,rect)
+    return (patch.shape==template.shape and pixel_error(patch,template)<=11 and
+            cv2.matchTemplate(patch,template,cv2.TM_CCOEFF_NORMED)[0,0]>=.92)
 
 
 def icon_matches(a,b):
@@ -142,10 +148,10 @@ class Samples:
     def guard(self, frame):
         if [frame.shape[1],frame.shape[0]]!=self.layout["size"] or set(self.anchors)!={"shop","close"}:
             raise Stop(tr("No shop calibration for this resolution"))
+        if hasattr(self,"hud_edge") and not matches_anchor(frame,*self.hud_edge):
+            raise Stop(tr("Inventory position unconfirmed."))
         for role,image in self.anchors.items():
-            actual=crop(frame,self.layout[role])
-            if (pixel_error(actual,image)>11 or
-                    cv2.matchTemplate(actual,image,cv2.TM_CCOEFF_NORMED)[0,0]<.92):
+            if not matches_anchor(frame,self.layout[role],image):
                 raise Stop(tr("Shop closed or obscured: ")+role)
 
     def identify(self, icon):

@@ -166,7 +166,7 @@ def calibrate(cfg,args):
     layout=cfg["layout"]
     if args.kind=="layout":
         layout["size"]=[image.shape[1],image.shape[0]]
-        layout["columns"]=[select(image,tr("Column {}. Select the full card width from the header to the bottom of the column, excluding the reroll button.").format(i)) for i in (1,2,3)]
+        layout["columns"]=[select(image,tr("Column {}. Select the full card width from the header to the bottom of the column, excluding the reroll button.").format(i)) for i in range(1,args.columns+1)]
         for name,label in [("shop",tr("Vertical shop label")),
                            ("close",tr("Close button at the top right of the shop")),
                            ("hero",tr("Hero name over portrait with room for longer names")),
@@ -205,8 +205,8 @@ def calibrate(cfg,args):
             rect=select(image,tr("Select only the row “")+label+tr("” with a small margin, excluding prices and adjacent actions"))
             s.teach_menu(image,pos,action,rect)
     elif k in ("active","pending"):
-        if not args.col:
-            raise Stop(tr("Provide --col 1..3"))
+        if not args.col or args.col>len(layout["columns"]):
+            raise Stop(tr("Choose a visible column."))
         strip=column(image,layout,args.col-1)
         rect=select(strip,tr("Free recipe row with scroll and coins, excluding adjacent cards"))
         price=select(crop(strip,rect),tr("Full price area with room for more digits, excluding coins and scroll"))

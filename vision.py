@@ -77,6 +77,17 @@ def card_bounds(strip):
     for y,end in spans(dark):
         if end-y>=74 and dimmed(strip,y):
             ranges.append((y,end))
+    # On brighter captures an owned card can be dark grey instead of black.
+    # Require both the green ownership text and the check mark at the right.
+    # Do not expand or duplicate a rim the normal pass already recognised.
+    grey=(b+g+r)<67
+    grey[:227]=False
+    for y,end in spans(grey):
+        if end-y<74 or any(y<z and a<end for a,z in ranges) or not dimmed(strip,y):
+            continue
+        blue,green,red=cv2.split(strip[y+19:y+61,295:341].astype("int16"))
+        if (green-np.maximum(blue,red)>9).sum()>=60:
+            ranges.append((y,end))
     for y, end in sorted(ranges):
         if end-y < 45:
             continue
@@ -210,10 +221,10 @@ def read_gold(frame, layout, ocr):
 
 def names_only(frame, layout, ocr, *, manual_hero=None):
     en = {} if manual_hero else {"hero": print_image(norm(crop(frame,layout["hero"]), (163,28)),2.6,61,120)}
-    for i in range(3):
+    for i in range(len(layout['columns'])):
         en[i] = print_image(column(frame,layout,i)[1:43])
     raw = ocr.batch("en-US",en)
-    return manual_hero or raw["hero"], tuple(raw[i] for i in range(3))
+    return manual_hero or raw["hero"], tuple(raw[i] for i in range(len(layout['columns'])))
 
 
 def scan(frame, layout, ocr, slots, eligible=(), *, effects=True, manual_hero=None):
@@ -221,7 +232,7 @@ def scan(frame, layout, ocr, slots, eligible=(), *, effects=True, manual_hero=No
         raise Stop(tr("Window size changed. Recalibrate the shop"))
     en = {} if manual_hero else {"hero":print_image(norm(crop(frame,layout["hero"]), (163,28)),2.6,61,120)}
     ru, numbers, rows = {}, {}, []
-    for i in range(3):
+    for i in range(len(layout['columns'])):
         strip = column(frame,layout,i)
         en[i] = print_image(strip[1:43])
         header=strip[177:211,80:331].copy()

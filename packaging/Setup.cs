@@ -11,16 +11,16 @@ using System.Windows.Forms;
 
 [assembly: AssemblyTitle("Midway of Madness Automation Setup")]
 [assembly: AssemblyProduct("Midway of Madness Automation")]
-[assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.1.0.0")]
+[assembly: AssemblyFileVersion("1.1.0.0")]
 
 internal sealed class Setup : Form
 {
     const string Product = "Midway of Madness Automation";
-    const string Identity = "MidwayOfMadnessAutomation-1.0.0";
+    const string Identity = "MidwayOfMadnessAutomation-1.1.0-beta.1";
     const string Marker = ".midway-version";
-    static readonly string Home = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "MidwayOfMadnessAutomation");
-    static readonly string DesktopLink = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), Product + ".lnk");
+    static readonly string Home = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "MidwayOfMadnessAutomationBeta");
+    static readonly string DesktopLink = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), Product + " Beta.lnk");
     static readonly Color Gold = Color.FromArgb(255,204,118);
     static readonly Color Ink = Color.FromArgb(234,239,249);
     static readonly Color Night = Color.FromArgb(16,18,27);
@@ -162,11 +162,11 @@ internal sealed class Setup : Form
         FormBorderStyle = FormBorderStyle.FixedDialog;
         MaximizeBox = false;
         ClientSize = new Size(620,430);
-        Copy("DOTA 2    /    WINDOWS x64                                    VERSION 1.0.0",24,22,9,Gold,true);
+        Copy("DOTA 2    /    WINDOWS x64                         VERSION 1.1.0 BETA 1",24,22,9,Gold,true);
         Copy(Product,51,45,20,Ink,true);
-        Copy("Russian Dota 2 client only",105,25,12,Gold,true);
-        Copy("Choose English or Russian in the launcher. Screen reading requires Windows OCR for Russian and English (US). The included profiles use 2560 × 1440.",138,57,10,Ink,false);
-        Copy("The app includes its own Python runtime. Setup makes no changes to Dota 2. Run this installer again to remove the app.",199,52,10,Ink,false);
+        Copy("English and Russian shops  /  3 or 4 columns",105,25,12,Gold,true);
+        Copy("Requires a matching 2560 × 1440 HUD and English (US) Windows OCR. The Russian client also needs Russian OCR.",138,57,10,Ink,false);
+        Copy("Tested on recorded frames. Start with Dry Run before enabling clicks. Run this installer again to remove the beta.",199,52,10,Ink,false);
         desktop.Text = "Create a desktop shortcut";
         desktop.Checked = true;
         desktop.SetBounds(32,250,480,26);

@@ -36,7 +36,7 @@ class Guide:
         samples.guard(frame)
         self.boxes=inventory_boxes(l)
         self.icons=[crop(frame,r) for r in self.boxes]
-        self.cols=[column(frame,l,i) for i in range(3)]
+        self.cols=[column(frame,l,i) for i in range(len(l['columns']))]
         quick=cfg.get("fast") and previous is not None and previous.layout==l
         def same(a,b):
             return a.shape==b.shape and cv2.norm(a,b,cv2.NORM_INF)==0

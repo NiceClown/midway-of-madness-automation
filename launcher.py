@@ -7,7 +7,7 @@ import subprocess
 import sys
 import threading
 import tkinter as tk
-from tkinter import ttk, messagebox
+from tkinter import ttk, messagebox, filedialog
 
 from launch_options import (ROOT,LOCAL,LIMITS,catalog,command,preferences,save,suggested_via,
                             normal,item_name,filtered,artwork,KINDS,hero_items,compatible)
@@ -16,7 +16,7 @@ from gallery import Illustrations, ItemGallery, QuickSearch
 from augments import Approval, effects_for, read_pools, save_pool
 from augment_ui import AugmentPicker, draw_icon
 
-COLUMNS=("Left","Middle","Right")
+COLUMNS=("Column 1","Column 2","Column 3","Column 4")
 APP_ID="Balagan.Shop.Launcher"
 APP_ICON=ROOT/"assets"/"balagan.ico"
 
@@ -116,7 +116,7 @@ class Launcher:
         title=tk.Frame(top,bg=BG)
         title.pack(side="left")
         label(title,tr("Midway of Madness Automation"),15,bold=True).pack(anchor="w")
-        label(title,"DOTA 2    /    "+tr("Russian Dota 2 client only"),9,fg=GOLD,bold=True).pack(anchor="w")
+        label(title,"DOTA 2    /    "+tr("Shop assistant"),9,fg=GOLD,bold=True).pack(anchor="w")
         self.language_var=tk.StringVar(root,value=i18n.LANGUAGES[i18n.language])
         self.language_box=combo(top,self.language_var,tuple(i18n.LANGUAGES.values()),readonly=True)
         self.language_box.configure(width=9)
@@ -128,10 +128,16 @@ class Launcher:
         box.pack(fill="x")
         pair=tk.Frame(box,bg=CARD)
         pair.pack(fill="x",pady=(0,14))
-        pair.columnconfigure(0,weight=1,uniform="half")
-        pair.columnconfigure(1,weight=1,uniform="half")
+        pair.columnconfigure(0,weight=1)
         label(pair,tr("Hero  •  manual selection"),fg=MUTED).grid(row=0,column=0,sticky="w")
         label(pair,tr("Starting column"),fg=MUTED).grid(row=0,column=1,sticky="w",padx=(7,0))
+        label(pair,tr("Dota 2 language"),fg=MUTED).grid(row=0,column=2,sticky="w",padx=(14,0))
+        self.clients={"ru":tr("Russian"),"en":tr("English")}
+        self.client_var=tk.StringVar(root,value=self.clients[self.vars["client"].get()])
+        self.client_box=combo(pair,self.client_var,tuple(self.clients.values()),readonly=True)
+        self.client_box.configure(width=13)
+        self.client_box.grid(row=1,column=2,sticky="ew",padx=(14,0),pady=(5,0))
+        self.client_box.bind("<<ComboboxSelected>>",self.switch_client)
         hero_row=tk.Frame(pair,bg=CARD)
         hero_row.grid(row=1,column=0,sticky="ew",padx=(0,7),pady=(5,0))
         self.portrait=label(hero_row,"",fg=MUTED)
@@ -141,6 +147,7 @@ class Launcher:
         self.vars["hero"].trace_add("write",self.on_hero)
         self.art.preview(self.portrait,self.vars["hero"].get(),"heroes",(64,36))
         self.col=combo(pair,self.column,self.columns,readonly=True)
+        self.col.configure(width=11)
         self.col.grid(row=1,column=1,sticky="ew",padx=(7,0),pady=(5,0))
         line=tk.Frame(box,bg=CARD)
         line.pack(fill="x")
@@ -202,21 +209,23 @@ class Launcher:
         self.log.tag_configure("gold",foreground=GOLD)
         self.log.tag_configure("green",foreground=GREEN)
         self.log.tag_configure("red",foreground=RED)
-        self.write(tr("Dry run reads the shop. Start enables clicks after you press F8."))
+        self.write(self.instructions())
         self.write(tr("Select your hero manually. The launcher does not read the hero name."),"gold")
         actions=tk.Frame(outer,bg=BG)
         actions.pack(fill="x",pady=(16,10))
         actions.columnconfigure((0,1,2),weight=1,uniform="buttons")
         self.preview=button(actions,tr("Dry Run"),lambda:self.start(False))
         self.live=button(actions,tr("Start"),lambda:self.start(True),primary=True)
+        self.image_button=button(middle,tr("Open Image"),self.open_image,small=True)
         self.stop_button=button(actions,tr("Stop"),self.stop)
         self.preview.grid(row=0,column=0,sticky="ew",padx=(0,6))
         self.live.grid(row=0,column=1,sticky="ew",padx=6)
+        self.image_button.pack(side="right",padx=(8,6))
         self.stop_button.grid(row=0,column=2,sticky="ew",padx=(6,0))
         self.stop_button.configure(state="disabled")
         label(outer,tr("F8  —  start in the shop       •       F12 or Esc  —  stop"),10,fg=MUTED).pack()
         self.controls=[self.item,self.search.clear_button,self.picture,self.gallery_button,self.via_picture,self.live,self.preview,self.options,self.hero,self.col,self.penalty,self.collect,self.via]
-        self.controls.extend([self.choose_effects,self.language_box])
+        self.controls.extend([self.choose_effects,self.language_box,self.client_box,self.image_button])
         root.protocol("WM_DELETE_WINDOW",self.close)
         root.bind("<Escape>",lambda e:self.stop())
         self.poll_id=root.after(80,self.poll)
@@ -227,6 +236,27 @@ class Launcher:
         root.minsize(width,1)
         self.sync_actions()
         self.hero.focus_set()
+
+    def instructions(self):
+        return tr("Dry run reads the shop. Start enables clicks after you press F8.")
+
+    def switch_client(self,event=None):
+        if self.proc is not None:
+            self.client_var.set(self.clients[self.vars["client"].get()])
+            return
+        self.vars["client"].set(next(k for k,v in self.clients.items() if v==self.client_var.get()))
+        self.show_chain()
+        self.show_budget()
+        self.status.config(text=tr("●  Ready"),fg=GREEN)
+        self.write(self.instructions(),"gold")
+
+    def open_image(self):
+        if self.proc is not None:
+            return
+        path=filedialog.askopenfilename(parent=self.root,title=tr("Open Image"),
+                filetypes=[(tr("Shop screenshots"),"*.png *.jpg *.jpeg *.webp")])
+        if path:
+            self.start(False,path)
 
     def switch_language(self,event=None):
         code=next((k for k,v in i18n.LANGUAGES.items() if v==self.language_var.get()),None)
@@ -374,8 +404,11 @@ class Launcher:
         via=self.vars["via"].get()
         valid=bool(self.proc is None and name in self.items and (not via or via in self.items)
                    and not (self.vars["collect"].get() and via==name))
-        for w in (self.preview,self.live):
-            w.configure(state="normal" if valid else "disabled")
+        for widget in (self.preview,self.live,self.image_button):
+            widget.configure(state="normal" if valid else "disabled")
+        for widget in (self.col,self.collect,self.options):
+            widget.configure(state="disabled" if self.proc is not None else
+                             "readonly" if widget is self.col else "normal")
 
     def complete_item(self,event=None):
         return self.search.complete(event)
@@ -439,13 +472,15 @@ class Launcher:
     def busy(self,active):
         self.search.hide()
         for w in self.controls:
-            w.configure(state="disabled" if active else "readonly" if w in (self.hero,self.col,self.via,self.language_box) else "normal")
+            w.configure(state="disabled" if active else "readonly" if w in (self.hero,self.col,self.via,self.language_box,self.client_box) else "normal")
         self.stop_button.configure(state="normal" if active else "disabled",fg=RED)
         if not active:
             self.sync_actions()
 
-    def start(self,live):
+    def start(self,live,image_path=None):
         if self.proc is not None:
+            return
+        if live and image_path:
             return
         typed=self.vars["item"].get().strip()
         if typed and self.search.matches and item_name(typed,self.items) not in self.items:
@@ -456,6 +491,10 @@ class Launcher:
         try:
             v=save(self.values())
             args=command(v,live=live,approval=self.approval())
+            if image_path:
+                args+=["--file",str(image_path)]
+                if v["client"]=="ru":
+                    args.append("--native-frame")
             self.proc=subprocess.Popen(args,cwd=ROOT,env=dict(os.environ,MIDWAY_LANGUAGE=i18n.language),stdout=subprocess.PIPE,stderr=subprocess.STDOUT,
                     encoding="utf8",errors="replace",stdin=subprocess.DEVNULL,bufsize=1,
                     creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
@@ -466,7 +505,7 @@ class Launcher:
         self.live_session=live
         self.cancelled=False
         self.found=False
-        self.status.config(text=tr("●  Waiting for F8"),fg=GOLD)
+        self.status.config(text=tr("●  Checking") if image_path else tr("●  Waiting for F8"),fg=GOLD)
         self.write((tr("Starting") if live else tr("Dry run only"))+"  •  "+v["hero"]+"  /  "+v["item"],"gold")
         def read(worker):
             with worker.stdout as stream:
@@ -502,7 +541,7 @@ class Launcher:
                 self.found=True
                 self.status.config(text=tr("●  Found"),fg=GREEN)
                 self.root.bell()
-            if line.startswith((tr("Roll "),tr("Skip"),tr("Augments"),tr("Log"),tr("Recalculated"),tr("Built"),tr("Stopped"),tr("STOP"),
+            if self.vars["client"].get()=="en" or line.startswith((tr("Shop columns"),tr("Roll "),tr("Skip"),tr("Augments"),tr("Log"),tr("Recalculated"),tr("Built"),tr("Stopped"),tr("STOP"),
                                 tr("FOUND"),tr("Dry run"),tr("Open the shop"),tr("F8 received"),tr("Saved"),tr("Build "),tr("Search "),
                                 tr("No more clicks"),tr("Repeat"),"Traceback",tr("Error"))) or tr("switching column") in line or "Error:" in line:
                 kind="green" if line.startswith((tr("FOUND"),tr("Built"))) else "red" if line.startswith(tr("STOP")) else "gold" if line.startswith(tr("Skip")) else ""

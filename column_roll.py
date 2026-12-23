@@ -131,6 +131,16 @@ def menu_choice(g,prev,pos,kind,bag=False):
         require(abs(rect[0]-x-50)<15 and abs(rect[1]-y+68)<32,tr("Scroll menu moved"))
     else:
         _,_,rect=g.samples.menu(g.frame,pos,kind)
+    if g.cfg.get("client")=="en":
+        # Verify the whole action and the companion label at the same offset.
+        # The word Lock also appears inside Unlock.
+        x,y,w,h=rect
+        locked=kind=="sell" and not bag and prev.samples.is_locked(prev.icons[pos])
+        patch=decode(g.samples.data["unlock"] if locked else g.samples.data["menus"]["lock"]["image"])
+        observed=crop(g.frame,(x,y-53 if kind=="sell" else y,patch.shape[1],patch.shape[0]))
+        require(abs(x-center(box)[0]-54)<14 and pixel_error(observed,patch)<=10 and
+                cv2.matchTemplate(observed,patch,cv2.TM_CCOEFF_NORMED)[0,0]>=.958,
+                tr("English menu and lock state disagree."))
     require(pixel_error(crop(prev.frame,rect),crop(g.frame,rect))>12,tr("Menu did not appear"))
     cached[kind,bag,pos]=rect
     x,y=center(rect)
@@ -182,13 +192,14 @@ class Columns:
     """Switch only after a verified full refund for the same unchanged offer."""
     def __init__(self,cfg,col):
         self.col=col
+        self.size=len(cfg["layout"]["columns"]) if "layout" in cfg else 3
         self.limit=cfg.get("switch_after",0)
         self.excluded=set(cfg.get("blocked_columns",()))
         self.blocked=set(self.excluded)
         self.continuous=cfg.get("continuous",False)
         self.streak=0
         self.log=cfg.get("on_switch",lambda message:None)
-        require(col in range(3) and col not in self.blocked,tr("Selected column is excluded"))
+        require(self.size in (3,4) and col in range(self.size) and col not in self.blocked,tr("Selected column is excluded"))
         require(type(self.limit) is int and self.limit>=0,tr("Invalid repeat threshold"))
 
     def advance(self,report,balance):
@@ -205,16 +216,16 @@ class Columns:
             self.log(tr("Repeat {} | column {} | {}/{}").format(report['to'], self.col + 1, self.streak, self.limit))
             return self.col
         self.blocked.add(self.col)
-        for step in (1,2):
-            candidate=(self.col+step)%3
+        others=[(self.col+step)%self.size for step in range(1,self.size)]
+        for candidate in others:
             if candidate not in self.blocked:
                 self.log(tr("{} repeated | switching column {} → {} | refunded {}").format(report['to'], self.col + 1, candidate + 1, balance))
                 self.col=candidate
                 self.streak=0
                 return candidate
-        if self.continuous and len(self.excluded)<2:
+        if self.continuous and any(c not in self.excluded for c in others):
             self.blocked=self.excluded|{self.col}
-            candidate=next(c for c in ((self.col+1)%3,(self.col+2)%3) if c not in self.blocked)
+            candidate=next(c for c in others if c not in self.blocked)
             self.log(tr("Repeated offers across all columns | switching column {} → {}").format(self.col + 1, candidate + 1))
             self.col=candidate
             self.streak=0
@@ -458,7 +469,7 @@ def transaction(start,col,maximum,via="",gross=0):
         # If the free scroll is already in the bag, the last purchase may
         # advance this column without creating a new scroll. Never click a
         # recipe on the new offer. Require conservation of the whole bag.
-        if j==len(parts)-1 and not fee and [i for i in range(3) if state.names[i]!=names[i]]==[col]:
+        if j==len(parts)-1 and not fee and [i for i in range(len(names)) if state.names[i]!=names[i]]==[col]:
             names=state.names
             report.update(to=state.titles[col],automatic=True)
         check()
@@ -514,7 +525,7 @@ def transaction(start,col,maximum,via="",gross=0):
         action=Click(tr("Recipe ")+item.item,*point(l,col,*center(rect)),start.cfg["controls"]["recipe_button"],fee)
         gold-=fee
         yield from step(action)
-        changed=[i for i in range(3) if state.names[i]!=names[i]]
+        changed=[i for i in range(len(names)) if state.names[i]!=names[i]]
         same=not changed and start.cfg.get("refund_repeat",False)
         if same:
             verify_zero(state.cols[col],(184,179,22,30),True)
@@ -636,7 +647,7 @@ def collect(state,col,maximum,via,rolls):
     require(cfg.get("any_effect") and key(target) and (not via or key(via)!=key(target)),
             tr("Use distinct target and prerequisite names with --any-effect"))
     require(not (via and find_only),tr("Find-only mode cannot build a prerequisite"))
-    require(0<=col<3 and maximum>=0,tr("Check the column and maximum price"))
+    require(0<=col<len(state.names) and maximum>=0,tr("Check the column and maximum price"))
     cfg=dict(cfg,finish_refund=True)
     columns=Columns(cfg,col)
     state.cfg=cfg

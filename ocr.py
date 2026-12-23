@@ -21,7 +21,10 @@ class Stop(RuntimeError):
 
 
 class WindowsOCR:
-    def __init__(self, check=lambda: None):
+    def __init__(self, check=lambda: None, *, client="ru"):
+        if client not in ("ru", "en"):
+            raise Stop(tr("Unknown Dota 2 language."))
+        self.client = client
         self.check = check
         self.cache = OrderedDict()
         self.results = queue.Queue()
@@ -30,12 +33,14 @@ class WindowsOCR:
             [str(exe), "-NoProfile", "-NonInteractive", "-Command",
              (ROOT / "winocr.ps1").read_text(encoding="utf-8")],
             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            env=dict(os.environ, MIDWAY_OCR_CLIENT=client),
             creationflags=subprocess.CREATE_NO_WINDOW)
         threading.Thread(target=self._reader, daemon=True).start()
         try:
             reply = self._wait(12)
             if reply != "READY":
-                raise Stop(tr("Windows OCR ru/en-US unavailable: ") + reply)
+                message = tr("Windows OCR en-US unavailable: ") if client == "en" else tr("Windows OCR ru/en-US unavailable: ")
+                raise Stop(message + reply)
         except BaseException:
             self.close()
             raise
