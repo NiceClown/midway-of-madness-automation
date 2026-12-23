@@ -18,7 +18,7 @@ PRODUCT = "MidwayOfMadnessAutomation"
 MODULES = """augment_scan augment_ui augments column_roll desktop driver engine gallery
 guided i18n launch_options launcher ocr penalties provision recipes samples setup_ui shop
 single ui_theme vision""".split()
-FILES = """settings.json choices.json roll.json winocr.ps1 README.md NOTICE.md DEVELOPMENT.md requirements.txt
+FILES = """settings.json choices.json roll.json winocr.ps1 README.md NOTICE.md DEVELOPMENT.md requirements.txt GUIDE.md
 calibration/muerta.json calibration/samples.json locales/ru.json locales/stats.json
 assets/balagan.ico assets/balagan.png assets/catalog.json assets/pools.json assets/augments.json""".split()
 WHEELS = {"numpy": ("numpy", "numpy.libs"), "opencv-python": ("cv2",),
@@ -28,6 +28,8 @@ WHEELS = {"numpy": ("numpy", "numpy.libs"), "opencv-python": ("cv2",),
 def application(z):
     for file in [name + ".py" for name in MODULES] + FILES:
         z.write(ROOT / file, "app/" + file)
+    for image in sorted((ROOT / "docs/guide").glob("*.png")):
+        z.write(image, "app/docs/guide/" + image.name)
     for group in ("heroes", "items", "abilities"):
         for file in sorted((ROOT / "assets" / group).glob("*.webp")):
             z.write(file, "app/" + file.relative_to(ROOT).as_posix())

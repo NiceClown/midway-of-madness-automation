@@ -2,11 +2,17 @@
 
 **Russian Dota 2 client only.** Windows x64 · English and Russian launcher · 2560 × 1440 calibration
 
-[Download the Windows installer](https://github.com/NiceClown/midway-of-madness-automation/releases/latest/download/MidwayOfMadnessAutomation-1.0.0-Setup.exe) · [Release notes](https://github.com/NiceClown/midway-of-madness-automation/releases/latest) · [Credits](NOTICE.md)
+[Download the Windows installer](https://github.com/NiceClown/midway-of-madness-automation/releases/latest/download/MidwayOfMadnessAutomation-1.0.0-Setup.exe) · [Illustrated guide](GUIDE.md) · [Release notes](https://github.com/NiceClown/midway-of-madness-automation/releases/latest) · [Credits](NOTICE.md)
 
 Choose a hero, an item and the augments you want in Dota 2’s **Midway of Madness**. The launcher reads the visible shop, checks each matching column separately and can stop with the offer still in the shop. You can also opt into automatic assembly.
 
 > **Start with Dry Run.** It reads one shop frame without sending mouse input. Live mode can buy and sell items and spend in-game gold. This experimental tool is intended for controlled solo testing. It cannot verify your game mode or guarantee a refund. Check the [Steam Subscriber Agreement](https://store.steampowered.com/subscriber_agreement/#4) before use.
+
+## See how it works
+
+[![A recorded Force Staff roll showing how one column changes and the temporary purchases are refunded](docs/guide/08-roll.png)](GUIDE.md#what-a-roll-does)
+
+[Follow the illustrated walkthrough](GUIDE.md) to choose an item, approve augments by picture and check a dry-run match against the correct shop column.
 
 ## Install
 
