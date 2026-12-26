@@ -4,7 +4,7 @@ import cv2
 import numpy as np
 
 from ocr import Stop, print_image
-from vision import amount, price_value, spans, pixel_error, crop
+from vision import amount, price_value, read_numbers, spans, pixel_error, crop
 
 
 def pending_cost(strip,offer,ocr,maximum):
@@ -40,7 +40,7 @@ def active_quote(strip,ocr):
         raise Stop(tr("Active gold border missing"))
     values=[amount(strip[177:211,80:331],17,"after"),
             amount(strip[y+20:y+51,170:277],15,"after")]
-    text=ocr.batch('en-US',{i:p.tile for i,p in enumerate(values)})
+    text=read_numbers(ocr,dict(enumerate(values)))
     costs=[price_value(ocr,v,text[i]) for i,v in enumerate(values)]
     if not all(v.affordable for v in values) or costs[0]!=costs[1] or costs[0]<=0:
         raise Stop(tr("Total and active scroll price disagree"))

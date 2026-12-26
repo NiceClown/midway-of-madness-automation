@@ -8,20 +8,51 @@ import numpy as np
 from engine import Offer, State, key, words
 from ocr import Stop, print_image
 from samples import icon_matches, shop_icon
-from vision import (amount, card_bounds, card_pixels, center, column, crop, inventory_boxes, names_only, parse_amount,
+from vision import (amount, confirm_title, card_bounds, card_pixels, center, column, crop, inventory_boxes, names_only, parse_amount,
                     pixel_error, point, read_gold, scan, unique_hit)
 
 
 def steady(a,b):
     if a.shape!=b.shape or not a.size:
         return False
-    if cv2.norm(a,b,cv2.NORM_INF)==0:
-        return True
     diff=cv2.absdiff(a,b)
+    if not diff.max():
+        return True
     if diff.mean()>3.5:
         return False
     # Avoid diluting a changed price or a small padlock across a large frame.
     return cv2.boxFilter(cv2.max(cv2.max(diff[:,:,0],diff[:,:,1]),diff[:,:,2]),cv2.CV_32F,(12,12)).max()<29
+
+
+def component_hit(strip,patch,top=None):
+    """Search the framed rows first. Owned components can shrink by 2 px."""
+    if top is not None and top+9>=225 and cv2.cvtColor(patch,cv2.COLOR_BGR2GRAY).std()>=9:
+        h,w=patch.shape[:2]
+        try:
+            rows=card_bounds(strip)
+        except Stop:
+            # A dimming Owned rim can be half-drawn. Fall back to the
+            # full unique button search and the independent price check.
+            rows=()
+        candidates=[a for a,_ in rows if abs(a-top)<=8]
+        if len(candidates)==1:
+            selected=candidates[0]
+            y=selected+9
+            tile=strip[y:y+h,9:9+w]
+            # Exact artwork or the original registration and error thresholds.
+            aligned=(tile.shape==patch.shape and (np.array_equal(tile,patch) or
+                     (pixel_error(tile,patch)<=14 and
+                      cv2.matchTemplate(tile,patch,cv2.TM_CCOEFF_NORMED)[0,0]>=.93)))
+            if aligned:
+                for other,_ in rows:
+                    if other==selected:
+                        continue
+                    area=strip[other+6:other+h+12,4:14+w]
+                    if area.shape[0]<h or cv2.matchTemplate(area,patch,cv2.TM_CCOEFF_NORMED).max()>=.895:
+                        raise Stop(tr("Two similar matches"))
+                return 9,y
+    x,y,_,_=unique_hit(strip[225:],patch,.93,14)
+    return x,y+225
 
 
 def validate_images(a,b,layout,active=None):
@@ -86,8 +117,12 @@ def second_read(frame,layout,ocr,state, target, any_effect=False,labels=None,*,m
         expected["hero"]=state.hero
     raw=ocr.batch("en-US",alt)
     corrected={}
+    titles={}
     for label, name in expected.items():
         if key(raw[label])!=key(name):
+            if manual_hero and type(label) is int:
+                titles[label]=confirm_title(column(frame,layout,label),ocr,name,raw[label])
+                continue
             if not isinstance(label,tuple) or len(label)!=2:
                 raise Stop(tr("Readings disagree: {} / {}").format(name, raw[label]))
             i,j=label
@@ -117,9 +152,9 @@ def second_read(frame,layout,ocr,state, target, any_effect=False,labels=None,*,m
         if words(desc)!=words(state.offers[i].cards[j].description):
             raise Stop(tr("Augment labels differ: {}.{}, check the frame").format(i + 1, j + 1))
 
-    if corrected:
+    if corrected or titles:
         from dataclasses import replace
-        offers=tuple(replace(offer,cards=tuple(replace(c,name=corrected.get((i,j),c.name))
+        offers=tuple(replace(offer,item=titles.get(i,offer.item),cards=tuple(replace(c,name=corrected.get((i,j),c.name))
                for j,c in enumerate(offer.cards))) for i,offer in enumerate(state.offers))
         state=replace(state,offers=offers)
     return state
@@ -140,13 +175,13 @@ class Preview:
         if self.screen:
             self.screen.check()
 
-    def observe(self, full=True):
+    def observe(self, full=True, *, focus=None):
         if self.screen:
             self.frame=self.screen.capture()
         self.samples.guard(self.frame)
         manual=self.cfg.get("manual_hero")
         s=scan(self.frame,self.layout,self.ocr,self.samples.slots(self.frame),
-               effects=not self.cfg.get('any_effect'),manual_hero=manual)
+               effects=not self.cfg.get('any_effect'),manual_hero=manual,focus=focus)
         s=second_read(self.frame,self.layout,self.ocr,s,self.cfg["target"]["item"],
                       self.cfg.get("any_effect",False),self.samples.data.get("names"),manual_hero=manual)
         if self.screen:
@@ -164,6 +199,9 @@ class Live(Preview):
     def __init__(self,cfg,samples,ocr,screen,mouse):
         super().__init__(cfg,samples,ocr,screen=screen)
         self.mouse=mouse
+        self.rapid=bool(cfg.get("fast") and cfg.get("rapid") and getattr(mouse,"auto_park",False) is True)
+        if self.rapid:
+            self.mouse.hold_seconds=.008
         self.current=None
         self.last=None
         self.patch={}
@@ -179,27 +217,31 @@ class Live(Preview):
         winsound.MessageBeep(winsound.MB_ICONASTERISK)
 
     def wait(self,seconds):
-        until=time.monotonic()+seconds
-        while time.monotonic()<until:
+        # Python 3.12 on Windows can have a 15.625 ms monotonic tick.
+        # QPC keeps 2 ms polls short without changing the OS timer period.
+        until=time.perf_counter()+seconds
+        while True:
             self.check()
-            time.sleep(.012)
-        self.check()
+            remaining=until-time.perf_counter()
+            if remaining<=0:
+                return
+            time.sleep(min(.012,remaining))
 
     def get_frame(self):
         self.check()
         f=self.screen.capture()
         self.latest=f
-        self.seen_at=time.monotonic()
+        self.seen_at=time.perf_counter()
         self.samples.guard(f)
         return f
 
     def settled(self):
         self.mouse.move(self.layout["park"])
-        self.wait(self.cfg["limits"]["settle_ms"]/1000)
+        self.wait(.018 if self.rapid else self.cfg["limits"]["settle_ms"]/1000)
         until=time.monotonic()+self.cfg["limits"]["wait_seconds"]
         a=self.get_frame()
         while time.monotonic()<until:
-            self.wait(.085)
+            self.wait(.016 if self.rapid else .085)
             b=self.get_frame()
             try:
                 validate_images(a,b,self.layout)
@@ -279,8 +321,7 @@ class Live(Preview):
 
     def component(self,strip,item,price):
         ref=self.patch[key(item)]
-        x,y,_,_=unique_hit(strip[225:],ref["button"],.93,14)
-        y+=225
+        x,y=component_hit(strip,ref["button"],ref.get("top"))
         if abs(x-9)>5 or price!=ref["price"]:
             raise Stop(tr("Card moved or price changed"))
         n=amount(strip[y+28:y+56,98:320],15,"after")
@@ -325,7 +366,7 @@ class Live(Preview):
         # Reuse the just-verified postcondition until hover, which takes a
         # new picture before input. Discard the cached view after 65 ms.
         fresh=(expected if quick and expected is getattr(self,"latest",None)
-               and time.monotonic()-self.seen_at<.065 else self.get_frame())
+               and time.perf_counter()-self.seen_at<.065 else self.get_frame())
         if menu is None and button=="right":
             # A purchase tooltip may still be fading over another column.
             # A context action only targets the verified inventory/backpack.
@@ -393,7 +434,7 @@ class Live(Preview):
                     return (np.abs(delta).max()<=39 and np.abs(delta.mean((0,1))).max()<20
                             and delta.std((0,1)).max()<6)
                 cx=round((xy[0]-self.layout["columns"][active][0])*347/self.layout["columns"][active][2])
-                edge_roi=np.s_[cy-16:cy+16,235:266] if 165<=cx<=182 else np.s_[cy-24:cy+23,111:207]
+                edge_roi=np.s_[cy-16:cy+16,235:266] if 165<=cx<=182 else np.s_[cy-26:cy+27,99:320]
                 if not steady(a[178:211,80:310],b[178:211,80:310]):
                     raise Stop(tr("Total changed on hover"))
                 if not hover_stable(a[edge_roi],b[edge_roi]):

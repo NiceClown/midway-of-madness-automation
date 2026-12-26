@@ -1,11 +1,13 @@
 """Visible pixels only. All offer coordinates stay local to a single column."""
 from i18n import tr
 from dataclasses import dataclass
+from functools import lru_cache
+import json
 import re
 import cv2
 import numpy as np
 from engine import Card, Offer, State, key
-from ocr import Stop, print_image
+from ocr import ROOT, Stop, print_image
 
 
 def load_image(path):
@@ -28,6 +30,9 @@ def center(r):
 
 
 def norm(im, wh):
+    """Read-only view at native size. Make an explicit copy before drawing."""
+    if im.shape[1]==wh[0] and im.shape[0]==wh[1]:
+        return im
     return cv2.resize(im, wh, interpolation=cv2.INTER_LINEAR)
 
 
@@ -119,6 +124,56 @@ class Amount:
     tile: np.ndarray
     digits: int
     affordable: bool
+    exact: str | None = None
+
+
+@lru_cache(maxsize=1)
+def digit_table():
+    """Only unambiguous, bit-exact masks are eligible for the shortcut."""
+    table={}
+    path=ROOT/"calibration/digits.json"
+    if not path.is_file():
+        return table
+    for size,alphabet in json.loads(path.read_text(encoding="utf8")).items():
+        if set(alphabet)!=set("0123456789"):
+            continue
+        for digit,patterns in alphabet.items():
+            for pattern in patterns:
+                dims,bits=pattern.split("-")
+                h,w=map(int,dims.split("x"))
+                index=(int(size),h,w,bytes.fromhex(bits))
+                if table.setdefault(index,digit)!=digit:
+                    table[index]=None
+    return table
+
+
+def exact_digits(mask,height,count):
+    """Do not guess near matches. One unknown glyph sends the whole value to OCR."""
+    ranges=spans(mask.any(0))
+    if len(ranges)!=count:
+        return None
+    digits=[]
+    table=digit_table()
+    for left,right in ranges:
+        m=mask[:,left:right]
+        ys=np.flatnonzero(m.any(1))
+        if ys[0]==0 or ys[-1]>=len(mask)-1:
+            return None
+        glyph=m[ys[0]:ys[-1]+1]
+        digit=table.get((height,*glyph.shape,np.packbits(glyph).tobytes()))
+        if digit is None:
+            return None
+        digits.append(digit)
+    return "".join(digits)
+
+
+def read_numbers(ocr,pieces):
+    """The original coin, clipping and affordability checks precede both readers."""
+    raw={k:v.exact for k,v in pieces.items() if v.exact is not None}
+    unknown={k:v.tile for k,v in pieces.items() if v.exact is None}
+    if unknown:
+        raw.update(ocr.batch("en-US",unknown))
+    return raw
 
 
 def amount(area, height, coins):
@@ -144,7 +199,9 @@ def amount(area, height, coins):
             raise Stop(tr("Unexpected or merged digits"))
     if not 1 <= len(ids) <= 6:
         raise Stop(tr("Amount unreadable"))
-    mask = np.isin(labels, ids) & color.astype(bool)
+    selected=np.zeros(len(stats),dtype=bool)
+    selected[ids]=True
+    mask = selected[labels] & color.astype(bool)
     xs = np.where(mask)[1]
     if len(icons)!=1 or (coins=="after" and icons[0] <= xs.max()) or (coins=="before" and icons[0]>=xs.min()):
         raise Stop(tr("Unclear coin location"))
@@ -152,7 +209,8 @@ def amount(area, height, coins):
     if xs.min() < 2 or xs.max() >= area.shape[1]-2 or np.ptp(xs) > height*(len(ids)*1.08+.45):
         raise Stop(tr("Price clipped or ambiguous"))
     tile = (255-mask.astype("uint8")*255)[:, xs.min()-2:xs.max()+3]
-    return Amount(norm(tile, (tile.shape[1]*3, tile.shape[0]*3)), len(ids), np.median(g[mask])>122)
+    return Amount(norm(tile, (tile.shape[1]*3, tile.shape[0]*3)), len(ids),
+                  np.median(g[mask])>122,exact_digits(mask,height,len(ids)))
 
 
 def parse_amount(raw, n):
@@ -163,6 +221,11 @@ def parse_amount(raw, n):
 
 
 def price_value(ocr,value,raw=None):
+    if value.exact is not None:
+        result=parse_amount(value.exact,value.digits)
+        if raw is not None and parse_amount(raw,value.digits)!=result:
+            raise Stop(tr("Column price unconfirmed"))
+        return result
     if raw is None:
         raw=ocr.batch("en-US",{"price":value.tile})["price"]
     try:
@@ -204,9 +267,11 @@ def read_gold(frame, layout, ocr):
     x,y,w,h=layout["money"]
     money=norm(crop(frame,(x,y,w+round(w*53/177),h)),(230,42))
     data["money"]=amount(money,25,"before")
-    raw = ocr.batch("en-US", {k:p.tile for k,p in data.items()})
+    raw = read_numbers(ocr,data)
     inside, hud = (price_value(ocr,p,raw[k]) for k,p in data.items())
     if inside != hud:
+        if any(v.exact is not None for v in data.values()):
+            raise Stop(tr("Shop gold and HUD gold disagree"))
         # Retry only OCR, never a click. Both independent labels must agree
         # on every additional scale and confirm one of the original reads.
         confirmed=set()
@@ -219,6 +284,18 @@ def read_gold(frame, layout, ocr):
     return inside
 
 
+def confirm_title(strip,ocr,first,second):
+    """Retry a disputed title only within its own plate and exact catalog."""
+    from launch_options import catalog
+    known={key(name) for name in catalog()[0]}
+    variants=((2.6,97,175),(3,75,148),(2.3,76,131))
+    more=ocr.batch("en-US",{i:print_image(strip[1:43],*v) for i,v in enumerate(variants)})
+    votes=[s for s in (first,second,*more.values()) if key(s) in known]
+    if len(votes)<2 or len(set(map(key,votes)))!=1:
+        raise Stop(tr("Check the header {} / {}").format(first,second))
+    return votes[0]
+
+
 def names_only(frame, layout, ocr, *, manual_hero=None):
     en = {} if manual_hero else {"hero": print_image(norm(crop(frame,layout["hero"]), (163,28)),2.6,61,120)}
     for i in range(len(layout['columns'])):
@@ -227,14 +304,21 @@ def names_only(frame, layout, ocr, *, manual_hero=None):
     return manual_hero or raw["hero"], tuple(raw[i] for i in range(len(layout['columns'])))
 
 
-def scan(frame, layout, ocr, slots, eligible=(), *, effects=True, manual_hero=None):
+def scan(frame, layout, ocr, slots, eligible=(), *, effects=True, manual_hero=None, focus=None):
     if [frame.shape[1],frame.shape[0]] != layout["size"]:
         raise Stop(tr("Window size changed. Recalibrate the shop"))
     en = {} if manual_hero else {"hero":print_image(norm(crop(frame,layout["hero"]), (163,28)),2.6,61,120)}
+    if focus is not None and (effects or focus not in range(len(layout["columns"]))):
+        raise Stop(tr("Choose a visible column."))
     ru, numbers, rows = {}, {}, []
     for i in range(len(layout['columns'])):
         strip = column(frame,layout,i)
         en[i] = print_image(strip[1:43])
+        if focus is not None and focus!=i:
+            # Keep every heading for change detection. Only the active offer
+            # may supply a price, ownership flag or component coordinate.
+            rows.append(None)
+            continue
         header=strip[177:211,80:331].copy()
         # The third upgrade thumbnail can overlap the top right corner,
         # beyond the centred price and coin. Never read its pixels as digits.
@@ -268,9 +352,12 @@ def scan(frame, layout, ocr, slots, eligible=(), *, effects=True, manual_hero=No
                 ru[i,j] = print_image(block[109:-40,14:259],2.6,96,181)
     raw = ocr.batch("en-US",en)
     effects = ocr.batch("ru",ru)
-    prices = ocr.batch("en-US",{k:v.tile for k,v in numbers.items() if v is not None})
+    prices = read_numbers(ocr,{k:v for k,v in numbers.items() if v is not None})
     offers = []
     for i, bounds in enumerate(rows):
+        if bounds is None:
+            offers.append(Offer(raw[i],()))
+            continue
         cards = []
         for j, (y,end) in enumerate(bounds):
             value = numbers[i,j]

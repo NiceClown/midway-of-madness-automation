@@ -29,6 +29,29 @@ python -B -X utf8 shop.py scan --dry-run --file local/shop.png --native-frame --
 
 Use `--approve` once per approved ID from [the catalog](assets/augments.json). Add `--approved-only` to require every visible augment to be approved. The launcher passes its selections explicitly. A direct command does not load the UI's saved approval list.
 
+## Click timing and recognition
+
+The launcher adds `--rapid` by default. This flag implies `--fast` and needs a selected column. It never authorizes input. Use `--fast` alone for the longer button hold and full-frame polling. For example, the following command reads a native frame and has no input device.
+
+```powershell
+python -B -X utf8 shop.py scan --dry-run --file local/shop.png --native-frame --profile muerta --manual-hero --hero Marci --item Daedalus --column 4 --find-only --any-effect --rapid --max-recipe 2300
+```
+
+The quick path holds a mouse button for 8 ms, uses a high-resolution timer for short waits and polls a bottom strip of the HUD. A strip can only signal a possible transition. A second, full image must confirm a stable change. If the strip is unavailable, the driver uses full captures. Focus, inventory, budget, menu, lock and refund checks remain active. The **Timing** line measures the transaction from preflight through the validated refund. Initial arming, shop binding and startup OCR are outside that interval.
+
+Gold and prices can bypass Windows OCR only when every digit mask matches the local table in [calibration/digits.json](calibration/digits.json) exactly. Unrecognized amounts use Windows OCR. The HUD and shop balances must still agree. OCR requests stay local and larger grayscale images are compressed losslessly. Column mode checks all titles while limiting component recognition to the active offer. Augment filters still evaluate each candidate in its own column.
+
+### Beta 2 replay measurements
+
+Median milliseconds on one Windows PC, nine timed rolls for each build and language. The first two timing columns cover initial stabilization, shop reading, all eleven actions and the final refund. The launcher’s **Timing** line starts later, at the transaction preflight. Lock and sales are parts of that transaction.
+
+| Four-column replay | Beta 1 total | Beta 2 total | Beta 2 transaction | Lock | Three sales |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Russian Bracer | 2,563 | 492 | 392 | 45 | 139 |
+| English Vampire Fangs | 2,756 | 576 | 444 | 49 | 148 |
+
+The harness alternated builds in groups of three after a warm-up, used the Windows OCR worker and cleared its text cache before each roll. It simulated screen capture with copies of in-memory frames, including the missing views described below. A virtual mouse replayed the configured button holds and waits. Each build produced the same button sequence, click coordinates and final gold. These timings exclude OCR startup, initial layout binding, actual desktop capture and the game’s response time. They cannot predict a live frame rate or refund speed.
+
 ## English client inspection
 
 The English path uses only the en-US OCR engine. Image inspection reads an English file at several scales. For the calibrated purchase preflight, add `--column` and `--native-frame` with a native 2560 × 1440 screenshot. Omit `--file` for a single F8 capture.

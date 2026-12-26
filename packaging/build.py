@@ -13,13 +13,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
 PY = Path(sys.base_prefix)
-VERSION = "1.1.0-beta.1"
+VERSION = "1.1.0-beta.2"
 PRODUCT = "MidwayOfMadnessAutomation"
 MODULES = """augment_scan augment_ui augments column_roll desktop driver engine english_shop gallery
 guided shop_profiles i18n launch_options launcher ocr penalties provision recipes samples setup_ui shop
 single ui_theme vision""".split()
 FILES = """settings.json choices.json roll.json winocr.ps1 README.md NOTICE.md DEVELOPMENT.md requirements.txt GUIDE.md
-calibration/controls.json calibration/muerta.json calibration/samples.json locales/ru.json locales/stats.json
+calibration/controls.json calibration/digits.json calibration/muerta.json calibration/samples.json locales/ru.json locales/stats.json
 assets/balagan.ico assets/balagan.png assets/catalog.json assets/pools.json assets/augments.json""".split()
 WHEELS = {"numpy": ("numpy", "numpy.libs"), "opencv-python": ("cv2",),
           "mss": ("mss",), "pillow": ("PIL",)}

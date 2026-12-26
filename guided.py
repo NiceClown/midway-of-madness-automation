@@ -3,12 +3,13 @@ from i18n import tr
 from dataclasses import dataclass, asdict
 import json
 import cv2
+import numpy as np
 
 from engine import key
 from driver import Preview, Live
 from ocr import Stop, print_image
 from samples import icon_matches, shop_icon
-from vision import (center, column, crop, inventory_boxes, names_only, read_gold,
+from vision import (confirm_title, center, column, crop, inventory_boxes, names_only, read_gold,
                     point, norm, amount, parse_amount, card_bounds)
 
 
@@ -28,6 +29,30 @@ class Click:
     source_rect: tuple | None = None
 
 
+def same_title(a,b):
+    """Retain verified title text through faint movement in the dark wood."""
+    if a.shape!=b.shape or not a.size:
+        return False
+    if np.array_equal(a,b):
+        return True
+    def pale(im):
+        blue,green,red=cv2.split(im)
+        return cv2.min(cv2.min(blue,green),red)
+    # Both OCR profiles use the palest common channel, with thresholds
+    # starting at 110. Require exact lettering, including a 1 px border.
+    x,y=pale(a),pale(b)
+    delta=cv2.absdiff(x,y)
+    if delta.max()>6:
+        return False
+    light=cv2.max(x,y)
+    if np.count_nonzero(light>=180)<60:
+        return False
+    affected=(delta!=0)
+    if (light[affected]>=75).any():
+        return False
+    return not (cv2.dilate(light,np.ones((3,3),np.uint8))[affected]>=110).any()
+
+
 class Guide:
     """Read one checked frame. Return at most one suggestion per step."""
     def __init__(self,cfg,samples,ocr,frame,*,menu_open=False,previous=None):
@@ -39,7 +64,7 @@ class Guide:
         self.cols=[column(frame,l,i) for i in range(len(l['columns']))]
         quick=cfg.get("fast") and previous is not None and previous.layout==l
         def same(a,b):
-            return a.shape==b.shape and cv2.norm(a,b,cv2.NORM_INF)==0
+            return np.array_equal(a,b)
         x,y,w,h=l["money"]
         balances=[l["wallet"],(x,y,w+round(w*53/177),h)]
         unchanged=quick and same(crop(frame,balances[0]),crop(previous.frame,balances[0]))
@@ -70,12 +95,31 @@ class Guide:
             self.slots=samples.slots(frame)
         if not menu_open:
             require("?" not in self.slots,tr("Some slots are unconfirmed"))
+        manual=cfg.get("manual_hero")
+        if self.cfg.get("fast") and manual:
+            # Manual mode never reads the moving portrait. Retain a name only
+            # while this same column still has exactly the same lettering.
+            self.hero=manual
+            titles=list(previous.titles) if quick else [""]*len(self.cols)
+            changed={i:strip for i,strip in enumerate(self.cols)
+                     if not quick or not same_title(strip[:44],previous.cols[i][:44])}
+            if changed:
+                first=ocr.batch("en-US",{i:print_image(s[1:43]) for i,s in changed.items()})
+                second=ocr.batch("en-US",{i:print_image(s[2:44],2.3,110,186) for i,s in changed.items()})
+                for i,strip in changed.items():
+                    if len(key(first[i]))>=2 and key(first[i])==key(second[i]):
+                        titles[i]=first[i]
+                    else:
+                        titles[i]=confirm_title(strip,ocr,first[i],second[i])
+            self.titles=tuple(titles)
+            self.names=tuple(map(key,self.titles))
+            self.summary=(key(self.hero),self.gold,self.slots,self.names)
+            return
         if (quick and same(crop(frame,l["hero"]),crop(previous.frame,l["hero"]))
                 and all(same(a[:44],b[:44]) for a,b in zip(self.cols,previous.cols))):
             self.hero,self.titles,self.names=previous.hero,previous.titles,previous.names
             self.summary=(key(self.hero),self.gold,self.slots,self.names)
             return
-        manual=cfg.get("manual_hero")
         self.hero,titles=names_only(frame,l,ocr,manual_hero=manual)
         self.titles=titles
         self.names=tuple(map(key,titles))
@@ -96,8 +140,10 @@ class Guide:
             require(len(n)>=2 and n==key(alt[i]), tr("Check the header {} / {}").format(titles[i], alt[i]))
         self.summary=(key(self.hero),self.gold,self.slots,self.names)
 
-    def state(self):
-        return Preview(self.cfg,self.samples,self.ocr,frame=self.frame).observe()
+    def state(self, focus=None):
+        if not (self.cfg.get("fast") and self.cfg.get("any_effect")):
+            focus=None
+        return Preview(self.cfg,self.samples,self.ocr,frame=self.frame).observe(focus=focus)
 
     def slot(self,ref,locked=False,expected=None):
         if self.cfg.get("fast") and expected is not None:
@@ -130,7 +176,8 @@ class Guide:
         reference=source[part.top+9:part.top+68,9:305].copy()
         detector=Preview(self.cfg,self.samples,self.ocr,frame=self.frame)
         detector.col=col
-        detector.patch={key(part.name):{"button":reference,"price":part.price}}
+        detector.patch={key(part.name):{"button":reference,"price":part.price,
+                                       "top":part.top if self.cfg.get("fast") else None}}
         xy=Live.component(detector,strip,part.name,part.price)
         return Click(f"{self.titles[col]} / {part.name}",*xy,
                      self.cfg["controls"]["buy_button"],part.price)

@@ -35,10 +35,13 @@ class Screen:
         self.until = float("inf")
         from mss import mss
         self.camera = mss()
+        self._region_camera = None
         threading.Thread(target=self._watch,daemon=True).start()
 
     def close(self):
         self.done.set()
+        if self._region_camera is not None:
+            self._region_camera.close()
         self.camera.close()
         if self.dpi:
             self.u.SetThreadDpiAwarenessContext(self.dpi)
@@ -91,6 +94,23 @@ class Screen:
         if self.hwnd and self.window()!=(self.hwnd,self.area):
             raise Stop(tr("Game window, focus, size or position changed"))
 
+    def capture_region(self,rect):
+        """Transient HUD probe. Never use it alone to select a click."""
+        self.check()
+        x,y,w,h=self.area
+        left,top,width,height=rect
+        if min(left,top)<0 or min(width,height)<1 or left+width>w or top+height>h:
+            raise Stop(tr("Region outside frame"))
+        if self._region_camera is None:
+            # A separate MSS instance keeps the full-size bitmap allocated.
+            from mss import mss
+            self._region_camera=mss()
+        import cv2
+        shot=self._region_camera.grab((x+left,y+top,x+left+width,y+top+height))
+        frame=cv2.cvtColor(np.asarray(shot),cv2.COLOR_BGRA2BGR)
+        self.check()
+        return frame
+
     def capture(self):
         self.check()
         x,y,w,h=self.area
@@ -105,6 +125,7 @@ class Screen:
 
 class Mouse:
     auto_park=True
+    hold_seconds=.024
     def __init__(self,screen):
         self.screen=screen
         self.u=screen.u
@@ -154,6 +175,6 @@ class Mouse:
         down,up={"left":(2,4),"right":(8,16)}[button]
         try:
             self.u.mouse_event(down,0,0,0,0)
-            time.sleep(.024)
+            time.sleep(self.hold_seconds)
         finally:
             self.u.mouse_event(up,0,0,0,0)

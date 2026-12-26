@@ -152,7 +152,7 @@ def describe_item(name,hero):
 
 def defaults():
     roll=load(ROOT/"roll.json")
-    return dict(item=roll["item"],hero=roll["hero"],client="ru",column=3,skip_negative=True,
+    return dict(item=roll["item"],hero=roll["hero"],client="ru",column=3,skip_negative=True,rapid=True,
                 collect=False,via=roll.get("via",""),continuous=True,
                 **{name:roll[name] for name in LIMITS})
 
@@ -173,14 +173,15 @@ def suggested_via(item):
 
 
 def validated(values,*,allow_empty=False):
-    v={k:values[k] for k in defaults() if k!="client"}
+    v={k:values[k] for k in defaults() if k not in ("client","rapid")}
+    v["rapid"]=values.get("rapid",True)
     v["client"]=values.get("client","ru")
     if v["client"] not in ("ru","en"):
         raise ValueError(tr("Unknown Dota 2 language."))
     items,heroes=catalog()
     if v["hero"] not in heroes:
         raise ValueError(tr("Select a hero."))
-    for field in ("skip_negative","collect","continuous"):
+    for field in ("skip_negative","collect","continuous","rapid"):
         if type(v[field]) is not bool:
             raise ValueError(tr("Invalid launch settings."))
     for name in ("item","via"):
@@ -267,6 +268,8 @@ def command(values,*,live=False,approval=None):
         args+=["--client","en"]
     args+=["--collect" if v["collect"] else "--find-only","--fast","--any-effect",
            "--hero",v["hero"],"--manual-hero","--item",v["item"],"--column",str(v["column"]),"--switch-after","2"]
+    if v["rapid"]:
+        args.append("--rapid")
     profile=calibration_for(v["hero"])
     if profile:
         args+=["--profile",profile]

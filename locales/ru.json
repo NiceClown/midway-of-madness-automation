@@ -642,5 +642,10 @@
   "Inventory position unconfirmed.": "Не удалось подтвердить положение инвентаря.",
   "Column {} is not visible. Choose a different starting column.": "Колонка {} не видна. Выбери другую стартовую колонку.",
   "Column must be between 1 and 4": "Укажи колонку от 1 до 4",
-  "This item has not been confirmed in the main shop columns.": "Появление этого предмета в основных колонках пока не подтверждено."
+  "This item has not been confirmed in the main shop columns.": "Появление этого предмета в основных колонках пока не подтверждено.",
+  "Quick clicks": "Быстрые клики",
+  "Quick clicks | two-frame verification": "Быстрые клики | проверка по двум кадрам",
+  "shorter clicks with two-frame confirmation": "короткие нажатия с проверкой по двум кадрам",
+  "Timing |": "Время |",
+  "Timing | cycle {:.0f} ms | lock {:.0f} ms | sales {:.0f} ms": "Время | цикл {:.0f} мс | закреп {:.0f} мс | продажи {:.0f} мс"
 }

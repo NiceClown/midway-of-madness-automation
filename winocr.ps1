@@ -25,7 +25,26 @@ while ($null -ne ($line = [Console]::ReadLine())) {
     $bitmap = $null
     try {
         $tag, $w, $h, $data = $line.Split(' ', 4)
-        $buffer = [System.Runtime.InteropServices.WindowsRuntime.WindowsRuntimeBufferExtensions]::AsBuffer([Convert]::FromBase64String($data))
+        if ($data.StartsWith('!')) {
+            $source = [IO.MemoryStream]::new([Convert]::FromBase64String($data.Substring(1)), $false)
+            $stream = [IO.Compression.DeflateStream]::new($source, [IO.Compression.CompressionMode]::Decompress)
+            try {
+                $pixels = [byte[]]::new([int]$w * [int]$h)
+                $offset = 0
+                while ($offset -lt $pixels.Length) {
+                    $n = $stream.Read($pixels, $offset, $pixels.Length - $offset)
+                    if ($n -le 0) { throw "Incomplete OCR frame" }
+                    $offset += $n
+                }
+                if ($stream.ReadByte() -ne -1) { throw "Unexpected OCR frame size" }
+            } finally {
+                $stream.Dispose()
+                $source.Dispose()
+            }
+        } else {
+            $pixels = [Convert]::FromBase64String($data)
+        }
+        $buffer = [System.Runtime.InteropServices.WindowsRuntime.WindowsRuntimeBufferExtensions]::AsBuffer($pixels)
         $bitmap = [Windows.Graphics.Imaging.SoftwareBitmap]::CreateCopyFromBuffer($buffer,[Windows.Graphics.Imaging.BitmapPixelFormat]::Gray8,[int]$w,[int]$h)
         $op = $engines[$tag].RecognizeAsync($bitmap)
         $result = $waitResult.Invoke($null,@($op)).GetAwaiter().GetResult()

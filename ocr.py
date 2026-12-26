@@ -10,6 +10,7 @@ import queue
 import subprocess
 import threading
 import time
+import zlib
 import cv2
 import numpy as np
 
@@ -64,6 +65,8 @@ class WindowsOCR:
         raise Stop(tr("OCR timeout"))
 
     def close(self):
+        self.cache.clear()
+        self.check=lambda:None
         if self.proc.poll() is None:
             self.proc.terminate()
             self.proc.wait(timeout=2)
@@ -72,7 +75,16 @@ class WindowsOCR:
 
     def _recognize(self, language, image):
         h, w = image.shape
-        data = f"{language} {w} {h} ".encode() + base64.b64encode(image.tobytes()) + b"\n"
+        # Most of an OCR atlas is whitespace. Raw DEFLATE shortens the
+        # PowerShell text pipe without altering a single input pixel.
+        pixels=image.tobytes()
+        if len(pixels)>=16384:
+            compressor=zlib.compressobj(1,zlib.DEFLATED,-15)
+            packed=compressor.compress(pixels)+compressor.flush()
+            payload=b"!"+base64.b64encode(packed)
+        else:
+            payload=base64.b64encode(pixels)
+        data = f"{language} {w} {h} ".encode() + payload + b"\n"
         self.proc.stdin.write(data)
         self.proc.stdin.flush()
         msg = json.loads(self._wait())
@@ -151,6 +163,7 @@ class WindowsOCR:
 
 def print_image(region, scale=2.4, low=115, high=188):
     """Extract pale lettering on the dark coloured backgrounds."""
-    channel = region.min(axis=2).astype(np.float32)
+    b,g,r = cv2.split(region)
+    channel = cv2.min(b,cv2.min(g,r)).astype(np.float32)
     channel = cv2.resize(channel, None, fx=scale, fy=scale, interpolation=cv2.INTER_CUBIC)
     return np.clip((high - channel) * (255.0 / (high - low)), 0, 255).astype("uint8")

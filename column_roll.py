@@ -69,6 +69,9 @@ def verify_menu_source(before,opened,box):
     # source icon, outside the game cursor, before selecting any menu row.
     a,b=(crop(frame,box) for frame in (before,opened))
     h,w=a.shape[:2]
+    # If the entire icon is bit-identical, the three regions below still
+    # need contrast, but there is no need to register one image to itself.
+    identical=np.array_equal(a,b)
     # A cursor glow at one edge should not mask the other one.
     regions=(np.s_[h//10:h-h//10,w//16:w*3//10],
              np.s_[h//12:h*5//16,w//16:w-w//16],
@@ -76,8 +79,13 @@ def verify_menu_source(before,opened,box):
     scores=[]
     for roi in regions:
         left,right=a[roi],b[roi]
+        if identical:
+            require(left.std()>7,tr("Unconfirmed icon"))
+            continue
         require(min(left.std(),right.std())>7,tr("Unconfirmed icon"))
         scores.append(float(cv2.matchTemplate(left,right,cv2.TM_CCOEFF_NORMED)[0,0]))
+    if identical:
+        return
     left_consistent=min(scores[0],scores[2])>.97 and icon_matches(a,b)
     require(left_consistent or (scores[1]>.65 and max(scores[0],scores[2])>.65 and max(scores)>.85),
             tr("Selected item icon changed after opening the menu"))
@@ -157,7 +165,7 @@ def free_bag_slots(g):
 
 
 def check_roll(g,col,maximum,gross,resuming=False):
-    s=g.state()
+    s=g.state(focus=col)
     require(g.names==s.names and g.gold==s.gold,tr("Shop changed"))
     require(len(g.slots)==6 and g.slots==s.slots and "?" not in g.slots,tr("Initial slots unconfirmed"))
     item=s.offers[col]
@@ -367,16 +375,34 @@ def transaction(start,col,maximum,via="",gross=0):
         require(not changed,tr("Backpack changed"))
 
     def menu(pos,kind,refund=0,in_bag=False):
-        nonlocal gold
+        nonlocal gold,state
         before=state
         box=bag_box(l,pos) if in_bag else state.boxes[pos]
         opening=Click((tr("Scroll") if in_bag else tr("Component"))+tr(" / menu {}").format(pos + 1),*center(box),"right",source_rect=box)
         yield from step(opening)
-        try:
-            action=menu_choice(state,before,pos,kind,in_bag)
-        except Stop:
-            if not start.cfg.get("native_park") or not start.cfg.get("continuous"):
-                raise
+        reread=start.cfg.get("reread") if start.cfg.get("rapid") else None
+        for attempt in range(4):
+            try:
+                action=menu_choice(state,before,pos,kind,in_bag)
+                break
+            except Stop:
+                if not reread:
+                    if not start.cfg.get("native_park") or not start.cfg.get("continuous"):
+                        raise
+                    action=None
+                    break
+                if attempt==3:
+                    raise
+                # A hover glow can arrive before the menu text. Only reread
+                # the original slot. Rapid mode never reissues the click.
+                require(state.gold==before.gold and state.names==before.names,
+                        tr("Menu differs from the last frame"))
+                verify_menu_source(before.frame,state.frame,box)
+                frame=reread(state.frame)
+                if frame is None:
+                    raise
+                state=Guide(start.cfg,start.samples,start.ocr,frame,menu_open=True,previous=state)
+        if action is None:
             # A previous fading panel can absorb a right-click. Re-open
             # only after proving the entire unoccluded pre-menu state.
             yield from step(Click(tr("Check that the menu closed"),*l["park"],"move"))
@@ -432,7 +458,7 @@ def transaction(start,col,maximum,via="",gross=0):
                 raise
             for attempt in range(5):
                 try:
-                    obs=state.state()
+                    obs=state.state(focus=col)
                     current=obs.offers[col]
                     require(len(current.cards)==len(item.cards) and
                             all(c.owned or c.available for c in current.cards),tr("Cards refreshing"))
@@ -566,7 +592,7 @@ def assemble(start,col,title,maximum,*,with_state=False,gross=0):
     require(approved is not None,tr("Augments do not match the approved list"))
     src=start.cols[col]
     l=start.layout
-    s=start.state()
+    s=start.state(focus=col)
     item=s.offers[col]
     require(key(title)==key(item.item)==start.names[col] and s.gold==start.gold
             and s.names==start.names,tr("Verify the item to build"))

@@ -14,6 +14,19 @@ def missing_column(samples):
     return problems
 
 
+def hud_probe(layout,regions):
+    """One fixed bottom strip for repeated checks, or use full frames."""
+    if "size" not in layout:
+        return None
+    w,h=layout["size"]
+    x,y,iw,ih=layout["inventory"]
+    left=max(0,x-12)
+    top=max(0,y-165)
+    if any(a<left or b<top or a+c>w or b+d>h for a,b,c,d in regions):
+        return None
+    return left,top,w-left,h-top
+
+
 def step_frame(port,cfg,action,before):
     """Perform one input at most. The generator still checks the returned frame."""
     from driver import steady
@@ -55,12 +68,13 @@ def step_frame(port,cfg,action,before):
         return port.get_frame()
     if action.price and port.sale_deadline==float("inf"):
         port.sale_deadline=min(port.deadline,time.monotonic()+limits["sale_seconds"])
+    rapid=cfg.get("rapid") and getattr(port,"rapid",False) is True
     port.menu_source=action.source_rect
     port.click((action.x,action.y),action.button,before,menu=action.menu_rect)
     if action.button!="right":
         # Let Dota receive mouse-up while the pointer is still on the menu row.
         if action.menu_rect and getattr(port.mouse,"auto_park",False) is True:
-            port.wait(.012)
+            port.wait(.004 if rapid else .012)
         port.mouse.move(layout["park"])
     if not cfg.get("fast"):
         port.wait(limits["settle_ms"]/1000)
@@ -86,20 +100,40 @@ def step_frame(port,cfg,action,before):
     until=started+limits["wait_seconds"]
     # Menu actions only need the next UI paint, followed by a stable frame.
     is_menu=action.button=="right" or action.menu_rect is not None
-    port.wait(.006 if is_menu else .02)
+    grab=getattr(port.screen,"capture_region",None) if rapid else None
+    rect=hud_probe(layout,regions) if callable(grab) else None
+    if rect:
+        relative=[(x-rect[0],y-rect[1],w,h) for x,y,w,h in regions]
+    original=[crop(before,r) for r in regions]
+    if not rapid:
+        port.wait(.006 if is_menu else .02)
     prev=None
+    checked=started
     while time.monotonic()<until:
-        now=port.get_frame()
-        changed=any(not steady(crop(before,r),crop(now,r)) for r in regions)
-        if action.menu_rect and steady(crop(before,action.menu_rect),crop(now,action.menu_rect)):
-            # Some menus persist after a successful sale. The transaction
-            # can close them on the shop banner only after proving the sale.
+        # Only the first observation can be partial. Every decision requires
+        # a second, full fresh frame with the shop and inventory guards intact.
+        if rect and prev is None and time.monotonic()-checked<.075:
+            port.check()
+            piece=grab(rect)
+            if piece.shape!= (rect[3],rect[2],3):
+                raise Stop(tr("Region outside frame"))
+            tiles=[crop(piece,r) for r in relative]
+            now=None
+        else:
+            now=port.get_frame()
+            checked=time.monotonic()
+            tiles=[crop(now,r) for r in regions]
+        changed=any(not steady(a,b) for a,b in zip(original,tiles))
+        if action.menu_rect and steady(original[-1],tiles[-1]):
+            # A successful sale can leave a fading panel behind. Verify the
+            # slot, price and lock before the transaction may dismiss it.
             if not action.source_rect or time.monotonic()-started<.32:
                 changed=False
-        if changed and prev is not None and all(steady(crop(prev,r),crop(now,r)) for r in regions):
+        if changed and now is not None and prev is not None and all(steady(a,b) for a,b in zip(prev,tiles)):
+            port.check()
             return now
-        prev=now if changed else None
-        port.wait(.006 if is_menu else .012)
+        prev=tiles if changed else None
+        port.wait(.002 if rapid else (.006 if is_menu else .012))
     raise Stop(tr("No stable change after ")+action.action+tr(". Retry disabled"))
 
 
@@ -261,7 +295,19 @@ def run_collection(port,cfg,col,maximum,via,*,live=False,log=print):
         cfg=dict(cfg,resume_parts=LOCAL/cfg["recover"])
         del cfg["recover"]
     pending=[]
+    cycle_start=menu_start=None
+    menus=[]
     def completed():
+        nonlocal menu_start
+        if live and cycle_start is not None and not recovering:
+            elapsed=(time.perf_counter()-cycle_start)*1000
+            if menus:
+                lock=sum(ms for kind,ms in menus if kind=="lock")
+                sales=sum(ms for kind,ms in menus if kind=="sell")
+                log(tr("Timing | cycle {:.0f} ms | lock {:.0f} ms | sales {:.0f} ms").format(
+                    elapsed,lock,sales))
+        menu_start=None
+        menus.clear()
         port.sale_deadline=float("inf")
         pending.clear()
         if cfg.get("diagnostic") and timings:
@@ -269,9 +315,11 @@ def run_collection(port,cfg,col,maximum,via,*,live=False,log=print):
                 f"{name} {1000*sum(vals)/len(vals):.0f}" for name,vals in timings.items()))
         timings.clear()
     def start_cycle(view,index):
-        nonlocal origin,active_col,recovering
-        if view.frame is not initial.frame:
+        nonlocal origin,active_col,recovering,cycle_start,recovery_frame
+        cycle_start=time.perf_counter()
+        if view.frame is not recovery_frame:
             recovering=False
+        recovery_frame=None
         pending.clear()
         origin,active_col=view.frame,index
     recovering=bool(cfg.get("recover") or cfg.get("resume_parts"))
@@ -281,7 +329,7 @@ def run_collection(port,cfg,col,maximum,via,*,live=False,log=print):
     def reread(previous):
         if not live or previous is not getattr(port,"latest",None):
             return None
-        port.wait(.025)
+        port.wait(.012 if cfg.get("rapid") else .025)
         return port.get_frame()
     state.cfg=dict(cfg,on_complete=completed,on_switch=log,on_start=start_cycle,native_park=native_park,
                    reread=reread if live and cfg.get("fast") else None)
@@ -291,6 +339,8 @@ def run_collection(port,cfg,col,maximum,via,*,live=False,log=print):
         initial=Guide(state.cfg,state.samples,state.ocr,load_image(first if first.exists() else folder/"origin.jpg"))
     else:
         initial=state
+    # Do not retain a Guide in its own callback for the rest of a session.
+    recovery_frame=initial.frame if recovering else None
     gen=collect(initial,col,maximum,via,rules["max_rolls"])
     try:
         if cfg.get("recover"):
@@ -300,6 +350,7 @@ def run_collection(port,cfg,col,maximum,via,*,live=False,log=print):
             log(tr("Log and inventory verified. Duplicate purchases disabled."))
         else:
             action=next(gen)
+        del state,initial
         if not live:
             return tr("Dry run | first action {} | price {}").format(action.action, action.price)
         while True:
@@ -307,8 +358,16 @@ def run_collection(port,cfg,col,maximum,via,*,live=False,log=print):
             log(f"  {action.action}"+(tr(" for {}").format(action.price) if action.price else ""))
             kind=tr("menu") if action.button=="right" else tr("select") if action.menu_rect else tr("purchase")
             t=time.perf_counter()
+            if action.button=="right" and action.source_rect:
+                menu_start=t
             frame=step_frame(port,cfg,action,frame)
             captured=time.perf_counter()
+            if action.menu_rect and menu_start is not None:
+                # Include opening, locating, selecting and waiting for a stable
+                # result. The overall cycle also includes the final checks.
+                menu_kind="sell" if action.action.startswith(tr("Sell")+" /") else "lock"
+                menus.append((menu_kind,1000*(captured-menu_start)))
+                menu_start=None
             if action.button!="move":
                 timings.setdefault(kind,[]).append(time.perf_counter()-t)
             if cfg.get("diagnostic"):

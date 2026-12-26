@@ -11,16 +11,16 @@ using System.Windows.Forms;
 
 [assembly: AssemblyTitle("Midway of Madness Automation Setup")]
 [assembly: AssemblyProduct("Midway of Madness Automation")]
-[assembly: AssemblyVersion("1.1.0.0")]
-[assembly: AssemblyFileVersion("1.1.0.0")]
+[assembly: AssemblyVersion("1.1.0.2")]
+[assembly: AssemblyFileVersion("1.1.0.2")]
 
 internal sealed class Setup : Form
 {
     const string Product = "Midway of Madness Automation";
-    const string Identity = "MidwayOfMadnessAutomation-1.1.0-beta.1";
+    const string Identity = "MidwayOfMadnessAutomation-1.1.0-beta.2";
     const string Marker = ".midway-version";
-    static readonly string Home = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "MidwayOfMadnessAutomationBeta");
-    static readonly string DesktopLink = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), Product + " Beta.lnk");
+    static readonly string Home = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "MidwayOfMadnessAutomationBeta2");
+    static readonly string DesktopLink = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), Product + " Beta 2.lnk");
     static readonly Color Gold = Color.FromArgb(255,204,118);
     static readonly Color Ink = Color.FromArgb(234,239,249);
     static readonly Color Night = Color.FromArgb(16,18,27);
@@ -162,7 +162,7 @@ internal sealed class Setup : Form
         FormBorderStyle = FormBorderStyle.FixedDialog;
         MaximizeBox = false;
         ClientSize = new Size(620,430);
-        Copy("DOTA 2    /    WINDOWS x64                         VERSION 1.1.0 BETA 1",24,22,9,Gold,true);
+        Copy("DOTA 2    /    WINDOWS x64                         VERSION 1.1.0 BETA 2",24,22,9,Gold,true);
         Copy(Product,51,45,20,Ink,true);
         Copy("English and Russian shops  /  3 or 4 columns",105,25,12,Gold,true);
         Copy("Requires a matching 2560 × 1440 HUD and English (US) Windows OCR. The Russian client also needs Russian OCR.",138,57,10,Ink,false);

@@ -4,6 +4,7 @@ from i18n import tr
 import base64
 import json
 from pathlib import Path
+from functools import lru_cache
 import cv2
 import numpy as np
 from engine import key
@@ -21,10 +22,12 @@ def encode(img):
     return base64.b64encode(data).decode("ascii")
 
 
+@lru_cache(maxsize=48)
 def decode(text):
     im = cv2.imdecode(np.frombuffer(base64.b64decode(text), dtype=np.uint8),cv2.IMREAD_COLOR)
     if im is None:
         raise Stop(tr("Corrupt sample"))
+    im.flags.writeable=False
     return im
 
 
@@ -127,6 +130,7 @@ class Samples:
         self._cache()
 
     def _cache(self):
+        self._verified={}
         self.icons={k:decode(v) for k,v in self.data["slots"].items()}
         self.anchors={k:decode(v) for k,v in self.data["anchors"].items()}
 
@@ -151,18 +155,24 @@ class Samples:
         if hasattr(self,"hud_edge") and not matches_anchor(frame,*self.hud_edge):
             raise Stop(tr("Inventory position unconfirmed."))
         for role,image in self.anchors.items():
+            patch=crop(frame,self.layout[role])
+            last=self._verified.get(role)
+            if last is not None and last[0] is image and np.array_equal(patch,last[1]):
+                continue
             if not matches_anchor(frame,self.layout[role],image):
                 raise Stop(tr("Shop closed or obscured: ")+role)
+            self._verified[role]=(image,patch.copy())
 
     def identify(self, icon):
         if "" not in self.icons:
             return "?"
         inner = np.s_[5:-5,5:-5]
         diff = cv2.absdiff(icon[inner], self.icons[""][inner])
-        if diff.mean()<10 and np.percentile(diff,98)<32:
+        mean=diff.mean()
+        if mean<10 and (diff.max()<32 or np.percentile(diff,98)<32):
             return ""
         # Never target an unknown occupied slot. Record it for conservation checks.
-        if diff.mean()<13:
+        if mean<13:
             return "?"
         for label,sample in self.icons.items():
             if label and icon_matches(icon,sample):

@@ -51,6 +51,7 @@ def args_for(argv):
         sub.add_argument("--client",choices=("ru","en"),default="ru",help=tr("Dota 2 language."))
         sub.add_argument("--any-effect", action="store_true",
                          help=tr("find any augment without changing the saved target"))
+        sub.add_argument("--rapid",action="store_true",help=tr("shorter clicks with two-frame confirmation"))
         sub.add_argument("--fast",action="store_true",help=tr("wait for two stable frames after a change"))
         sub.add_argument("--profile",help=tr("local calibration profile without extension"))
         sub.add_argument("--item",help=tr("temporary item for --any-effect"))
@@ -71,6 +72,8 @@ def args_for(argv):
             sub.add_argument("--"+name,type=int)
     args=p.parse_args(argv)
     args.inspection=False
+    if getattr(args,"rapid",False):
+        args.fast=True
     if args.mode!="doctor" and getattr(args,"client",None)=="en":
         if not args.hero or not args.item:
             p.error(tr("Select a hero and an item for English inspection."))
@@ -188,6 +191,7 @@ def main(argv=None):
     if getattr(args,"any_effect",False):
         cfg["any_effect"]=True
     cfg["fast"]=getattr(args,"fast",False)
+    cfg["rapid"]=getattr(args,"rapid",False)
     cfg["continuous"]=getattr(args,"continuous",False)
     cfg["diagnostic"]=getattr(args,"diagnostic",False)
     cfg["find_only"]=getattr(args,"find_only",False)
@@ -298,7 +302,7 @@ def main(argv=None):
             role=tr("build first") if args.collect else tr("additional stop")
             print(tr("Starting column {} | switch after {} repeats | max recipe price {} | {} {}").format(col, args.switch_after, args.max_recipe, role, args.via or '—'))
             if cfg["fast"]:
-                print(tr("Fast mode | two-frame verification"))
+                print(tr("Quick clicks | two-frame verification") if cfg["rapid"] else tr("Fast mode | two-frame verification"))
         if args.mode=="doctor":
             print(tr("Windows OCR (ru, en-US) ready. Calibration:"),cfg["layout"]["size"])
             for label,items in (("--column",missing_column(samples)),(tr("General mode"),missing)):
