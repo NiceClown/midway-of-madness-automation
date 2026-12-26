@@ -12,4 +12,4 @@ Midway of Madness Automation is an independent tool. It is not affiliated with o
 
 ## Included runtime
 
-The Windows installer contains an isolated copy of CPython 3.12 with Tcl/Tk, NumPy, OpenCV, Pillow and MSS. Upstream license notices are distributed in the runtime folder. See `runtime/LICENSE.txt`, the Tcl/Tk license files under `runtime/tcl`, the distribution metadata in `runtime/Lib/site-packages` and OpenCV's license and third-party notice files under `cv2`. The app uses the Windows OCR components provided by Windows. No language packs are included.
+The Windows installer contains an isolated copy of CPython 3.12 with Tcl/Tk, NumPy, OpenCV, Pillow and MSS. Upstream license notices are distributed in the runtime folder. See `runtime/LICENSE.txt`, the Tcl/Tk license files under `runtime/tcl`, the distribution metadata in `runtime/Lib/site-packages` and OpenCV's license and third-party notice files under `cv2`. The app uses the Windows OCR components provided by Windows. No language packs are included. The optional GPU reader uses Windows Direct3D 11 and DXGI through Python ctypes. It requires no separate capture driver or package.

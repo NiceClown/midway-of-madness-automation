@@ -116,7 +116,7 @@ class Launcher:
         title=tk.Frame(top,bg=BG)
         title.pack(side="left")
         label(title,tr("Midway of Madness Automation"),15,bold=True).pack(anchor="w")
-        label(title,"DOTA 2    /    "+tr("Shop assistant"),9,fg=GOLD,bold=True).pack(anchor="w")
+        label(title,"DOTA 2    /    "+tr("Shop assistant")+"    /    1.1.0 Beta 3",9,fg=GOLD,bold=True).pack(anchor="w")
         self.language_var=tk.StringVar(root,value=i18n.LANGUAGES[i18n.language])
         self.language_box=combo(top,self.language_var,tuple(i18n.LANGUAGES.values()),readonly=True)
         self.language_box.configure(width=9)
@@ -185,6 +185,11 @@ class Launcher:
         self.collect.pack(side="left")
         self.rapid=checkbox(modes,self.vars["rapid"],tr("Quick clicks"))
         self.rapid.pack(side="right",padx=(12,0))
+        backend=tk.Frame(box,bg=CARD)
+        backend.pack(fill="x",pady=(5,0))
+        self.gpu=checkbox(backend,self.vars["gpu"],tr("GPU capture (DXGI)"))
+        self.gpu.pack(side="left")
+        label(backend,tr("Automatic fallback to MSS"),9,fg=MUTED).pack(side="right")
         self.chain=tk.Frame(box,bg=CARD)
         label(self.chain,tr("Build first"),fg=MUTED).pack(side="left",padx=(22,10))
         self.via_picture=self.icon_button(self.chain,"via")
@@ -228,7 +233,7 @@ class Launcher:
         self.stop_button.grid(row=0,column=2,sticky="ew",padx=(6,0))
         self.stop_button.configure(state="disabled")
         label(outer,tr("F8  —  start in the shop       •       F12 or Esc  —  stop"),10,fg=MUTED).pack()
-        self.controls=[self.item,self.search.clear_button,self.picture,self.gallery_button,self.via_picture,self.live,self.preview,self.options,self.hero,self.col,self.penalty,self.collect,self.rapid,self.via]
+        self.controls=[self.item,self.search.clear_button,self.picture,self.gallery_button,self.via_picture,self.live,self.preview,self.options,self.hero,self.col,self.penalty,self.collect,self.rapid,self.gpu,self.via]
         self.controls.extend([self.choose_effects,self.language_box,self.client_box,self.image_button])
         root.protocol("WM_DELETE_WINDOW",self.close)
         root.bind("<Escape>",lambda e:self.stop())
@@ -499,7 +504,10 @@ class Launcher:
                 args+=["--file",str(image_path)]
                 if v["client"]=="ru":
                     args.append("--native-frame")
-            self.proc=subprocess.Popen(args,cwd=ROOT,env=dict(os.environ,MIDWAY_LANGUAGE=i18n.language),stdout=subprocess.PIPE,stderr=subprocess.STDOUT,
+            env=dict(os.environ,MIDWAY_LANGUAGE=i18n.language)
+            if not v["gpu"]:
+                env["MIDWAY_CAPTURE"]="mss"
+            self.proc=subprocess.Popen(args,cwd=ROOT,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,
                     encoding="utf8",errors="replace",stdin=subprocess.DEVNULL,bufsize=1,
                     creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
         except (OSError,ValueError) as exc:
@@ -545,7 +553,7 @@ class Launcher:
                 self.found=True
                 self.status.config(text=tr("●  Found"),fg=GREEN)
                 self.root.bell()
-            if self.vars["client"].get()=="en" or line.startswith((tr("Timing |"),tr("Shop columns"),tr("Roll "),tr("Skip"),tr("Augments"),tr("Log"),tr("Recalculated"),tr("Built"),tr("Stopped"),tr("STOP"),
+            if self.vars["client"].get()=="en" or line.startswith((tr("Capture |"),tr("Timing |"),tr("Shop columns"),tr("Roll "),tr("Skip"),tr("Augments"),tr("Log"),tr("Recalculated"),tr("Built"),tr("Stopped"),tr("STOP"),
                                 tr("FOUND"),tr("Dry run"),tr("Open the shop"),tr("F8 received"),tr("Saved"),tr("Build "),tr("Search "),
                                 tr("No more clicks"),tr("Repeat"),"Traceback",tr("Error"))) or tr("switching column") in line or "Error:" in line:
                 kind="green" if line.startswith((tr("FOUND"),tr("Built"))) else "red" if line.startswith(tr("STOP")) else "gold" if line.startswith(tr("Skip")) else ""

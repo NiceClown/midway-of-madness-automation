@@ -231,7 +231,9 @@ class Live(Preview):
         self.check()
         f=self.screen.capture()
         self.latest=f
-        self.seen_at=time.perf_counter()
+        # A prefetched frame can already be several milliseconds old.
+        observed=getattr(self.screen,"observed_at",None)
+        self.seen_at=observed if isinstance(observed,float) else time.perf_counter()
         self.samples.guard(f)
         return f
 
@@ -240,9 +242,16 @@ class Live(Preview):
         self.wait(.018 if self.rapid else self.cfg["limits"]["settle_ms"]/1000)
         until=time.monotonic()+self.cfg["limits"]["wait_seconds"]
         a=self.get_frame()
+        epoch=getattr(self.screen,"capture_epoch",0)
         while time.monotonic()<until:
+            if self.rapid and hasattr(self.screen,"prefetch_present"):
+                self.screen.prefetch_present()
             self.wait(.016 if self.rapid else .085)
             b=self.get_frame()
+            if epoch!=getattr(self.screen,"capture_epoch",0):
+                epoch=self.screen.capture_epoch
+                a=b
+                continue
             try:
                 validate_images(a,b,self.layout)
                 return b

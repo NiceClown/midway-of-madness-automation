@@ -119,7 +119,7 @@ def card_bounds(strip):
     return blocks
 
 
-@dataclass
+@dataclass(frozen=True)
 class Amount:
     tile: np.ndarray
     digits: int
@@ -178,6 +178,22 @@ def read_numbers(ocr,pieces):
 
 def amount(area, height, coins):
     """Mask out grey strike-through prices, the discount arrow and the coin sprite."""
+    if area.dtype!=np.uint8 or area.ndim!=3 or area.shape[2]!=3 or area.nbytes>32768:
+        return _amount(area,height,coins)
+    return _amount_cached(area.shape,np.ascontiguousarray(area).tobytes(),height,coins)
+
+
+@lru_cache(maxsize=192)
+def _amount_cached(shape,data,height,coins):
+    # Failed segmentation is never cached. Keep both the value and its OCR
+    # fallback bitmap immutable for later independent comparisons.
+    result=_amount(np.frombuffer(data,dtype=np.uint8).reshape(shape),height,coins)
+    tile=result.tile
+    readonly=np.frombuffer(tile.tobytes(),dtype=tile.dtype).reshape(tile.shape)
+    return Amount(readonly,result.digits,result.affordable,result.exact)
+
+
+def _amount(area,height,coins):
     b, g, r = cv2.split(area.astype(np.float32))
     gold = r-g>9
     if height==15:

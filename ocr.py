@@ -3,6 +3,7 @@ from __future__ import annotations
 from i18n import tr
 import base64
 from collections import OrderedDict
+from functools import lru_cache
 import json
 import os
 from pathlib import Path
@@ -162,7 +163,21 @@ class WindowsOCR:
 
 
 def print_image(region, scale=2.4, low=115, high=188):
-    """Extract pale lettering on the dark coloured backgrounds."""
+    """Memoize only small exact BGR crops, never a complete column."""
+    if region.dtype!=np.uint8 or region.ndim!=3 or region.shape[2]!=3 or region.nbytes>65536:
+        return _print_image(region,scale,low,high)
+    data=np.ascontiguousarray(region).tobytes()
+    return _print_image_cached(region.shape,data,scale,low,high)
+
+
+@lru_cache(maxsize=128)
+def _print_image_cached(shape,data,scale,low,high):
+    region=np.frombuffer(data,dtype=np.uint8).reshape(shape)
+    out=_print_image(region,scale,low,high)
+    return np.frombuffer(out.tobytes(),dtype=out.dtype).reshape(out.shape)
+
+
+def _print_image(region,scale,low,high):
     b,g,r = cv2.split(region)
     channel = cv2.min(b,cv2.min(g,r)).astype(np.float32)
     channel = cv2.resize(channel, None, fx=scale, fy=scale, interpolation=cv2.INTER_CUBIC)

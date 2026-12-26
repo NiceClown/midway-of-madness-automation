@@ -1,8 +1,8 @@
 # Midway of Madness Automation
 
-**1.1.0 beta 2** · Windows x64 · English and Russian Dota 2 clients · Three or four main shop columns
+**1.1.0 beta 3** · Windows x64 · English and Russian Dota 2 clients · Three or four main shop columns
 
-[Download the 1.1.0 beta 2 Windows installer](https://github.com/NiceClown/midway-of-madness-automation/releases/download/v1.1.0-beta.2/MidwayOfMadnessAutomation-1.1.0-beta.2-Setup.exe) · [Stable installer 1.0.0 (Russian client only)](https://github.com/NiceClown/midway-of-madness-automation/releases/download/v1.0.0/MidwayOfMadnessAutomation-1.0.0-Setup.exe) · [Illustrated guide](GUIDE.md) · [Release notes](https://github.com/NiceClown/midway-of-madness-automation/releases/tag/v1.1.0-beta.2) · [Credits](NOTICE.md)
+[Download the 1.1.0 beta 3 Windows installer](https://github.com/NiceClown/midway-of-madness-automation/releases/download/v1.1.0-beta.3/MidwayOfMadnessAutomation-1.1.0-beta.3-Setup.exe) · [Stable installer 1.0.0 (Russian client only)](https://github.com/NiceClown/midway-of-madness-automation/releases/download/v1.0.0/MidwayOfMadnessAutomation-1.0.0-Setup.exe) · [Illustrated guide](GUIDE.md) · [Release notes](https://github.com/NiceClown/midway-of-madness-automation/releases/tag/v1.1.0-beta.3) · [Credits](NOTICE.md)
 
 Choose a hero, an item and the augments you want in Dota 2’s **Midway of Madness**. The launcher reads the visible shop, checks each matching column separately and can stop with the offer still in the shop. You can also opt into automatic assembly.
 
@@ -14,11 +14,15 @@ Choose a hero, an item and the augments you want in Dota 2’s **Midway of Madne
 
 [Follow the illustrated walkthrough](GUIDE.md) to choose an item, approve augments by picture and check a dry-run match against the correct shop column.
 
-## Quick clicks in beta 2
+## Capture and quick clicks in beta 3
+
+**GPU capture (DXGI)** is on by default. After F8 the launcher compares the first shop image with a standard Windows capture. If the colors disagree or a fresh image is unavailable, it switches to background MSS. The log identifies the active reader. Leave the display settings as they are. Clear the checkbox to use the original synchronous MSS reader.
+
+The worker requests a single image at a time and discards older work after mouse input. It reuses recognition results only for identical small image patches with the same processing settings. It still checks the visible result of each action.
 
 **Quick clicks** is on by default. It shortens the mouse hold from 24 ms to 8 ms and looks for a visible change in the lower HUD before checking a fresh full frame. The log reports the duration of each completed roll, including the time spent locking and selling. A two-component roll with a paid scroll normally needs eleven separate mouse actions. Each action depends on the game rendering its result. Frame rate and capture latency affect the time.
 
-If the game misses an input, **stop and inspect the shop and inventory**. Clear **Quick clicks** for the longer hold and full-frame polling. The same gold, slot, lock, menu and refund checks apply in both modes. The faster timing has been tested with a virtual mouse on saved frames. Live timing in Dota 2 is unverified. See the [replay measurements](DEVELOPMENT.md#beta-2-replay-measurements).
+If the game misses an input, **stop and inspect the shop and inventory**. Clear **Quick clicks** for the longer hold and full-frame polling. The same gold, slot, lock, menu and refund checks apply in both modes. The faster timing has been tested with a virtual mouse on saved frames. Live timing in Dota 2 is unverified. See the [replay measurements](DEVELOPMENT.md#beta-3-replay-measurements).
 
 ## Shop layouts
 
@@ -35,15 +39,15 @@ Choose **Dota 2 language** separately from the launcher's display language. Coun
 ## Install
 
 1. Download the **Setup.exe** release asset and run it. Choose **Install**. The installer is unsigned. It includes a private Python runtime, the launcher, icons and calibration profiles. No separate Python installation or package downloads are required.
-2. Select **Open launcher** or use the optional **Beta 2** desktop shortcut. The app opens idle. Use the matching installer to open or uninstall a build. Uninstall keeps local preferences and calibration.
+2. Select **Open launcher** or use the optional **Beta 3** desktop shortcut. The app opens idle. Use the matching installer to open or uninstall a build. Uninstall keeps local preferences and calibration.
 3. Choose **English** or **Russian** in the upper-right language selector. Changing the launcher language does not change what the shop reader recognizes.
 4. Both clients need Windows OCR for **English (US)**. The Russian client also needs **Russian** OCR. Both modes use Windows PowerShell 5.1 and .NET Framework 4.8. The app does not install Windows features. F8 capture requires an unlocked desktop with the game in the foreground and the shop fully visible.
 
-### Moving from beta 1
+### Moving from an earlier beta
 
-Beta 2 uses `%LOCALAPPDATA%\MidwayOfMadnessAutomationBeta2`. Beta 1 stays in `%LOCALAPPDATA%\MidwayOfMadnessAutomationBeta`. The stable build uses `%LOCALAPPDATA%\MidwayOfMadnessAutomation`.
+Beta 3 installs into `%LOCALAPPDATA%\MidwayOfMadnessAutomationBeta3`. Beta 2 uses `%LOCALAPPDATA%\MidwayOfMadnessAutomationBeta2`. Beta 1 stays in `%LOCALAPPDATA%\MidwayOfMadnessAutomationBeta`. The stable build uses `%LOCALAPPDATA%\MidwayOfMadnessAutomation`.
 
-To reuse preferences, close both launchers. Before opening beta 2 for the first time, copy any existing `launcher.json`, `approved.json` and `language.json` from the old `app/local` folder to the new one. Review the limits in the new launcher.
+To reuse preferences, close both launchers. Before opening beta 3 for the first time, copy any existing `launcher.json`, `approved.json` and `language.json` from the old `app/local` folder to the new one. Review the limits in the new launcher.
 
 ## First run
 

@@ -647,5 +647,14 @@
   "Quick clicks | two-frame verification": "Быстрые клики | проверка по двум кадрам",
   "shorter clicks with two-frame confirmation": "короткие нажатия с проверкой по двум кадрам",
   "Timing |": "Время |",
-  "Timing | cycle {:.0f} ms | lock {:.0f} ms | sales {:.0f} ms": "Время | цикл {:.0f} мс | закреп {:.0f} мс | продажи {:.0f} мс"
+  "Timing | cycle {:.0f} ms | lock {:.0f} ms | sales {:.0f} ms": "Время | цикл {:.0f} мс | закреп {:.0f} мс | продажи {:.0f} мс",
+  "GPU capture (DXGI)": "Захват через GPU (DXGI)",
+  "Automatic fallback to MSS": "При сбое — переход на MSS",
+  "Capture |": "Захват |",
+  "Capture | DXGI": "Захват | DXGI",
+  "Capture | MSS": "Захват | MSS",
+  "Color mismatch": "Цвета не совпадают",
+  "No full frame for color check": "Нет кадра для проверки цвета",
+  "Capture | Switched to background MSS ({})": "Захват | Фоновый MSS ({})",
+  "Capture | Switched to MSS ({})": "Захват | Переход на MSS ({})"
 }

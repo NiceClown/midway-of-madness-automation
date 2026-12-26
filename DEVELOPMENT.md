@@ -41,6 +41,25 @@ The quick path holds a mouse button for 8 ms, uses a high-resolution timer for s
 
 Gold and prices can bypass Windows OCR only when every digit mask matches the local table in [calibration/digits.json](calibration/digits.json) exactly. Unrecognized amounts use Windows OCR. The HUD and shop balances must still agree. OCR requests stay local and larger grayscale images are compressed losslessly. Column mode checks all titles while limiting component recognition to the active offer. Augment filters still evaluate each candidate in its own column.
 
+### Capture in beta 3
+
+The default `MIDWAY_CAPTURE=auto` tries DXGI Desktop Duplication after F8. The only target is the visible game rectangle on one unrotated monitor. The first full image must agree with a reference MSS image on at least 85% of the sampled midtones within four levels per channel. Unsupported displays, large color differences, access loss and timeouts switch the session to background MSS. A second failure uses synchronous MSS. Set `MIDWAY_CAPTURE=mss` in the worker environment or clear **GPU capture (DXGI)** to use that path directly. Opening a file bypasses the live readers.
+
+A worker owns its graphics resources and handles one outstanding request. It copies the full area or the requested HUD rectangle. A mouse event invalidates pending work. DXGI ignores pointer-only updates, timeouts and presentations at or before the last input or accepted presentation. MSS timestamps the beginning of a new read because it lacks a presentation counter. Neither backend can confirm a transaction using a HUD probe alone. Changing readers resets the stability comparison. The worker drops results older than 65 ms. The main thread continues checking focus and cancellation while waiting.
+
+The recognition caches hold up to 128 text tiles, 192 price tiles and 256 pairs of inventory icons. Keys include exact pixel bytes, shape and processing parameters. Failed price segmentation is never memoized. Native columns stay views into the current image. No cache replaces the check for a new observation.
+
+### Beta 3 replay measurements
+
+Median elapsed time in milliseconds on a single Windows PC. The comparison uses six timed runs per build and client after warm-up. Both builds used quick clicks, a virtual mouse with button holds, HUD probes, copies of recorded frames and the Windows OCR worker with its text cache reset between runs. Timings include initial stabilization, recognition, eleven actions and the final refund.
+
+| Four-column replay | Beta 2 | Beta 3 | Reduction |
+| --- | ---: | ---: | ---: |
+| Russian Bracer | 390.3 | 340.0 | 12.9% |
+| English Vampire Fangs | 424.2 | 363.4 | 14.3% |
+
+All click positions and final balances matched. These replays exclude desktop capture, layout binding, OCR startup and game rendering. Some transitions were reconstructed from adjacent frames. The results measure the software path only. Separate checks used a generated test window on two monitors to verify GPU capture, color fallback and cropped reads. Live Dota 2 latency remains unmeasured.
+
 ### Beta 2 replay measurements
 
 Median milliseconds on one Windows PC, nine timed rolls for each build and language. The first two timing columns cover initial stabilization, shop reading, all eleven actions and the final refund. The launcher’s **Timing** line starts later, at the transaction preflight. Lock and sales are parts of that transaction.

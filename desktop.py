@@ -33,13 +33,17 @@ class Screen:
         self.abort = threading.Event()
         self.done = threading.Event()
         self.until = float("inf")
-        from mss import mss
-        self.camera = mss()
+        from mss import MSS
+        self.camera = MSS()
         self._region_camera = None
+        self.capture_epoch=0
+        self._stream=None
+        self._async_mss=False
         threading.Thread(target=self._watch,daemon=True).start()
 
     def close(self):
         self.done.set()
+        self._close_stream()
         if self._region_camera is not None:
             self._region_camera.close()
         self.camera.close()
@@ -79,6 +83,7 @@ class Screen:
             state=self.u.GetAsyncKeyState(0x77)
             if released and state&0x8001:
                 self.hwnd,self.area=self.window()
+                self._start_capture()
                 print(tr("F8 received. Dota 2 window verified."),flush=True)
                 return
             if not state&0x8000:
@@ -94,6 +99,93 @@ class Screen:
         if self.hwnd and self.window()!=(self.hwnd,self.area):
             raise Stop(tr("Game window, focus, size or position changed"))
 
+    def _start_capture(self):
+        # Called only after F8 and a successful foreground / geometry check.
+        import os
+        self._close_stream()
+        self._async_mss=False
+        mode=os.environ.get("MIDWAY_CAPTURE","auto").strip().lower()
+        if mode not in ("auto","dxgi"):
+            print(tr("Capture | MSS"),flush=True)
+            return
+        try:
+            from fastcapture import FrameStream
+            self._stream=FrameStream(self.area)
+            self._stream.prefetch(self.area)
+        except Exception as exc:
+            self._fallback(exc)
+
+    def _close_stream(self):
+        if self._stream is not None:
+            old,self._stream=self._stream,None
+            old.close()
+
+    def _fallback(self,reason):
+        self.capture_epoch+=1
+        self._close_stream()
+        if not self._async_mss:
+            self._async_mss=True
+            try:
+                from fastcapture import FrameStream,MSSCapture
+                self._stream=FrameStream(self.area,factory=MSSCapture)
+                print(tr("Capture | Switched to background MSS ({})").format(str(reason)[:120]),flush=True)
+                return
+            except Exception as exc:
+                reason=exc
+        print(tr("Capture | Switched to MSS ({})").format(str(reason)[:120]),flush=True)
+
+    def prefetch_present(self):
+        # During a deliberate settling delay, only DXGI can wait for another
+        # presentation. Start GDI after the delay instead of reading too early.
+        if not self._async_mss:
+            self.prefetch()
+
+    def prefetch(self,rect=None):
+        if self._stream is None:
+            return
+        self.check()
+        x,y,_,_=self.area
+        target=self.area if rect is None else (x+rect[0],y+rect[1],rect[2],rect[3])
+        try:
+            self._stream.prefetch(target)
+        except Exception as exc:
+            self._fallback(exc)
+
+    def _stream_frame(self,rect):
+        stream=self._stream
+        first=not stream.last
+        try:
+            frame=stream.grab(rect,self.check)
+        except Stop:
+            raise
+        except Exception as exc:
+            self._fallback(exc)
+            self.check()
+            return None
+        self.check()
+        self.observed_at=stream.observed_at
+        if first and not self._async_mss:
+            from fastcapture import compatible_colors
+            if rect!=self.area:
+                self._fallback(tr("No full frame for color check"))
+                return None
+            presented=self.observed_at
+            ref=self._mss_frame()
+            if not compatible_colors(frame,ref):
+                self._fallback(tr("Color mismatch"))
+                self.check()
+                return ref
+            self.observed_at=presented
+            print(tr("Capture | DXGI"),flush=True)
+        return frame
+
+    def _after_input(self):
+        if self._stream is not None:
+            try:
+                self._stream.invalidate()
+            except Exception as exc:
+                self._fallback(exc)
+
     def capture_region(self,rect):
         """Transient HUD probe. Never use it alone to select a click."""
         self.check()
@@ -101,10 +193,14 @@ class Screen:
         left,top,width,height=rect
         if min(left,top)<0 or min(width,height)<1 or left+width>w or top+height>h:
             raise Stop(tr("Region outside frame"))
+        if getattr(self,"_stream",None) is not None:
+            frame=self._stream_frame((x+left,y+top,width,height))
+            if frame is not None:
+                return frame
         if self._region_camera is None:
             # A separate MSS instance keeps the full-size bitmap allocated.
-            from mss import mss
-            self._region_camera=mss()
+            from mss import MSS
+            self._region_camera=MSS()
         import cv2
         shot=self._region_camera.grab((x+left,y+top,x+left+width,y+top+height))
         frame=cv2.cvtColor(np.asarray(shot),cv2.COLOR_BGRA2BGR)
@@ -116,7 +212,16 @@ class Screen:
         x,y,w,h=self.area
         if w<800 or h<600:
             raise Stop(tr("Game minimized"))
+        if self._stream is not None:
+            frame=self._stream_frame(self.area)
+            if frame is not None:
+                return frame
+        return self._mss_frame()
+
+    def _mss_frame(self):
+        x,y,w,h=self.area
         import cv2
+        self.observed_at=time.perf_counter()
         shot=self.camera.grab((x,y,x+w,y+h))
         frame=cv2.cvtColor(np.asarray(shot),cv2.COLOR_BGRA2BGR)
         self.check()
@@ -160,6 +265,7 @@ class Mouse:
         elif not self.u.SetCursorPos(*dest):
             raise Stop(tr("Could not position the cursor"))
         self.expected=dest
+        self.screen._after_input()
         self.check()
 
     def wheel_down(self):
@@ -167,6 +273,7 @@ class Mouse:
         if not self.expected or self.u.WindowFromPoint(wt.POINT(*self.expected))!=self.screen.hwnd:
             raise Stop(tr("Another window covers the shop"))
         self.u.mouse_event(0x0800,0,0,(-120)&0xffffffff,0)
+        self.screen._after_input()
 
     def click(self,button):
         self.check()
@@ -178,3 +285,4 @@ class Mouse:
             time.sleep(self.hold_seconds)
         finally:
             self.u.mouse_event(up,0,0,0,0)
+        self.screen._after_input()

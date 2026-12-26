@@ -13,9 +13,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
 PY = Path(sys.base_prefix)
-VERSION = "1.1.0-beta.2"
+VERSION = "1.1.0-beta.3"
 PRODUCT = "MidwayOfMadnessAutomation"
-MODULES = """augment_scan augment_ui augments column_roll desktop driver engine english_shop gallery
+MODULES = """augment_scan augment_ui augments column_roll desktop driver engine english_shop fastcapture gallery
 guided shop_profiles i18n launch_options launcher ocr penalties provision recipes samples setup_ui shop
 single ui_theme vision""".split()
 FILES = """settings.json choices.json roll.json winocr.ps1 README.md NOTICE.md DEVELOPMENT.md requirements.txt GUIDE.md

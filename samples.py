@@ -67,6 +67,18 @@ def matches_anchor(frame, rect, template):
 
 def icon_matches(a,b):
     """Ignore the HUD border and status badges, compare the actual illustrated centres."""
+    if any(im.dtype!=np.uint8 or im.ndim!=3 or im.shape[2]!=3 or im.nbytes>24576 for im in (a,b)):
+        return _icon_matches(a,b)
+    return _icon_pair(a.shape,np.ascontiguousarray(a).tobytes(),b.shape,np.ascontiguousarray(b).tobytes())
+
+
+@lru_cache(maxsize=256)
+def _icon_pair(a_shape,a_pixels,b_shape,b_pixels):
+    return _icon_matches(np.frombuffer(a_pixels,np.uint8).reshape(a_shape),
+                         np.frombuffer(b_pixels,np.uint8).reshape(b_shape))
+
+
+def _icon_matches(a,b):
     a,b=(cv2.resize(img,(84,62)) for img in (a,b))
     # Keep the white lock in the upper right out of the identity check.
     regions=(np.s_[9:54,10:51],np.s_[32:53,12:72])

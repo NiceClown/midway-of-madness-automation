@@ -48,6 +48,17 @@ class QuickClicks(unittest.TestCase):
         self.port.get_frame.assert_called_once()
         self.port.click.assert_called_once()
 
+    def test_transition_across_backends_needs_another_full_frame(self):
+        self.port.screen.capture_epoch = 0
+        self.port.screen.capture_region.return_value = self.piece(self.after)
+        def fallback():
+            self.port.screen.capture_epoch = 1
+            return self.after
+        self.port.get_frame.side_effect = fallback
+        self.assertIs(self.perform(), self.after)
+        self.assertEqual(self.port.get_frame.call_count, 2)
+        self.port.click.assert_called_once()
+
     def test_partial_transition_is_never_enough(self):
         intermediate = self.after.copy()
         intermediate[205:265, 100:130] = 90

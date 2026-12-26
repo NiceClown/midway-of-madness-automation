@@ -51,9 +51,13 @@ def step_frame(port,cfg,action,before):
         original=column(current,layout,index)[890:970]
         until=time.monotonic()+limits["wait_seconds"]
         prev=None
+        epoch=getattr(port.screen,"capture_epoch",0)
         while time.monotonic()<until:
             port.wait(.03)
             now=port.get_frame()
+            if epoch!=getattr(port.screen,"capture_epoch",0):
+                prev=None
+                epoch=port.screen.capture_epoch
             tail=column(now,layout,index)[890:970]
             if prev is not None and not steady(tail,original) and steady(tail,prev):
                 return now
@@ -109,6 +113,8 @@ def step_frame(port,cfg,action,before):
         port.wait(.006 if is_menu else .02)
     prev=None
     checked=started
+    epoch=getattr(port.screen,"capture_epoch",0)
+    prefetch=getattr(port.screen,"prefetch",None) if rapid else None
     while time.monotonic()<until:
         # Only the first observation can be partial. Every decision requires
         # a second, full fresh frame with the shop and inventory guards intact.
@@ -123,6 +129,10 @@ def step_frame(port,cfg,action,before):
             now=port.get_frame()
             checked=time.monotonic()
             tiles=[crop(now,r) for r in regions]
+        # Do not confirm a DXGI observation with a different reader.
+        if epoch!=getattr(port.screen,"capture_epoch",0):
+            prev=None
+            epoch=port.screen.capture_epoch
         changed=any(not steady(a,b) for a,b in zip(original,tiles))
         if action.menu_rect and steady(original[-1],tiles[-1]):
             # A successful sale can leave a fading panel behind. Verify the
@@ -133,6 +143,8 @@ def step_frame(port,cfg,action,before):
             port.check()
             return now
         prev=tiles if changed else None
+        if callable(prefetch):
+            prefetch(None if changed else rect)
         port.wait(.002 if rapid else (.006 if is_menu else .012))
     raise Stop(tr("No stable change after ")+action.action+tr(". Retry disabled"))
 
@@ -329,6 +341,8 @@ def run_collection(port,cfg,col,maximum,via,*,live=False,log=print):
     def reread(previous):
         if not live or previous is not getattr(port,"latest",None):
             return None
+        if cfg.get("rapid") and hasattr(port.screen,"prefetch_present"):
+            port.screen.prefetch_present()
         port.wait(.012 if cfg.get("rapid") else .025)
         return port.get_frame()
     state.cfg=dict(cfg,on_complete=completed,on_switch=log,on_start=start_cycle,native_park=native_park,

@@ -27,7 +27,9 @@ The manual transaction went from 23,208 to 21,108 gold, then back to 23,208 afte
 
 In this example we want **Phase Boots** for **Muerta**. Choose Muerta manually and set **Starting column** to **Column 3** (shown as **Right** in the older screenshot). Select your actual hero in your own session. The launcher uses this choice to decide which items and augments to show.
 
-**Quick clicks** sits next to the assembly option in beta 2. It starts enabled. To compare timings, use a single roll with a budget you have checked. The **Timing** line shows the complete cycle, the lock step and the sum of all sales. The lock and sales times are included in the cycle. They cover opening the context menu, finding the command and waiting for its visible result. A dry run never sends a click and cannot measure the game’s response time.
+**Quick clicks** sits next to the assembly option. It starts enabled. To compare timings, use a single roll with a budget you have checked. The **Timing** line shows the complete cycle, the lock step and the sum of all sales. The lock and sales times are included in the cycle. They cover opening the context menu, finding the command and waiting for its visible result. A dry run never sends a click and cannot measure the game’s response time.
+
+**GPU capture (DXGI)** appears below **Quick clicks** in beta 3. Start with a **Dry Run**. After F8, check the **Capture** line. **DXGI** means the GPU reader passed the initial color check. **Background MSS** means the reader switched to the standard Windows capture in a worker thread, for example if highlights looked too bright. This does not change your monitor settings. Uncheck **GPU capture (DXGI)** to use synchronous MSS from the start.
 
 If an action fails to register, press **F12** or **Esc**, check the remaining items and gold, then turn off **Quick clicks** for a longer button hold. A new run does not automatically undo an interrupted purchase.
 
